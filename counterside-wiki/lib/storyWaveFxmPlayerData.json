@@ -1,0 +1,30 @@
+{
+  "maximumParticleDeltaTime": 0.10000000149011612,
+  "timeManagerSha256": "613cbd5a78a92ce3377bb507d828afd09bb295d501f4f77b5c7241ad2d45a7f3",
+  "players": {
+    "AB_UI_NKM_UI_CUTSCEN_FX_WAVE": {
+      "path": "AB_UI_NKM_UI_CUTSCEN_FX_WAVE/VFX/fx_base_1/CUTSCEN_TRANS_EXPLOSION",
+      "pathId": "-7815361152378896912",
+      "duration": 4.0,
+      "timeScale": 1.0,
+      "timeMode": 0,
+      "loop": false,
+      "autoStart": true,
+      "autoDisable": false
+    },
+    "AB_UI_NKM_UI_CUTSCEN_FX_WAVE2": {
+      "path": "AB_UI_NKM_UI_CUTSCEN_FX_WAVE2/VFX/fx_base_1/CUTSCEN_TRANS_EXPLOSION (1)",
+      "pathId": "9014358365978506425",
+      "duration": 4.0,
+      "timeScale": 1.5,
+      "timeMode": 0,
+      "loop": false,
+      "autoStart": true,
+      "autoDisable": false
+    }
+  },
+  "bundleSha256": {
+    "AB_UI_NKM_UI_CUTSCEN_FX_WAVE": "c1cd1e4cbbde20034b523a226cf4de648422d9fe1b7c664f0f92f69c93fe042f",
+    "AB_UI_NKM_UI_CUTSCEN_FX_WAVE2": "472aa6cb12a22c1e131bc77e7d8d995637390b4a00e6277109d350664134fc56"
+  }
+}

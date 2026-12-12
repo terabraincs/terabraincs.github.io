@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "units": {
+    "NKM_UNIT_C_SCHOOL_CHAIR": {
+      "baseLabel": "지상형",
+      "forms": [
+        {
+          "unitStrId": "NKM_UNIT_C_SCHOOL_CHAIR_AIR",
+          "label": "공중형",
+          "skins": {
+            "0": 0,
+            "115209": 115309
+          }
+        }
+      ],
+      "source": {
+        "file": "tables/unit/NKM_UNIT_C_SCHOOL_CHAIR_f.json",
+        "payloadSha256": "1cb87ee1ed2c615da5808309e7b2aca29125a3a875661ff797812a038c057cbd",
+        "state": "USN_PHASECHANGE",
+        "field": "m_NKMEventUnitChange"
+      }
+    },
+    "NKM_UNIT_M_FUTURE_HARPY": {
+      "baseLabel": "공중형",
+      "forms": [
+        {
+          "unitStrId": "NKM_UNIT_M_FUTURE_HARPY_LAND",
+          "label": "지상형",
+          "skins": {
+            "0": 0
+          }
+        }
+      ],
+      "source": {
+        "file": "tables/unit/NKM_UNIT_M_FUTURE_HARPY_f.json",
+        "payloadSha256": "a0731a81368240656e6fd43b14672b956753ba397300123d2d2c1e52b87a7e0e",
+        "state": "USN_PHASECHANGE",
+        "field": "m_NKMEventUnitChange"
+      }
+    },
+    "NKM_UNIT_ALPHA_C_SPEAR": {
+      "baseLabel": "타워형",
+      "forms": [
+        {
+          "unitStrId": "NKM_UNIT_ALPHA_C_SPEAR_RUN",
+          "label": "스트라이커형",
+          "skins": {
+            "0": 0,
+            "120821": 120921
+          },
+          "initialState": {
+            "animation": "ASTAND2"
+          }
+        }
+      ],
+      "source": {
+        "file": "tables/unit/NKM_UNIT_ALPHA_C_SPEAR_g.json",
+        "payloadSha256": "257d6e13af39f685a3aa067cde72e72c7093306d152b7a6a9decd61552120b15",
+        "state": "USN_PHASECHANGE",
+        "field": "m_NKMEventUnitChange"
+      }
+    },
+    "NKM_UNIT_C_SCHOOL_CHAIR_RA": {
+      "baseLabel": "지상형",
+      "forms": [
+        {
+          "unitStrId": "NKM_UNIT_C_SCHOOL_CHAIR_RA_AIR",
+          "label": "공중형",
+          "skins": {
+            "0": 0,
+            "115209": 115309
+          }
+        }
+      ],
+      "source": {
+        "file": "tables/unit/NKM_UNIT_C_SCHOOL_CHAIR_RA_b.json",
+        "payloadSha256": "8ae2f182aa3267494ec4d8e1f24337f627d975a3769396cd45a0317303e2fd51",
+        "state": "USN_PHASECHANGE",
+        "field": "m_NKMEventUnitChange"
+      }
+    }
+  }
+}

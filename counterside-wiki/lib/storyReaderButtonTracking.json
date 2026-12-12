@@ -1,0 +1,106 @@
+{
+  "back": {
+    "source": {
+      "bundle": "ab_ui_nkm_ui_upside_menu.asset",
+      "bundleSha256": "2897266cc97d40ef99fd2cf877ccc219b8df2d30fc246f66605d3f39f8bca988",
+      "path": "NKM_UI_UPSIDE_MENU/Content/BACK/BackButton",
+      "type": "NKCUIComButton",
+      "id": "387365134183625222"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "home": {
+    "source": {
+      "bundle": "ab_ui_nkm_ui_upside_menu.asset",
+      "bundleSha256": "2897266cc97d40ef99fd2cf877ccc219b8df2d30fc246f66605d3f39f8bca988",
+      "path": "NKM_UI_UPSIDE_MENU/Content/BACK/LayoutGroup/HOME/HomeButton",
+      "type": "NKCUIComButton",
+      "id": "-2450134973394480487"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "menu": {
+    "source": {
+      "bundle": "ab_ui_nkm_ui_upside_menu.asset",
+      "bundleSha256": "2897266cc97d40ef99fd2cf877ccc219b8df2d30fc246f66605d3f39f8bca988",
+      "path": "NKM_UI_UPSIDE_MENU/Content/SUB/Hamburger",
+      "type": "NKCUIComStateButton",
+      "id": "-4495865463571722577"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "countercaseCard": {
+    "source": {
+      "bundle": "ab_ui_nkm_ui_counter_case.asset",
+      "bundleSha256": "82b317fb1ec4b11eee1d492e13604fb8de69253be577fd839ceb8b56fadf04ac",
+      "path": "NKM_UI_COUNTER_CASE_UNIT_LIST_SLOT",
+      "type": "NKCUIComButton",
+      "id": "7766527485071916589"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "countercaseRecord": {
+    "source": {
+      "bundle": "ab_ui_nkm_ui_counter_case.asset",
+      "bundleSha256": "82b317fb1ec4b11eee1d492e13604fb8de69253be577fd839ceb8b56fadf04ac",
+      "path": "NKM_UI_COUNTER_CASE_NORMAL_SLOT/NKM_UI_COUNTER_CASE_NORMAL_SLOT_BG/NKM_UI_COUNTER_CASE_NORMAL_SLOT_BUTTON_02",
+      "type": "NKCUIComButton",
+      "id": "-2641983380129237617"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": true
+  },
+  "act": {
+    "source": {
+      "bundle": "ab_ui_operation.asset",
+      "bundleSha256": "1bbec66dd8eba258b2c5d4a46ce286cc74a6bf6aa7fdd42746c6f8bd0d41ccfb",
+      "path": "AB_UI_OPERATION_MAIN_BOTTOM_ACT_SLOT",
+      "type": "NKCUIComToggle",
+      "id": "-1002311057757224477"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "node": {
+    "source": {
+      "bundle": "ab_ui_operation.asset",
+      "bundleSha256": "1bbec66dd8eba258b2c5d4a46ce286cc74a6bf6aa7fdd42746c6f8bd0d41ccfb",
+      "path": "AB_UI_OPERATION_MAIN_NODE/NODE",
+      "type": "NKCUIComStateButton",
+      "id": "4898496458581928222"
+    },
+    "touch": 0.949999988079071,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "action": {
+    "source": {
+      "bundle": "ab_ui_operation.asset",
+      "bundleSha256": "1bbec66dd8eba258b2c5d4a46ce286cc74a6bf6aa7fdd42746c6f8bd0d41ccfb",
+      "path": "AB_UI_OPERATION_MAIN/SafeArea/AB_UI_OPERATION_MAIN_INFO/Story/BOTTOM/STORY_BUTTON",
+      "type": "NKCUIComStateButton",
+      "id": "5913358117469597637"
+    },
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  }
+}

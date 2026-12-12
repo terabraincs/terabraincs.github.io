@@ -1,0 +1,32 @@
+{
+  "profiles": [
+    {
+      "path": "AB_UI_NKM_UI_CUTSCEN_FX_WAVE/VFX/fx_base_1/CUTSCEN_TRANS_EXPLOSION/AURA_WAVE/MSH_AURA",
+      "startTime": 0.10000000149011612,
+      "duration": 3.0,
+      "resetMode": 0,
+      "mainTime": [
+        2.0,
+        0.0
+      ],
+      "mainDsTime": [
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "path": "AB_UI_NKM_UI_CUTSCEN_FX_WAVE2/VFX/fx_base_1/CUTSCEN_TRANS_EXPLOSION (1)/AURA_WAVE/MSH_AURA",
+      "startTime": 0.10000000149011612,
+      "duration": 3.0,
+      "resetMode": 0,
+      "mainTime": [
+        2.0,
+        0.0
+      ],
+      "mainDsTime": [
+        0.0,
+        5.0
+      ]
+    }
+  ]
+}

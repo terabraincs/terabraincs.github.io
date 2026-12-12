@@ -1,0 +1,53 @@
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.before != '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: counterside-wiki/package-lock.json
+      - run: npm ci
+        working-directory: counterside-wiki
+      - run: npm run build:pages -- --source-only
+        working-directory: counterside-wiki
+      - name: Validate static export
+        shell: bash
+        run: |
+          set -euo pipefail
+          exports=(.codex-temp/pages-build-*/out)
+          [[ ${#exports[@]} == 1 && -f "${exports[0]}/index.html" ]]
+          mv "${exports[0]}" out
+          test -s out/characters/index.html
+          test -s out/story/index.html
+          test -s out/minigames/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

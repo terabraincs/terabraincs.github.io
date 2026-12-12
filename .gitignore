@@ -1,0 +1,10 @@
+# Local inspection and temporary output
+/.codex-temp/
+/.tmp/
+
+# Generated asset lookup maps
+/Maps/
+
+# Python interpreter caches
+__pycache__/
+*.py[cod]

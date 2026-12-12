@@ -1,0 +1,80 @@
+{
+  "chronicleNode": {
+    "touch": 0.949999988079071,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "navigation": {
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "shortcutClose": {
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "shortcutSort": {
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "shortcutSlot": {
+    "touch": 0.949999988079071,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "detailBack": {
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "detailHome": {
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "detailRelated": {
+    "touch": 0.9800000190734863,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "detailEnter": {
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "seasonalBack": {
+    "touch": 0.8999999761581421,
+    "select": 1.0499999523162842,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "seasonalEpisode": {
+    "touch": 1.0,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "seasonalRelated": {
+    "touch": 0.9800000190734863,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  },
+  "seasonalEnter": {
+    "touch": 0.8999999761581421,
+    "select": 1.0,
+    "duration": 0.10000000149011612,
+    "selectByClick": false
+  }
+}

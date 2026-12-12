@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "defaultAnimationEnum": 1001,
+  "animations": {
+    "1001": {
+      "enumName": "SD_IDLE",
+      "animation": "ASTAND"
+    },
+    "1002": {
+      "enumName": "SD_ATTACK",
+      "animation": "ATTACK"
+    },
+    "1003": {
+      "enumName": "SD_WORKING",
+      "animation": "WORKING"
+    },
+    "1004": {
+      "enumName": "SD_MINING",
+      "animation": "MINING"
+    },
+    "1005": {
+      "enumName": "SD_WALK",
+      "animation": "WALK"
+    },
+    "1006": {
+      "enumName": "SD_RUN",
+      "animation": "RUN"
+    },
+    "1007": {
+      "enumName": "SD_TOUCH",
+      "animation": "TOUCH"
+    },
+    "1008": {
+      "enumName": "SD_DRAG",
+      "animation": "DRAG"
+    },
+    "1009": {
+      "enumName": "SD_WIN",
+      "animation": "WIN"
+    },
+    "1010": {
+      "enumName": "SD_START",
+      "animation": "START"
+    },
+    "1011": {
+      "enumName": "SD_DOWN",
+      "animation": "DOWN"
+    }
+  },
+  "stringUsesHalfUpdate": false,
+  "fullUpdateAnimationEnum": 1,
+  "returnDefault": {
+    "loop": true,
+    "delay": 0,
+    "track": 0
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "id": "STV-MAP-094",
+  "sourceBundle": "Data/StreamingAssets/ui_mainstream_ep_01.asset",
+  "sourceSha256": "6695e52ca9f2498b471f00e8057d672a42f6830e2f693201b8c84ea9246d42ea",
+  "stages": {
+    "11231": {
+      "episode": 2,
+      "act": 3,
+      "kind": "battle",
+      "select": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          358.0,
+          118.0
+        ]
+      },
+      "fx": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          368.0,
+          128.0
+        ]
+      }
+    },
+    "11232": {
+      "episode": 2,
+      "act": 3,
+      "kind": "battle",
+      "select": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          358.0,
+          118.0
+        ]
+      },
+      "fx": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          368.0,
+          128.0
+        ]
+      }
+    },
+    "11233": {
+      "episode": 2,
+      "act": 3,
+      "kind": "battle",
+      "select": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          358.0,
+          118.0
+        ]
+      },
+      "fx": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          368.0,
+          128.0
+        ]
+      }
+    },
+    "11234": {
+      "episode": 2,
+      "act": 3,
+      "kind": "battle",
+      "select": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          358.0,
+          118.0
+        ]
+      },
+      "fx": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          368.0,
+          128.0
+        ]
+      }
+    },
+    "11235": {
+      "episode": 2,
+      "act": 3,
+      "kind": "story",
+      "select": {
+        "anchors": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "sizeDelta": [
+          8.0,
+          8.0
+        ]
+      },
+      "fx": {
+        "anchors": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "sizeDelta": [
+          165.0,
+          128.0
+        ]
+      }
+    }
+  }
+}

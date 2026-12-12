@@ -1,0 +1,653 @@
+{
+  "NKM_UNIT_ACADEMY_C_TWINTAIL_X_MAS": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_academy_c_twintail_x_mas/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_academy_c_twintail_x_mas/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_academy_c_twintail_x_mas/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_academy_c_twintail_x_mas/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG/UNIT_ILLUST_ACADEMY_C_TWINTAIL_X_MAS_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -73.0,
+        "y": 314.0,
+        "scaleX": 0.25792226,
+        "scaleY": 0.25792226,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_ADMIN_CA_CAT": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_admin_ca_cat/UNIT_ILLUST_ADMIN_CA_CAT_BG/UNIT_ILLUST_ADMIN_CA_CAT_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cat/UNIT_ILLUST_ADMIN_CA_CAT_BG/UNIT_ILLUST_ADMIN_CA_CAT_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cat/UNIT_ILLUST_ADMIN_CA_CAT_BG/UNIT_ILLUST_ADMIN_CA_CAT_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cat/UNIT_ILLUST_ADMIN_CA_CAT_BG/UNIT_ILLUST_ADMIN_CA_CAT_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -172.0,
+        "y": 340.0,
+        "scaleX": 0.29599732,
+        "scaleY": 0.29599732,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_ADMIN_CA_CLOUD": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_admin_ca_cloud/UNIT_ILLUST_ADMIN_CA_CLOUD_BG/UNIT_ILLUST_ADMIN_CA_CLOUD_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cloud/UNIT_ILLUST_ADMIN_CA_CLOUD_BG/UNIT_ILLUST_ADMIN_CA_CLOUD_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cloud/UNIT_ILLUST_ADMIN_CA_CLOUD_BG/UNIT_ILLUST_ADMIN_CA_CLOUD_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_admin_ca_cloud/UNIT_ILLUST_ADMIN_CA_CLOUD_BG/UNIT_ILLUST_ADMIN_CA_CLOUD_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -120.999977,
+        "y": 348.400024,
+        "scaleX": 0.37992805,
+        "scaleY": 0.37992805,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_BORDER_SA_HORSE": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_border_sa_horse/UNIT_ILLUST_BORDER_SA_HORSE_BG/UNIT_ILLUST_BORDER_SA_HORSE_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_border_sa_horse/UNIT_ILLUST_BORDER_SA_HORSE_BG/UNIT_ILLUST_BORDER_SA_HORSE_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_border_sa_horse/UNIT_ILLUST_BORDER_SA_HORSE_BG/UNIT_ILLUST_BORDER_SA_HORSE_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_border_sa_horse/UNIT_ILLUST_BORDER_SA_HORSE_BG/UNIT_ILLUST_BORDER_SA_HORSE_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -152.880005,
+        "y": 275.100006,
+        "scaleX": 0.52084213,
+        "scaleY": 0.52084213,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_CORRUPTED_M_ARMOR": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_corrupted_m_armor/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_corrupted_m_armor/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_corrupted_m_armor/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_corrupted_m_armor/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG/UNIT_ILLUST_CORRUPTED_M_ARMOR_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -134.0,
+        "y": 402.0,
+        "scaleX": 0.58817148,
+        "scaleY": 0.58817148,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_C_ADMIN_LEE_SUYEON_SCHOOL": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_c_admin_lee_suyeon_school/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_admin_lee_suyeon_school/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_admin_lee_suyeon_school/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_admin_lee_suyeon_school/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG/UNIT_ILLUST_C_ADMIN_LEE_SUYEON_SCHOOL_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -82.0,
+        "y": 259.0,
+        "scaleX": 0.62949061,
+        "scaleY": 0.62949061,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_C_JOO_SHI_YOON_AP_RA": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_c_joo_shi_yoon_ap_ra/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_joo_shi_yoon_ap_ra/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_joo_shi_yoon_ap_ra/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_c_joo_shi_yoon_ap_ra/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG/UNIT_ILLUST_C_JOO_SHI_YOON_AP_RA_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -105.0,
+        "y": 324.0,
+        "scaleX": 0.36943468,
+        "scaleY": 0.36943468,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_DANMACHI_CA_AIS": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_danmachi_ca_ais/UNIT_ILLUST_DANMACHI_CA_AIS_BG/UNIT_ILLUST_DANMACHI_CA_AIS_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_danmachi_ca_ais/UNIT_ILLUST_DANMACHI_CA_AIS_BG/UNIT_ILLUST_DANMACHI_CA_AIS_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_danmachi_ca_ais/UNIT_ILLUST_DANMACHI_CA_AIS_BG/UNIT_ILLUST_DANMACHI_CA_AIS_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_danmachi_ca_ais/UNIT_ILLUST_DANMACHI_CA_AIS_BG/UNIT_ILLUST_DANMACHI_CA_AIS_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -148.0,
+        "y": 269.0,
+        "scaleX": 0.55459237,
+        "scaleY": 0.55459237,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_DELTA_CA_KYLE_AP_CONTEST": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_delta_ca_kyle_ap_contest/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_delta_ca_kyle_ap_contest/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_delta_ca_kyle_ap_contest/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_delta_ca_kyle_ap_contest/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG/UNIT_ILLUST_DELTA_CA_KYLE_AP_CONTEST_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -161.0,
+        "y": 219.0,
+        "scaleX": 0.42995948,
+        "scaleY": 0.42995948,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_ESPR_CA_FROZEN": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_espr_ca_frozen/UNIT_ILLUST_ESPR_CA_FROZEN_BG/UNIT_ILLUST_ESPR_CA_FROZEN_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_frozen/UNIT_ILLUST_ESPR_CA_FROZEN_BG/UNIT_ILLUST_ESPR_CA_FROZEN_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_frozen/UNIT_ILLUST_ESPR_CA_FROZEN_BG/UNIT_ILLUST_ESPR_CA_FROZEN_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_frozen/UNIT_ILLUST_ESPR_CA_FROZEN_BG/UNIT_ILLUST_ESPR_CA_FROZEN_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -185.0,
+        "y": 333.0,
+        "scaleX": 0.45014483,
+        "scaleY": 0.45014483,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_ESPR_CA_SHADOW": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_espr_ca_shadow/UNIT_ILLUST_ESPR_CA_SHADOW_BG/UNIT_ILLUST_ESPR_CA_SHADOW_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_shadow/UNIT_ILLUST_ESPR_CA_SHADOW_BG/UNIT_ILLUST_ESPR_CA_SHADOW_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_shadow/UNIT_ILLUST_ESPR_CA_SHADOW_BG/UNIT_ILLUST_ESPR_CA_SHADOW_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_espr_ca_shadow/UNIT_ILLUST_ESPR_CA_SHADOW_BG/UNIT_ILLUST_ESPR_CA_SHADOW_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -109.0,
+        "y": 185.0,
+        "scaleX": 0.38632283,
+        "scaleY": 0.38632283,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_FALLEN_CA_ROSARIA": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_fallen_ca_rosaria/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fallen_ca_rosaria/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fallen_ca_rosaria/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fallen_ca_rosaria/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG/UNIT_ILLUST_FALLEN_CA_ROSARIA_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -136.0,
+        "y": 319.0,
+        "scaleX": 0.46859807,
+        "scaleY": 0.46859807,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_FENRIR_CA_INTERN": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_fenrir_ca_intern/UNIT_ILLUST_FENRIR_CA_INTERN_BG/UNIT_ILLUST_FENRIR_CA_INTERN_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fenrir_ca_intern/UNIT_ILLUST_FENRIR_CA_INTERN_BG/UNIT_ILLUST_FENRIR_CA_INTERN_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fenrir_ca_intern/UNIT_ILLUST_FENRIR_CA_INTERN_BG/UNIT_ILLUST_FENRIR_CA_INTERN_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_fenrir_ca_intern/UNIT_ILLUST_FENRIR_CA_INTERN_BG/UNIT_ILLUST_FENRIR_CA_INTERN_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -153.0,
+        "y": 251.0,
+        "scaleX": 0.48073331,
+        "scaleY": 0.48073331,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_FUTURE_MA_LOAN": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_future_ma_loan/UNIT_ILLUST_FUTURE_MA_LOAN_BG/UNIT_ILLUST_FUTURE_MA_LOAN_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_future_ma_loan/UNIT_ILLUST_FUTURE_MA_LOAN_BG/UNIT_ILLUST_FUTURE_MA_LOAN_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_future_ma_loan/UNIT_ILLUST_FUTURE_MA_LOAN_BG/UNIT_ILLUST_FUTURE_MA_LOAN_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_future_ma_loan/UNIT_ILLUST_FUTURE_MA_LOAN_BG/UNIT_ILLUST_FUTURE_MA_LOAN_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -184.0,
+        "y": 348.0,
+        "scaleX": 0.56587249,
+        "scaleY": 0.56587249,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_GAMECIRCLE_C_STAR_PARTY": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_gamecircle_c_star_party/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_star_party/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_star_party/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_star_party/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_STAR_PARTY_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -98.800003,
+        "y": 321.200012,
+        "scaleX": 0.3064017,
+        "scaleY": 0.3064017,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_GAMECIRCLE_C_VIOLET_PARTY": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_gamecircle_c_violet_party/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_violet_party/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_violet_party/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_gamecircle_c_violet_party/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG/UNIT_ILLUST_GAMECIRCLE_C_VIOLET_PARTY_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -169.0,
+        "y": 275.0,
+        "scaleX": 0.55459237,
+        "scaleY": 0.55459237,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_GEASS_C_LELOUCH": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_geass_c_lelouch/UNIT_ILLUST_GEASS_C_LELOUCH_BG/UNIT_ILLUST_GEASS_C_LELOUCH_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_geass_c_lelouch/UNIT_ILLUST_GEASS_C_LELOUCH_BG/UNIT_ILLUST_GEASS_C_LELOUCH_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_geass_c_lelouch/UNIT_ILLUST_GEASS_C_LELOUCH_BG/UNIT_ILLUST_GEASS_C_LELOUCH_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_geass_c_lelouch/UNIT_ILLUST_GEASS_C_LELOUCH_BG/UNIT_ILLUST_GEASS_C_LELOUCH_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -120.0,
+        "y": 351.0,
+        "scaleX": 0.53578526,
+        "scaleY": 0.53578526,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_HARMONY_CA_CONDUCT": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_harmony_ca_conduct/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_ca_conduct/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_ca_conduct/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_ca_conduct/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG/UNIT_ILLUST_HARMONY_CA_CONDUCT_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -119.0,
+        "y": 342.0,
+        "scaleX": 0.41665944,
+        "scaleY": 0.41665944,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_HARMONY_C_TRUMPET_MAID": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_harmony_c_trumpet_maid/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_c_trumpet_maid/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_c_trumpet_maid/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_harmony_c_trumpet_maid/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG/UNIT_ILLUST_HARMONY_C_TRUMPET_MAID_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -58.0,
+        "y": 259.0,
+        "scaleX": 0.34017473,
+        "scaleY": 0.34017473,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_HORIZON_C_SCYTHE_BUNNY": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_horizon_c_scythe_bunny/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_scythe_bunny/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_scythe_bunny/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_scythe_bunny/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG/UNIT_ILLUST_HORIZON_C_SCYTHE_BUNNY_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -119.0,
+        "y": 303.0,
+        "scaleX": 0.60434151,
+        "scaleY": 0.60434151,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_HORIZON_C_STAND_BUNNY": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_horizon_c_stand_bunny/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_stand_bunny/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_stand_bunny/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_c_stand_bunny/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG/UNIT_ILLUST_HORIZON_C_STAND_BUNNY_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -83.0,
+        "y": 262.0,
+        "scaleX": 0.30940261,
+        "scaleY": 0.30940261,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "",
+    "loop": true
+  },
+  "NKM_UNIT_HORIZON_M_LOAN_BUNNY": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_horizon_m_loan_bunny/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_m_loan_bunny/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_m_loan_bunny/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_horizon_m_loan_bunny/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG/UNIT_ILLUST_HORIZON_M_LOAN_BUNNY_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -83.0,
+        "y": 262.0,
+        "scaleX": 0.30940261,
+        "scaleY": 0.30940261,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_JAPAN_CA_SENHIME_MEMORIAL": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_japan_ca_senhime_memorial/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_japan_ca_senhime_memorial/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_japan_ca_senhime_memorial/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_japan_ca_senhime_memorial/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG/UNIT_ILLUST_JAPAN_CA_SENHIME_MEMORIAL_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -156.0,
+        "y": 359.0,
+        "scaleX": 0.28298315,
+        "scaleY": 0.28298315,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_KNIGHT_CA_SAVIOR": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_knight_ca_savior/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_ca_savior/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_ca_savior/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_ca_savior/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG/UNIT_ILLUST_KNIGHT_CA_SAVIOR_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -119.0,
+        "y": 293.0,
+        "scaleX": 0.39620879,
+        "scaleY": 0.39620879,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_KNIGHT_C_HOLY_MEMORIAL": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_knight_c_holy_memorial/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_c_holy_memorial/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_c_holy_memorial/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_knight_c_holy_memorial/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG/UNIT_ILLUST_KNIGHT_C_HOLY_MEMORIAL_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -200.0,
+        "y": 273.0,
+        "scaleX": 0.41632381,
+        "scaleY": 0.41632381,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_SABOTAGE_CA_SWORD": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_sabotage_ca_sword/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sabotage_ca_sword/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sabotage_ca_sword/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sabotage_ca_sword/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG/UNIT_ILLUST_SABOTAGE_CA_SWORD_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -159.0,
+        "y": 276.0,
+        "scaleX": 0.29660791,
+        "scaleY": 0.29660791,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_SCHOOL_C_PENCIL_X_MAS": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_school_c_pencil_x_mas/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_school_c_pencil_x_mas/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_school_c_pencil_x_mas/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_school_c_pencil_x_mas/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG/UNIT_ILLUST_SCHOOL_C_PENCIL_X_MAS_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -125.0,
+        "y": 251.0,
+        "scaleX": 0.45261613,
+        "scaleY": 0.45261613,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_SHARKS_C_CLAW_MAID": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_sharks_c_claw_maid/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sharks_c_claw_maid/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sharks_c_claw_maid/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sharks_c_claw_maid/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG/UNIT_ILLUST_SHARKS_C_CLAW_MAID_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -58.0,
+        "y": 259.0,
+        "scaleX": 0.34017473,
+        "scaleY": 0.34017473,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_SIXWING_CA_ACTOR": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_sixwing_ca_actor/UNIT_ILLUST_SIXWING_CA_ACTOR_BG/UNIT_ILLUST_SIXWING_CA_ACTOR_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sixwing_ca_actor/UNIT_ILLUST_SIXWING_CA_ACTOR_BG/UNIT_ILLUST_SIXWING_CA_ACTOR_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sixwing_ca_actor/UNIT_ILLUST_SIXWING_CA_ACTOR_BG/UNIT_ILLUST_SIXWING_CA_ACTOR_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_sixwing_ca_actor/UNIT_ILLUST_SIXWING_CA_ACTOR_BG/UNIT_ILLUST_SIXWING_CA_ACTOR_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -147.0,
+        "y": 339.0,
+        "scaleX": 0.33200192,
+        "scaleY": 0.33200192,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "NKM_UNIT_S_ESPR_PILE_RA": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_nkm_unit_s_espr_pile_ra/UNIT_ILLUST_S_ESPR_PILE_RA_BG/UNIT_ILLUST_S_ESPR_PILE_RA_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_nkm_unit_s_espr_pile_ra/UNIT_ILLUST_S_ESPR_PILE_RA_BG/UNIT_ILLUST_S_ESPR_PILE_RA_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_nkm_unit_s_espr_pile_ra/UNIT_ILLUST_S_ESPR_PILE_RA_BG/UNIT_ILLUST_S_ESPR_PILE_RA_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_nkm_unit_s_espr_pile_ra/UNIT_ILLUST_S_ESPR_PILE_RA_BG/UNIT_ILLUST_S_ESPR_PILE_RA_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -142.0,
+        "y": 317.0,
+        "scaleX": 0.53527385,
+        "scaleY": 0.53527385,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  },
+  "OPR_ROOT_DRUID": {
+    "asset": {
+      "id": "illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG",
+      "jsonUrl": "/spine/illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG.json",
+      "atlasUrl": "/spine/illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG.atlas",
+      "textureUrl": "/spine/illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG.png",
+      "skeletonScale": 0.01,
+      "layout": {
+        "x": -207.0,
+        "y": 193.0,
+        "scaleX": 0.6839782,
+        "scaleY": 0.6839782,
+        "rotation": 0.0,
+        "flipX": false,
+        "flipY": false
+      }
+    },
+    "skin": "default",
+    "animation": "IDLE",
+    "loop": true
+  }
+}

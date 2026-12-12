@@ -1,0 +1,74 @@
+{
+  "cancel": {
+    "src": "/game-assets/story/movie-popup/cancel-halo.png",
+    "sha256": "cc69b915a392826274d515abeda945cb71b6b62253c9a2b4f19d12626622ac62",
+    "sprite": "NKM_UI_POPUP_BLUEBUTTON",
+    "imageSize": {
+      "width": 33,
+      "height": 93
+    },
+    "sourceRect": {
+      "x": 1.07611083984375,
+      "y": 1.07611083984375,
+      "width": 30.8477783203125,
+      "height": 90.8477783203125
+    },
+    "padding": {
+      "left": 4.076120376586914,
+      "bottom": 7.076120376586914,
+      "right": 4.076122283935547,
+      "top": 1.0761184692382812
+    },
+    "border": {
+      "left": 16.0,
+      "bottom": 20.0,
+      "right": 16.0,
+      "top": 10.0
+    },
+    "pixelsPerUnit": 1.0,
+    "logicalSize": {
+      "width": 39.0,
+      "height": 99.0
+    },
+    "target": [
+      300,
+      95
+    ]
+  },
+  "confirm": {
+    "src": "/game-assets/story/movie-popup/confirm-halo.png",
+    "sha256": "55849759ced8716ff8e083ef0590c476282f6df5344475c84d22b7bf9ac38a01",
+    "sprite": "NKM_UI_POPUP_BUTTON_01",
+    "imageSize": {
+      "width": 33,
+      "height": 93
+    },
+    "sourceRect": {
+      "x": 1.07611083984375,
+      "y": 1.0760498046875,
+      "width": 30.8477783203125,
+      "height": 90.8477783203125
+    },
+    "padding": {
+      "left": 4.076120376586914,
+      "bottom": 7.076120376586914,
+      "right": 4.076122283935547,
+      "top": 1.0761184692382812
+    },
+    "border": {
+      "left": 16.0,
+      "bottom": 20.0,
+      "right": 16.0,
+      "top": 10.0
+    },
+    "pixelsPerUnit": 1.0,
+    "logicalSize": {
+      "width": 39.0,
+      "height": 99.0
+    },
+    "target": [
+      300,
+      95
+    ]
+  }
+}

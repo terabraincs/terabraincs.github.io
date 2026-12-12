@@ -1,0 +1,27 @@
+# The native story fixtures store byte hashes for these sources.
+/components/story/StorySlicedImage.tsx text eol=lf
+/components/story/StoryUiFade.tsx text eol=lf
+/components/story/useStoryCounterCaseIntro.ts text eol=lf
+/lib/storyCounterCaseIntro.ts text eol=lf
+/lib/storyCutsceneFadeDom.ts text eol=lf
+/lib/storyFlashBangDom.ts text eol=lf
+/lib/storyFrontCanvasScale.ts text eol=lf
+/lib/storyMoviePopupBackground.ts text eol=lf
+/lib/storyRelatedText.ts text eol=lf
+/lib/storySlicedImage.ts text eol=lf
+/lib/storySlicedImagePixels.ts text eol=lf
+/lib/storySlicedSurface.ts text eol=lf
+/lib/storyUiFade.ts text eol=lf
+/scripts/native-probes/story-chronicle-content-width.cs text eol=lf
+/scripts/native-probes/story-chronicle-theme-same-name.cs text eol=lf
+/scripts/native-probes/story-countercase-intro-lifecycle.cs text eol=lf
+/scripts/native-probes/story-countercase-intro.cs text eol=lf
+/scripts/native-probes/story-front-canvas-scale.cs text eol=lf
+/scripts/native-probes/story-movie-popup-background.cs text eol=lf
+/scripts/native-probes/story-omen-header.cs text eol=lf
+/scripts/native-probes/story-related-design.cs text eol=lf
+/scripts/native-probes/story-wave-aura-blend.cs text eol=lf
+/scripts/native-probes/story-wave-clock.cs text eol=lf
+/scripts/native-probes/story-wave-distortion-amount.cs text eol=lf
+/scripts/native-probes/story-wave-rotation.cs text eol=lf
+/scripts/native-probes/story-wave-shader-time.cs text eol=lf

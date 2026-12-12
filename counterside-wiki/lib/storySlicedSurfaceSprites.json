@@ -1,0 +1,150 @@
+{
+  "AB_UI_NKM_UI_COUNTER_CASE_BG": {
+    "src": "/game-assets/story-ui-slices/ab_ui_nkm_ui_counter_case_bg-halo.png",
+    "imageSize": {
+      "width": 133,
+      "height": 545
+    },
+    "sourceRect": {
+      "x": 1.0,
+      "y": 1.0,
+      "width": 131.0,
+      "height": 543.0
+    },
+    "padding": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "border": {
+      "left": 90.0,
+      "bottom": 20.0,
+      "right": 35.0,
+      "top": 509.0
+    },
+    "pixelsPerUnit": 1,
+    "sourceBundle": "ab_ui_nkm_ui_counter_case_sprite.asset",
+    "sourceSha256": "c7e8ac4a65f471f2e3e356c47c3229ceda0ead22160ffacdfd15b3509f0419b5",
+    "imageSha256": "7d0d3094f026a216220d5adcca13566b39ce09c3b3de409c1749e3d1b31f963e",
+    "atlasOrigin": [
+      -1,
+      395
+    ],
+    "textureSize": [
+      1024,
+      1024
+    ]
+  },
+  "AB_UI_NKM_UI_COUNTER_CASE_NORMAL_LIST_SLOT_BG": {
+    "src": "/game-assets/story-ui-slices/ab_ui_nkm_ui_counter_case_normal_list_slot_bg-halo.png",
+    "imageSize": {
+      "width": 32,
+      "height": 161
+    },
+    "sourceRect": {
+      "x": 1.0,
+      "y": 1.0,
+      "width": 30.0,
+      "height": 159.0
+    },
+    "padding": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "border": {
+      "left": 12.0,
+      "bottom": 0.0,
+      "right": 12.0,
+      "top": 0.0
+    },
+    "pixelsPerUnit": 1,
+    "sourceBundle": "ab_ui_nkm_ui_counter_case_sprite.asset",
+    "sourceSha256": "c7e8ac4a65f471f2e3e356c47c3229ceda0ead22160ffacdfd15b3509f0419b5",
+    "imageSha256": "079e6f1e836ffafcf638119532489dde3f90d289e72d6473a22dda45016044ec",
+    "atlasOrigin": [
+      783,
+      321
+    ],
+    "textureSize": [
+      1024,
+      1024
+    ]
+  },
+  "AB_UI_OPERATION_MAIN_INFO_BG": {
+    "src": "/game-assets/story-ui-slices/ab_ui_operation_main_info_bg-halo.png",
+    "imageSize": {
+      "width": 258,
+      "height": 22
+    },
+    "sourceRect": {
+      "x": 1.0,
+      "y": 1.0,
+      "width": 256.0,
+      "height": 20.0
+    },
+    "padding": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "border": {
+      "left": 240.0,
+      "bottom": 4.0,
+      "right": 6.0,
+      "top": 4.0
+    },
+    "pixelsPerUnit": 1,
+    "sourceBundle": "ab_ui_operation_sprite.asset",
+    "sourceSha256": "a2df425760a3a17ae72edb77f2184ba6799f91a07763507f9df2ea32dd2f5288",
+    "imageSha256": "3bd1111fe3d5d64e2dbbdbbe41496d3b38770fa666ce697817dbd962bb84fa98",
+    "atlasOrigin": [
+      245,
+      1041
+    ],
+    "textureSize": [
+      1024,
+      2048
+    ]
+  },
+  "AB_UI_OPERATION_GRADIENT_03": {
+    "src": "/game-assets/story-ui-slices/ab_ui_operation_gradient_03-halo.png",
+    "imageSize": {
+      "width": 12,
+      "height": 192
+    },
+    "sourceRect": {
+      "x": 1.0,
+      "y": 1.0,
+      "width": 10.0,
+      "height": 190.0
+    },
+    "padding": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "border": {
+      "left": 3.0,
+      "bottom": 3.0,
+      "right": 3.0,
+      "top": 184.0
+    },
+    "pixelsPerUnit": 1,
+    "sourceBundle": "ab_ui_operation_sprite.asset",
+    "sourceSha256": "a2df425760a3a17ae72edb77f2184ba6799f91a07763507f9df2ea32dd2f5288",
+    "imageSha256": "edae63233893d35806c6cef785e5bd569d1b6d20166340e6973b33fe98520bda",
+    "atlasOrigin": [
+      241,
+      1237
+    ],
+    "textureSize": [
+      1024,
+      2048
+    ]
+  }
+}

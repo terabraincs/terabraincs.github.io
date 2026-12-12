@@ -1,0 +1,100 @@
+{
+  "id": "STV-CHR-062",
+  "source": {
+    "relativePath": "tools/CounterSide_decryption_tool-main/1차 복호화/Data/StreamingAssets/ab_ui_operation_sprite.asset",
+    "sha256": "a2df425760a3a17ae72edb77f2184ba6799f91a07763507f9df2ea32dd2f5288"
+  },
+  "src": "/story/map-ui/shortcut-close/AB_UI_OPERATION_ICON_X.png",
+  "sha256": "d0cdef873267a77f74245e54438647e3091d43c0624a14cddae04da2e4a31324",
+  "sprite": {
+    "name": "AB_UI_OPERATION_ICON_X",
+    "rect": [
+      0.0,
+      0.0,
+      110.0,
+      110.0
+    ],
+    "padding": [
+      11.076120376586914,
+      11.076120376586914,
+      11.076118469238281,
+      11.076118469238281
+    ],
+    "outerUV": [
+      0.1524180918931961,
+      0.5127325057983398,
+      0.2382069230079651,
+      0.5556269288063049
+    ],
+    "vertices": [
+      [
+        -43.92387771606445,
+        -43.92387771606445,
+        0.0
+      ],
+      [
+        -43.92387771606445,
+        43.92388153076172,
+        0.0
+      ],
+      [
+        43.92388153076172,
+        43.92388153076172,
+        0.0
+      ],
+      [
+        43.92388153076172,
+        -43.92387771606445,
+        0.0
+      ]
+    ],
+    "uv": [
+      [
+        0.1524180918931961,
+        0.5127325057983398
+      ],
+      [
+        0.1524180918931961,
+        0.5556269288063049
+      ],
+      [
+        0.2382069230079651,
+        0.5556269288063049
+      ],
+      [
+        0.2382069230079651,
+        0.5127325057983398
+      ]
+    ],
+    "triangles": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      0
+    ],
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "type": 0,
+    "useSpriteMesh": false,
+    "preserveAspect": false,
+    "shader": "UI/Default",
+    "shaderSupported": true,
+    "origin": [
+      155,
+      1049
+    ],
+    "width": 90,
+    "height": 90,
+    "atlasWidth": 1024,
+    "atlasHeight": 2048,
+    "filter": "Bilinear",
+    "wrap": "Clamp",
+    "mipmapCount": 1
+  }
+}

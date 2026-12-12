@@ -1,0 +1,43 @@
+{
+  "id": "STV-RDR-015",
+  "src": "/game-assets/story/movie-popup/background.png",
+  "sprite": {
+    "imageSize": {
+      "width": 64,
+      "height": 64
+    },
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "padding": {
+      "left": 0,
+      "bottom": 0,
+      "right": 0,
+      "top": 0
+    },
+    "border": {
+      "left": 24,
+      "bottom": 24,
+      "right": 24,
+      "top": 24
+    },
+    "pixelsPerUnit": 1
+  },
+  "tint": [
+    42,
+    48,
+    58,
+    255
+  ],
+  "panelSizeDelta": [
+    156.199951171875,
+    653.8991088867188
+  ],
+  "sourcePng": "public/story/reader/ui/nkm_ui_popup_box.png",
+  "sourceSha256": "8a989e97e73bae12990f6ecee8d2d618ade37cfd73273127b2010568afe83f5d",
+  "derivedSha256": "c5f38c2c9b98c451501574f97443fa1cb88a8cd7cba6162540ce7f1feaa28643",
+  "sourceColorMethod": "RGBA8 source texture multiplied by the original Color32 tint; alpha retained. Native GPU comparison bounds additional quantization."
+}

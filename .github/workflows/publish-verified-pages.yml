@@ -1,0 +1,73 @@
+name: Publish verified GitHub Pages export
+run-name: Publish verified Pages export ${{ inputs.artifact_ref }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_ref:
+        description: Commit containing the reviewed Pages archive
+        required: true
+        type: string
+      archive_sha256:
+        description: SHA-256 of the reviewed Pages archive
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate release inputs
+        shell: bash
+        env:
+          ARTIFACT_REF: ${{ inputs.artifact_ref }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+        run: |
+          [[ "$ARTIFACT_REF" =~ ^[[:xdigit:]]{40}$ ]]
+          [[ "$ARCHIVE_SHA256" =~ ^[[:xdigit:]]{64}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.artifact_ref }}
+          path: verified-pages-source
+          persist-credentials: false
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Verify and prepare the release archive
+        shell: bash
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+        run: |
+          [[ -z "$PAGES_BASE_PATH" || "$PAGES_BASE_PATH" == "/" ]]
+          archive=verified-pages-source/site.tar.gz
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "$archive" | sha256sum --check --strict
+          gzip -dc -- "$archive" > "$RUNNER_TEMP/artifact.tar"
+          tar -tf "$RUNNER_TEMP/artifact.tar" > "$RUNNER_TEMP/pages-members.txt"
+          grep -Fxq './index.html' "$RUNNER_TEMP/pages-members.txt"
+      - name: Upload verified Pages artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+  deploy:
+    needs: artifact
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

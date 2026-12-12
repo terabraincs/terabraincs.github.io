@@ -1,0 +1,54 @@
+{
+  "id": "STV-RDR-019",
+  "src": "/game-assets/story/movie-popup/shadow.png",
+  "sprite": {
+    "imageSize": {
+      "width": 64,
+      "height": 64
+    },
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "padding": {
+      "left": 0,
+      "bottom": 0,
+      "right": 0,
+      "top": 0
+    },
+    "border": {
+      "left": 0,
+      "bottom": 0,
+      "right": 0,
+      "top": 0
+    },
+    "pixelsPerUnit": 1
+  },
+  "imageType": "Simple",
+  "sourceSpriteBorder": [
+    24,
+    24,
+    24,
+    24
+  ],
+  "tint": [
+    20,
+    23,
+    28,
+    255
+  ],
+  "sizeDelta": [
+    4.199951171875,
+    123.30000305175781
+  ],
+  "anchoredPosition": [
+    -2.0999755859375,
+    61.649993896484375
+  ],
+  "sourcePng": "public/story/reader/ui/nkm_ui_popup_box.png",
+  "sourceSha256": "8a989e97e73bae12990f6ecee8d2d618ade37cfd73273127b2010568afe83f5d",
+  "derivedSha256": "1c43d8a5184d63bd2f11bd81b8a47ff4037fd9e675c66c8e6654ab85933368ac",
+  "note": "Simple Image ignores the source Sprite border and draws one outer-UV quad; parent Image is not a Mask."
+}

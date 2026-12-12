@@ -1,0 +1,102 @@
+{
+  "id": "STV-CHR-058",
+  "texture": "/game-assets/story/chronicle-gradient-058/gradient-halo.png",
+  "textureSha256": "bdaaac48dba9d63850d32657f4f95532a8c9b5f20e27946df9e74d5f2bbf1a3e",
+  "inputs": [
+    {
+      "path": "local-evidence\\Documents\\GitHub\\CS_asset\\tools\\CounterSide_decryption_tool-main\\1\ucc28 \ubcf5\ud638\ud654\\Data\\StreamingAssets\\ab_ui_operation.asset",
+      "sha256": "1bbec66dd8eba258b2c5d4a46ce286cc74a6bf6aa7fdd42746c6f8bd0d41ccfb",
+      "bytes": 1243135
+    },
+    {
+      "path": "local-evidence\\Documents\\GitHub\\CS_asset\\tools\\CounterSide_decryption_tool-main\\1\ucc28 \ubcf5\ud638\ud654\\Data\\StreamingAssets\\ab_ui_operation_sprite.asset",
+      "sha256": "a2df425760a3a17ae72edb77f2184ba6799f91a07763507f9df2ea32dd2f5288",
+      "bytes": 503631
+    }
+  ],
+  "sourcePath": "AB_UI_OPERATION_UI_SUB/Bg (1)",
+  "sourcePathId": "-7284519666090155703",
+  "quaternion": [
+    0.0,
+    0.0,
+    -0.3826834261417389,
+    0.9238795638084412
+  ],
+  "position": [
+    291.0,
+    -225.0
+  ],
+  "size": [
+    800.0,
+    2000.0
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "anchors": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "vertices": [
+    [
+      -400.0,
+      -1000.0,
+      0.0
+    ],
+    [
+      -400.0,
+      1000.0,
+      0.0
+    ],
+    [
+      400.0,
+      1000.0,
+      0.0
+    ],
+    [
+      400.0,
+      -1000.0,
+      0.0
+    ]
+  ],
+  "uv": [
+    [
+      0.045454545454545456,
+      0.9545454545454546
+    ],
+    [
+      0.045454545454545456,
+      0.045454545454545456
+    ],
+    [
+      0.9545454545454546,
+      0.045454545454545456
+    ],
+    [
+      0.9545454545454546,
+      0.9545454545454546
+    ]
+  ],
+  "triangles": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    0
+  ],
+  "cssRotation": 45
+}

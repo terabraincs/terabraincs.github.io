@@ -1,0 +1,56 @@
+.screen {
+  position: fixed;
+  z-index: 140;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #0b0d12;
+  color: #f2f9ff;
+}
+
+.errorPanel {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  padding: 1.5rem;
+  border: 1px solid #424852;
+  border-radius: 0.35rem;
+  background: #171a21;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ffd1d1;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.retry {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #87909b;
+  border-radius: 0.35rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.retry:focus-visible {
+  outline: 2px solid #d8e8ff;
+  outline-offset: 3px;
+}

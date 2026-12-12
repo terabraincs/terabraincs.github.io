@@ -1,0 +1,217 @@
+{
+  "id": "STV-CHR-061",
+  "reference": [
+    1920,
+    1080
+  ],
+  "inputs": [
+    {
+      "relative": "tools/CounterSide_decryption_tool-main/1\ucc28 \ubcf5\ud638\ud654/Data/StreamingAssets/ab_ui_operation.asset",
+      "sha256": "1bbec66dd8eba258b2c5d4a46ce286cc74a6bf6aa7fdd42746c6f8bd0d41ccfb"
+    },
+    {
+      "relative": "tools/CounterSide_decryption_tool-main/1\ucc28 \ubcf5\ud638\ud654/Assetbundles/ab_ui_operation.asset",
+      "sha256": "b106a1f68bd0f27010da06c2e948f7569dd72db26b4a06cad8a19067d56c2b33"
+    }
+  ],
+  "safeArea": {
+    "anchorMin": [
+      0.0,
+      0.0
+    ],
+    "anchorMax": [
+      1.0,
+      1.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "position": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation": [
+      -0.0,
+      -0.0,
+      -0.0,
+      1.0
+    ]
+  },
+  "rects": {
+    "enter": {
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        -294.23681640625,
+        -349.0
+      ],
+      "size": [
+        500.06982421875,
+        100.17880249023438
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    "left": {
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "position": [
+        140.0,
+        54.0
+      ],
+      "size": [
+        1200.0,
+        500.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    "related": {
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        -316.16455078125,
+        367.0
+      ],
+      "size": [
+        430.0,
+        50.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    "bgm": {
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        527.0,
+        367.0
+      ],
+      "size": [
+        700.0,
+        40.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    "description": {
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "position": [
+        140.0,
+        -349.0
+      ],
+      "size": [
+        1130.0,
+        100.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ]
+    }
+  }
+}

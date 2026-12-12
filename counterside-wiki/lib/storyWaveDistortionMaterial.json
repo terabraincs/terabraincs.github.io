@@ -1,0 +1,10 @@
+{
+  "source": "fx/ab_fx_ma_cmn.asset",
+  "sourceSha256": "d183a2b01e4c2062c09fc8d16fe49fbb002de2eb6d8dea17d896fa4422f54d10",
+  "materialPathId": "8609951035075393178",
+  "name": "CMN_DISTORTION_LINE_00",
+  "deltaTime": 1,
+  "isPixel": 0,
+  "src": 5,
+  "dst": 10
+}

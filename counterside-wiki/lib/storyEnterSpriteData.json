@@ -1,0 +1,122 @@
+{
+  "id": "STV-CHR-069",
+  "source": {
+    "file": "local-evidence\\Documents\\GitHub\\CS_asset\\tools\\CounterSide_decryption_tool-main\\1차 복호화\\Data\\StreamingAssets\\ab_ui_operation_sprite.asset",
+    "sha256": "a2df425760a3a17ae72edb77f2184ba6799f91a07763507f9df2ea32dd2f5288"
+  },
+  "src": "/story/enter-surface/native_enter_patch.png",
+  "sha256": "83249060c18f08dcfb94735af48bad5c1a3b837272dbe9f201263608e22f793e",
+  "normalSize": [
+    596,
+    251
+  ],
+  "patchOrigin": [
+    0,
+    640
+  ],
+  "patchSize": [
+    512,
+    256
+  ],
+  "sprite": {
+    "name": "AB_UI_OPERATION_BUTTON_ENTER",
+    "rect": [
+      0.0,
+      0.0,
+      512.0,
+      128.0
+    ],
+    "padding": [
+      2.0129125118255615,
+      0.07612049579620361,
+      0.0,
+      0.0
+    ],
+    "outerUV": [
+      1.2609874829649925e-05,
+      0.33890435099601746,
+      0.498046875,
+      0.4013671875
+    ],
+    "vertices": [
+      [
+        -295.6568298339844,
+        -125.3507308959961,
+        0.0
+      ],
+      [
+        -295.6568298339844,
+        125.5,
+        0.0
+      ],
+      [
+        298.0,
+        125.5,
+        0.0
+      ],
+      [
+        298.0,
+        -125.3507308959961,
+        0.0
+      ]
+    ],
+    "uv": [
+      [
+        1.2609874829649925e-05,
+        0.33890435099601746
+      ],
+      [
+        1.2609874829649925e-05,
+        0.4013671875
+      ],
+      [
+        0.498046875,
+        0.4013671875
+      ],
+      [
+        0.498046875,
+        0.33890435099601746
+      ]
+    ],
+    "triangles": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      0
+    ],
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "consumerPath": "SafeArea/ENTER_BUTTON/Normal",
+    "consumerAsset": "AB_UI_OPERATION_UI_SUB_02",
+    "parentRect": [
+      500.06982421875,
+      100.17880249023438
+    ],
+    "type": 0,
+    "useSpriteMesh": false,
+    "preserveAspect": false,
+    "shader": "UI/Default",
+    "shaderSupported": true,
+    "origin": [
+      0,
+      693
+    ],
+    "width": 511,
+    "height": 130,
+    "atlasWidth": 1024,
+    "atlasHeight": 2048,
+    "filter": "Bilinear",
+    "wrap": "Clamp",
+    "mipmapCount": 1
+  },
+  "originalImage": {
+    "file": "public/story/reader/ui/ab_ui_operation_button_enter.png",
+    "sha256": "076ae4d9f70578f0995d8f4912f87289e40ba6e6af75e65bedeb724b928d8d2e"
+  }
+}

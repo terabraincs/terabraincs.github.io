@@ -1,0 +1,9 @@
+/* STV-MAP-090: source NKM_FADE_IN_OUT full-screen black raycast surface. */
+.overlay {
+  display: none;
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}

@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Character Cost";
+  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* NKM_UI_UNIT_INFO proportions, reduced 20% from the original 0.7 scale. */
+.cost {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 48.72px;
+  width: 48.72px;
+  height: 42.56px;
+}
+
+.background {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Original Text: Rajdhani-SemiBold + Bold, size 50, offset (-3, -1). */
+.value {
+  position: absolute;
+  left: calc(50% - 1.68px);
+  top: calc(50% + 0.56px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42.9184px;
+  height: 42.9184px;
+  font-family: "Character Cost", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}

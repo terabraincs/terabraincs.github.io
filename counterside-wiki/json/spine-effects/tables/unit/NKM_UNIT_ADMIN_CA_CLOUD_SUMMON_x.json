@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "bundle": "local-evidence\\Documents\\GitHub\\CS_asset\\tools\\CounterSide_decryption_tool-main\\1차 복호화\\Assetbundles\\ab_script_unit_data_unit_templet",
+    "pathId": "2818137496858897290",
+    "payloadDecodeMethod": "crypto2",
+    "payloadSha256": "4830aa4e620a40bd327a4f39b2fabf89c92e1a7cce0b4318b611de949f8076f5",
+    "clientRequestedName": "NKM_UNIT_ADMIN_CA_CLOUD_SUMMON"
+  },
+  "globals": {
+    "NKMUnitTemplet": {
+      "m_AttackedTargetTime": 1,
+      "m_NKC_TEAM_COLOR_TYPE": "NTCT_ONLY_SHADOW",
+      "m_SeeRange": 200,
+      "m_SeeRangeMax": 300,
+      "m_SeeTarget": false,
+      "m_SpeedRun": 0,
+      "m_SpriteOffsetX": 0,
+      "m_SpriteOffsetY": 0,
+      "m_SpriteScale": 1.2,
+      "m_TargetNearRange": 200,
+      "m_UnitSizeX": 250,
+      "m_UnitSizeY": 400,
+      "m_bAttackedTarget": false,
+      "m_bNoDamageState": true,
+      "m_bNoMove": true,
+      "m_bShowGage": false,
+      "m_bUseMotionBlur": true,
+      "m_dicNKMUnitState": [
+        {
+          "m_AnimEndChangeState": "USN_ASTAND",
+          "m_AnimName": "ASTAND",
+          "m_NKM_UNIT_STATE_TYPE": "NUST_START",
+          "m_StateName": "USN_START",
+          "m_bAnimLoop": false,
+          "m_fAnimSpeed": 1.5,
+          "m_listNKMEventEffect": [
+            {
+              "m_AnimName": "BASE",
+              "m_EffectName": "AB_FX_UNIT_ADMIN_CA_CLOUD_SKILL1",
+              "m_OffsetX": 0,
+              "m_OffsetY": 0,
+              "m_OffsetZ": 0,
+              "m_bAnimTime": true,
+              "m_fEventTime": 0.03333333333333333,
+              "m_fScaleFactor": 0.8
+            }
+          ],
+          "m_listNKMEventSound": [
+            {
+              "m_bAnimTime": true,
+              "m_fEventTime": 0.3,
+              "m_fLocalVol": 1,
+              "m_listSoundName": [
+                "FX_COMBAT_ONLY_ADMIN_CA_CLOUD_ACTIVE_1"
+              ]
+            }
+          ]
+        },
+        {
+          "m_AnimName": "ASTAND",
+          "m_NKM_UNIT_STATE_TYPE": "NUST_ASTAND",
+          "m_StateName": "USN_ASTAND",
+          "m_bAnimLoop": true
+        },
+        {
+          "m_AnimName": "ASTAND",
+          "m_NKM_UNIT_STATE_TYPE": "NUST_DIE",
+          "m_StateName": "USN_DAMAGE_DIE",
+          "m_bAnimLoop": false,
+          "m_listNKMEventDie": [
+            {
+              "m_bAnimTime": true,
+              "m_bImmediateDie": true,
+              "m_fEventTime": 0
+            }
+          ]
+        },
+        {
+          "m_AnimEndChangeState": "USN_DAMAGE_STAND",
+          "m_AnimEndDyingState": "USN_DAMAGE_DIE",
+          "m_AnimName": "ASTAND",
+          "m_FootOffLandChangeState": "USN_DAMAGE_AIR_DOWN",
+          "m_NKM_UNIT_STATE_TYPE": "NUST_DAMAGE",
+          "m_StateName": "USN_DAMAGE_DOWN",
+          "m_bAnimLoop": false
+        }
+      ],
+      "m_fDamageUpFactor": 0,
+      "m_fForceRespawnZposMax": 0.4,
+      "m_fForceRespawnZposMin": 0.4,
+      "m_fShadowScaleX": 0,
+      "m_fShadowScaleY": 0,
+      "m_listStaticBuffData": [
+        {
+          "m_BuffStrID": "BUFF_UNIT_ADMIN_CA_CLOUD_SKILL1_IMMUNE_STUN"
+        },
+        {
+          "m_BuffStatLevel": 30,
+          "m_BuffStrID": "BUFF_UNIT_ADMIN_CA_CLOUD_SKILL1"
+        },
+        {
+          "m_BuffStrID": "DEBUFF_UNIT_ADMIN_CA_CLOUD_SKILL1"
+        }
+      ]
+    }
+  }
+}

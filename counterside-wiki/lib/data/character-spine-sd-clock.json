@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "initial": {
+    "freeze": false,
+    "unscaledTime": false,
+    "timeScale": 1,
+    "useHalfUpdate": false,
+    "globalUseHalfUpdate": false,
+    "updateThisFrame": false,
+    "updateDeltaTime": 0
+  },
+  "gameOptions": {
+    "frameLimits": {
+      "Thirty": 0,
+      "Sixty": 1
+    },
+    "animationQualities": {
+      "Normal": 0,
+      "High": 1
+    },
+    "initial": {
+      "GameFrameLimit": 1,
+      "AnimationQuality": 0
+    },
+    "halfUpdateWhen": {
+      "GameFrameLimit": 1,
+      "AnimationQualityNot": 1
+    },
+    "frameRates": {
+      "zero": 30,
+      "nonzero": 60
+    }
+  }
+}

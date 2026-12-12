@@ -1,0 +1,41 @@
+.plane {
+  container-type: size;
+  height: var(--awaken-plane-height);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--awaken-rotation)) scale(var(--awaken-scale));
+  transform-origin: center;
+  width: var(--awaken-plane-width);
+}
+
+.mirror {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+.texture {
+  animation: awaken-circuit-uv var(--awaken-duration) linear infinite;
+  background-repeat: repeat;
+  background-size: 100cqw var(--awaken-tile-height);
+  height: 100%;
+  position: absolute;
+  width: 100%;
+  will-change: background-position;
+}
+
+@keyframes awaken-circuit-uv {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: var(--awaken-travel-x) calc(-1 * var(--awaken-tile-height));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texture {
+    animation: none;
+  }
+}
