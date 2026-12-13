@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { pagesRuntimeAssetUrl } from "@/lib/cloudflareAssets";
 import { mountStorySlicedSurface } from "@/lib/storySlicedSurfaceDom";
 import graphics from "@/lib/storyRelatedGraphicsData.json";
 import StorySlicedImage from "./StorySlicedImage";
@@ -30,7 +31,7 @@ export default function StoryRelatedGraphic({ kind, className }: {
     style={{ opacity: graphics[kind].tint[3] / 255 }}>
     <svg viewBox="0 0 1 1" width="100%" height="100%" preserveAspectRatio="none"
       style={{ position: "absolute", inset: 0, visibility: "hidden", pointerEvents: "none" }} />
-    <StorySlicedImage src={graphics[kind].src} sprite={graphics[kind]}
+    <StorySlicedImage src={pagesRuntimeAssetUrl(graphics[kind].src)} sprite={graphics[kind]}
       width={kind === "deco" ? 60 : 430} height={kind === "title" ? 50 : kind === "deco" ? 30 : kind === "bg" ? 80 : 2} />
   </span>;
 }
