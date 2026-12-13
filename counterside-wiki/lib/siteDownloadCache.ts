@@ -73,7 +73,9 @@ export async function readSiteDownload(cache: Cache, key: string, expectedBytes?
     const response = await cache.match(key);
     if (!response) return;
     const savedAt = Number(response.headers.get(savedAtHeader));
-    if (!savedAt || Date.now() - savedAt >= maxAgeMs) return;
+    // Theme parts are content-addressed. Keep them until story data is cleared.
+    const immutableTheme = /\/site-runtime\/parts\/story-themes\/[a-f0-9]{64}\.(zip|bin)$/u.test(key);
+    if (!savedAt || (!immutableTheme && Date.now() - savedAt >= maxAgeMs)) return;
     if (expectedBytes !== undefined && Number(response.headers.get(savedBytesHeader)) !== expectedBytes) return;
     const headers = new Headers(response.headers);
     headers.delete(savedAtHeader);

@@ -32,7 +32,7 @@ import { getStoryMouseCancelAction } from "@/lib/storyPlayback";
 import { playStoryUiPointerSound } from "@/lib/storyUiAudio";
 import {
   getActiveStoryThemeState,
-  playStoryTheme,
+  playStoryNodeTheme,
 } from "@/lib/storyThemeAudio";
 import {
   getStoryUnityScrollRectDragFrame,
@@ -1481,7 +1481,7 @@ export default function StorySeasonalViewer({
         if (nextEpisode.bgmPath) {
           // The client passes force=false: identical tracks keep their time,
           // and an episode without BGM only hides the label.
-          playStoryTheme(nextEpisode.bgmPath);
+          playStoryNodeTheme(nextEpisode.bgmPath);
         }
         setActiveThemeState(getActiveStoryThemeState());
         setTransitionPhase("in");
@@ -1596,7 +1596,7 @@ export default function StorySeasonalViewer({
     }, SELECTION_FADE_MS);
 
     if (defaultEpisode?.bgmPath) {
-      playStoryTheme(defaultEpisode.bgmPath);
+      playStoryNodeTheme(defaultEpisode.bgmPath);
       themeStateFrame = window.requestAnimationFrame(() => {
         setActiveThemeState(getActiveStoryThemeState());
       });

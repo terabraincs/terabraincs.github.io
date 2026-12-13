@@ -1,9 +1,14 @@
 import HubCard from "@/components/HubCard";
 import SitePage from "@/components/SitePage";
-import { getCutsceneCoverImagePath } from "@/lib/cutscenes";
+import { cloudflareAssetUrl } from "@/lib/cloudflareAssets";
 import { getWebtoonCover } from "@/lib/webtoons";
 import { cloudflareImageUrl } from "@/lib/cloudflareDirectAssets";
 import { SITE_NAME } from "@/lib/siteBrand";
+
+// Keep the home cards independent of the full gallery and menu ZIPs.
+function homeThumbnail(file: string) {
+  return cloudflareAssetUrl(`/site-runtime/media/home/${file}.webp`);
+}
 
 const webtoonCover = getWebtoonCover();
 const hubCards = [
@@ -16,14 +21,12 @@ const hubCards = [
   {
     title: "장비",
     href: "/equipment",
-    imagePath:
-      "/equipment/equip_image/AB_INVEN_ICON_IQI_EQUIP_COUNTER_WEAPON_T7_RELIC_A_SSR.png",
+    imagePath: homeThumbnail("equipment.0e59ccbee21ddf54"),
   },
   {
     title: "함선",
     href: "/ships",
-    imagePath:
-      "/ship/ship_ilust/AB_UNIT_FACE_CARD_NKM_SHIP_A_GLEIPNIR.png",
+    imagePath: homeThumbnail("ships.cf459aa464cbc7c1"),
   },
   {
     title: "오퍼레이터",
@@ -33,13 +36,12 @@ const hubCards = [
   {
     title: "수집 요소",
     href: "/collection",
-    imagePath:
-      "/collection/emblem/AB_INVEN_ICON_IMI_ITEM_EMBLEM_BASIC_ANNIVERSARY_10.png",
+    imagePath: homeThumbnail("collection.ce678f8b4252fcd5"),
   },
   {
     title: "주크박스",
     href: "/music",
-    imagePath: "/music/BGM_COVER_OST_1.png",
+    imagePath: homeThumbnail("music.63f72da96eb65774"),
     imagePosition: "center 30%",
   },
   {
@@ -51,12 +53,12 @@ const hubCards = [
   {
     title: "일러스트",
     href: "/illustrations",
-    imagePath: getCutsceneCoverImagePath(),
+    imagePath: homeThumbnail("illustrations.54520fc11edc8f03"),
   },
   {
     title: "인게임 가이드",
     href: "/guide",
-    imagePath: "/guide/images/NKM_UI_TUTORIAL_PF_SYSTEM_LOBBY_1_BG-e80e183644.png",
+    imagePath: homeThumbnail("guide.50dcc6aea46c58e3"),
   },
   {
     title: "스토리 뷰어",

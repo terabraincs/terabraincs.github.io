@@ -1,10 +1,12 @@
 import { createStoryAudio } from "@/lib/storyAudioCache";
 import { getStoryClientAudioVolume } from "@/lib/storyAudioVolume";
-import { setSiteMediaVolume } from "@/lib/siteMediaVolume";
+import { setSiteMediaSource, setSiteMediaVolume } from "@/lib/siteMediaVolume";
+import { openStoryThemeStream } from "@/lib/storyThemeParts";
 
 type ActiveStoryTheme = {
   audio: HTMLAudioElement;
   url: string;
+  close?: () => void;
 };
 
 let activeStoryTheme: ActiveStoryTheme | null = null;
@@ -17,11 +19,16 @@ function normalizeAudioUrl(path: string) {
   return new URL(path, window.location.href).href;
 }
 
+export function playStoryNodeTheme(path: string) {
+  return playStoryTheme(path, 1, undefined, false, true);
+}
+
 export function playStoryTheme(
   path: string,
   volume = 1,
   startTime?: number,
   restart = false,
+  nodeTheme = false,
 ) {
   const url = normalizeAudioUrl(path);
   const normalizedLocalVolume = Math.min(Math.max(volume, 0), 1);
@@ -54,7 +61,8 @@ export function playStoryTheme(
 
   stopStoryTheme();
 
-  const audio = createStoryAudio(url);
+  const stream = nodeTheme ? openStoryThemeStream(url) : undefined;
+  const audio = stream ? new Audio() : createStoryAudio(url);
   audio.loop = true;
   setSiteMediaVolume(audio, "bgm", normalizedVolume);
 
@@ -62,12 +70,29 @@ export function playStoryTheme(
     audio.currentTime = Math.max(requestedTime, 0);
   }
 
-  activeStoryTheme = { audio, url };
-  void audio.play().catch(() => {
+  activeStoryTheme = { audio, url, close: stream?.close };
+  function failed() {
     if (activeStoryTheme?.audio === audio) {
+      activeStoryTheme.close?.();
       activeStoryTheme = null;
     }
-  });
+  }
+  if (stream) {
+    const fallback = () => {
+      if (activeStoryTheme?.audio !== audio || !activeStoryTheme.close) return;
+      activeStoryTheme.close();
+      activeStoryTheme.close = undefined;
+      const position = audio.currentTime;
+      setSiteMediaSource(audio, url);
+      if (position > 0) audio.currentTime = position;
+      void audio.play().catch(failed);
+    };
+    audio.addEventListener("error", fallback, { once: true });
+    setSiteMediaSource(audio, stream.url);
+    void audio.play().catch(fallback);
+  } else {
+    void audio.play().catch(failed);
+  }
 
   return audio;
 }
@@ -96,5 +121,6 @@ export function getActiveStoryThemeState() {
 
 export function stopStoryTheme() {
   activeStoryTheme?.audio.pause();
+  activeStoryTheme?.close?.();
   activeStoryTheme = null;
 }

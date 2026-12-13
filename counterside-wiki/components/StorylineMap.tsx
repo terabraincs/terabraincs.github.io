@@ -56,9 +56,10 @@ import {
 } from "@/lib/storyUiAudio";
 import {
   getActiveStoryThemeState,
-  playStoryTheme,
+  playStoryNodeTheme,
   stopStoryTheme,
 } from "@/lib/storyThemeAudio";
+import { prepareStoryThemes } from "@/lib/storyThemeParts";
 import {
   STORY_OMEN_NODE_CANVAS_WITHIN_BUTTON,
   STORY_OMEN_NODE_HIT_TARGET,
@@ -2352,6 +2353,8 @@ export default function StorylineMap({
     seasonalViewerEpisodeId === null &&
     !isOmenViewerOpen;
 
+  useEffect(prepareStoryThemes, []);
+
   useEffect(() => {
     let active = true;
 
@@ -2542,7 +2545,7 @@ export default function StorylineMap({
       return;
     }
 
-    playStoryTheme(node.bgmPath);
+    playStoryNodeTheme(node.bgmPath);
   };
 
   const clearShortcutFocusRun = useCallback(

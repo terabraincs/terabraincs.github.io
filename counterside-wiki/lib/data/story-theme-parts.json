@@ -1,0 +1,434 @@
+{
+  "archives": [
+    {
+      "file": "532c1b4c0029e183e1c2cd7a3ef0f651dfc260dc8d3781239797fb383668fbe6.zip",
+      "size": 19983744
+    },
+    {
+      "file": "dc2eea8bbe2506c5457890b5ffa3a2cb80dc94e331c829db6692e7cf87167fb8.zip",
+      "size": 20226243
+    }
+  ],
+  "tracks": {
+    "BATTLE_SUMMER_01.ogg": {
+      "archive": 0,
+      "offset": 50,
+      "length": 668750,
+      "tail": "5fb4c917fb2cc1fc693c04eab79cfa3a807e7123cebf7120888c2d7ff0e8405e.bin",
+      "size": 3793157
+    },
+    "CUTSCENE_CONSPIRACY.ogg": {
+      "archive": 0,
+      "offset": 668853,
+      "length": 636209,
+      "tail": "f503ef3e44f65c9a65b102b6a752cf0731794bbc9cc82078fd11cafc90659a3b.bin",
+      "size": 5268526
+    },
+    "CUTSCENE_FLASHBACK.ogg": {
+      "archive": 0,
+      "offset": 1305114,
+      "length": 688411,
+      "tail": "c51b4d96fb8b00e5d7adcd140edb4e640a4043af0ceaf27f37e04c28ca7440c9.bin",
+      "size": 4444644
+    },
+    "CUTSCENE_HOPE.ogg": {
+      "archive": 0,
+      "offset": 1993572,
+      "length": 620508,
+      "tail": "cc2695f808dc31135cdfabb7d0fabed592ca41bddd0091cf1a7695fa28a7de8e.bin",
+      "size": 4590161
+    },
+    "CUTSCENE_LONELY.ogg": {
+      "archive": 0,
+      "offset": 2614129,
+      "length": 653893,
+      "tail": "0ae916a9984eeeca8ba79d867efc4b9b9c8cd9af7f84e13c1575727407ab807d.bin",
+      "size": 4405905
+    },
+    "CUTSCENE_TALK_02.ogg": {
+      "archive": 0,
+      "offset": 3268072,
+      "length": 655121,
+      "tail": "a5ccc54a3a83daca1abf43f37bbfbdc118e1e74ae27bbe106449bdbe16f78f8b.bin",
+      "size": 4019215
+    },
+    "CUTSCENE_TALK_03.ogg": {
+      "archive": 0,
+      "offset": 3923243,
+      "length": 701742,
+      "tail": "be99ccc6ca1ef9ac6022a7be9e59795e40831dd82e0fb3508e30a4b01226daa2.bin",
+      "size": 3985858
+    },
+    "CUTSCENE_TALK_07.ogg": {
+      "archive": 0,
+      "offset": 4625035,
+      "length": 656643,
+      "tail": "6a2fccfdb986dd49035f284e74b9c03bac098ea2b5f3f6553881ac422c4e23f5.bin",
+      "size": 4224922
+    },
+    "NEW_WORLD_INST.ogg": {
+      "archive": 0,
+      "offset": 5281726,
+      "length": 646848,
+      "tail": "d60def27b889baad40aa94d2aecbd809615ee68b9b3b0ec1ab0a974ae73019c5.bin",
+      "size": 5958358
+    },
+    "THEMA_ACADEMY.ogg": {
+      "archive": 0,
+      "offset": 5928621,
+      "length": 655482,
+      "tail": "cc5e7beb6cbec590ec5799dec2037e3435a3202917272fc6174daa481ef208ad.bin",
+      "size": 3891909
+    },
+    "THEMA_ADMIN.ogg": {
+      "archive": 0,
+      "offset": 6584148,
+      "length": 641163,
+      "tail": "6c45fc641ffd4e7236ce32e123065b54624e4254fec852e0bd320091c9c1c473.bin",
+      "size": 3654783
+    },
+    "THEMA_ALPHATRIX.ogg": {
+      "archive": 0,
+      "offset": 7225360,
+      "length": 665871,
+      "tail": "84a2ec545946a175d4551902912d3b41b80014627dbff1bba650bf27f8bc4904.bin",
+      "size": 3515338
+    },
+    "THEMA_BOSS_PAWN.ogg": {
+      "archive": 0,
+      "offset": 7891280,
+      "length": 658767,
+      "tail": "022c17722b638cbfcb812fb03e0e5c6b308d0a202cc6be85d3e4cc895b6cf1ff.bin",
+      "size": 4358508
+    },
+    "THEMA_CA_BIRDCAGE.ogg": {
+      "archive": 0,
+      "offset": 8550098,
+      "length": 652953,
+      "tail": "5ce64a214fbbc827c31fde9927a8d6f357b5ff04b11d9ae16d2e92a3a6428534.bin",
+      "size": 6911550
+    },
+    "THEMA_CA_BLUE.ogg": {
+      "archive": 0,
+      "offset": 9203098,
+      "length": 625834,
+      "tail": "1973041dc17f5ddf29f88b01c8934a0b8815dc7d76022841e0379ccebb0a980b.bin",
+      "size": 5996343
+    },
+    "THEMA_CA_CAT.ogg": {
+      "archive": 0,
+      "offset": 9828978,
+      "length": 651179,
+      "tail": "41d8aaf85eb669c868e550609f4033f2c170883a4489d29d6002cc1c703632d2.bin",
+      "size": 4932405
+    },
+    "THEMA_CA_CHARLOTTE.ogg": {
+      "archive": 0,
+      "offset": 10480209,
+      "length": 622777,
+      "tail": "4e791f48935c6427410d8728eeaf8588d437e2d3c582ea168a6f9a10a858316b.bin",
+      "size": 6980693
+    },
+    "THEMA_CA_CHIFUYU_02.ogg": {
+      "archive": 0,
+      "offset": 11103039,
+      "length": 679149,
+      "tail": "ad236a11165cb561bdceb10f5474f82b9a375c394032ca6c40925381ee7dd15c.bin",
+      "size": 5767121
+    },
+    "THEMA_CA_DELTA_KYLE_AP_03.ogg": {
+      "archive": 0,
+      "offset": 11782247,
+      "length": 703259,
+      "tail": "3f7840e07a60ed92d9b36db2c8166c96a31bbb63322a092d4209c4168adc2dff.bin",
+      "size": 3599312
+    },
+    "THEMA_CA_DINO.ogg": {
+      "archive": 0,
+      "offset": 12485553,
+      "length": 677824,
+      "tail": "01c220b1819486b60d1fb26303165497e78b83aa033d61a3ccf821a558cb37fe.bin",
+      "size": 3985375
+    },
+    "THEMA_CA_HUNTRESS_02.ogg": {
+      "archive": 0,
+      "offset": 13163431,
+      "length": 732343,
+      "tail": "d26512c6d97f571cab604de204be0b13236e2ebb335efa53400aeb12c064ac8d.bin",
+      "size": 2527189
+    },
+    "THEMA_CA_MAVKA.ogg": {
+      "archive": 0,
+      "offset": 13895822,
+      "length": 673123,
+      "tail": "9e1ae6eee8cb70495ea21f074204ffab65589c17215f5ba4ecc315f8e5e1fc60.bin",
+      "size": 6535110
+    },
+    "THEMA_CA_REGINA.ogg": {
+      "archive": 0,
+      "offset": 14568994,
+      "length": 676752,
+      "tail": "08ae6bfd80544e7d6eddd97abe7d1d45760a0e19e352fd27dc104f6a4ee91672.bin",
+      "size": 6761372
+    },
+    "THEMA_CA_SIGMA_02.ogg": {
+      "archive": 0,
+      "offset": 15245797,
+      "length": 715283,
+      "tail": "948b1d481872ddfec6dc25a1b0ed926dc991a0b5d3369a6f85e3abae942286b7.bin",
+      "size": 4420300
+    },
+    "THEMA_CA_SURYA.ogg": {
+      "archive": 0,
+      "offset": 15961128,
+      "length": 668315,
+      "tail": "71bb89788b3cd12c328b33ef503380cfa19bc275722cc4cee786f005e31301ba.bin",
+      "size": 6864817
+    },
+    "THEMA_CA_SWAN.ogg": {
+      "archive": 0,
+      "offset": 16629490,
+      "length": 675787,
+      "tail": "630aff122170822a6b407445223626422c0ac209c161c17aa2961a4c981f6d77.bin",
+      "size": 7119514
+    },
+    "THEMA_CA_TWINTAIL.ogg": {
+      "archive": 0,
+      "offset": 17305328,
+      "length": 628595,
+      "tail": "1052ace3b1fee4da788eaa56e679885553b2a3b7c5c9e3da8e930437807ae19c.bin",
+      "size": 5263849
+    },
+    "THEMA_CHILD.ogg": {
+      "archive": 0,
+      "offset": 17933968,
+      "length": 718073,
+      "tail": "7bba76558def45f0556ab4357b6c30cf2512834c1de2cf76909e518d3b58877d.bin",
+      "size": 3554024
+    },
+    "THEMA_CITY_CAMPAMENTO.ogg": {
+      "archive": 0,
+      "offset": 18652096,
+      "length": 684694,
+      "tail": "fc17084570e47ccf8b42cd4e62b5f07b5dc9f9bc3221f849cbf3fe71301e5f1d.bin",
+      "size": 4405358
+    },
+    "THEMA_CITY_CHAMBER.ogg": {
+      "archive": 0,
+      "offset": 19336842,
+      "length": 644906,
+      "tail": "4c3b01f1681c8d6465ed5e1aa68401cfb2dd4b285db97fb312a115143ddb2d5a.bin",
+      "size": 5417564
+    },
+    "THEMA_CITY_CHARADE.ogg": {
+      "archive": 1,
+      "offset": 52,
+      "length": 692286,
+      "tail": "01ab0dabb6d236960c25a37f61e422dd31ff44a6da00982f2edd2683facf4a41.bin",
+      "size": 4587762
+    },
+    "THEMA_CITY_FRONTBAY.ogg": {
+      "archive": 1,
+      "offset": 692391,
+      "length": 717041,
+      "tail": "37eb3ea08f9fa4d1d2bf6bbf40280c11d83d981dfe6c08325a41c82c34ee1af3.bin",
+      "size": 6170181
+    },
+    "THEMA_CITY_G1.ogg": {
+      "archive": 1,
+      "offset": 1409479,
+      "length": 684840,
+      "tail": "d46adf4a9b3c6870fbdfe3d0b62e915c265d128dbf50e6559ff0698351ed72c2.bin",
+      "size": 4953208
+    },
+    "THEMA_CITY_LOTUS.ogg": {
+      "archive": 1,
+      "offset": 2094369,
+      "length": 756300,
+      "tail": "bb88fbd6f4277c82c1b8e20644b80672a599177cf2e84a7335f6d008d2ad9700.bin",
+      "size": 4911621
+    },
+    "THEMA_CROSSROAD.ogg": {
+      "archive": 1,
+      "offset": 2850718,
+      "length": 614154,
+      "tail": "744ab4ac7fcf3e76ae43f4f9a424c75a2c6cf6927da5a68d521011ecd55e5cd0.bin",
+      "size": 4445870
+    },
+    "THEMA_CS_ORCHESTRA.ogg": {
+      "archive": 1,
+      "offset": 3464924,
+      "length": 667203,
+      "tail": "e435f6d0b1fee55cf73a9c8c1ec709de47a702837f9ec9522e339d7376e2e7df.bin",
+      "size": 3471817
+    },
+    "THEMA_CURIAN_02.ogg": {
+      "archive": 1,
+      "offset": 4132176,
+      "length": 598360,
+      "tail": "20e8dd36b57f582cbb124dda58505a0891d5666cc15097ec529219c010adab17.bin",
+      "size": 3077986
+    },
+    "THEMA_ESPR.ogg": {
+      "archive": 1,
+      "offset": 4730580,
+      "length": 770304,
+      "tail": "68880ac04b155b3a3d85b74e2965a616608c4d76fb6d88700e481907cfac207e.bin",
+      "size": 3330838
+    },
+    "THEMA_FLORA_MAID_SERVICE_02.ogg": {
+      "archive": 1,
+      "offset": 5500945,
+      "length": 677510,
+      "tail": "9d221b58061c6b052f8205a84a948142b63d1eabc49169afd1535f892249909c.bin",
+      "size": 2952962
+    },
+    "THEMA_GAMECIRCLE_02.ogg": {
+      "archive": 1,
+      "offset": 6178508,
+      "length": 709014,
+      "tail": "2f0101395d77896021e78d798ddd4e43276ade14cf4121a0ba443a04ce79b47c.bin",
+      "size": 2418151
+    },
+    "THEMA_GREMORY.ogg": {
+      "archive": 1,
+      "offset": 6887569,
+      "length": 674128,
+      "tail": "874df321b94e1324bd19b3371225e0f3ba4d0e9210ac7c72e6791d321a77e612.bin",
+      "size": 3425315
+    },
+    "THEMA_HORIZON_02.ogg": {
+      "archive": 1,
+      "offset": 7561747,
+      "length": 627213,
+      "tail": "21ab062ff95b5e20d70022585fb78f431e08da0735f6f1dd02dcbb3bb37070c8.bin",
+      "size": 5550077
+    },
+    "THEMA_MILITIA.ogg": {
+      "archive": 1,
+      "offset": 8189007,
+      "length": 637955,
+      "tail": "1227972a4db6e4dc997b31ab4c326511daee7ae74aa60b94987c31bb998bb936.bin",
+      "size": 3289111
+    },
+    "THEMA_NANAHARA_01.ogg": {
+      "archive": 1,
+      "offset": 8827013,
+      "length": 635999,
+      "tail": "7cb25f7b4deb1bbe8da0794111d671cf29e29b7e74a5ca72b4e7e628cb219c60.bin",
+      "size": 3616058
+    },
+    "THEMA_NIGHTMARE.ogg": {
+      "archive": 1,
+      "offset": 9463061,
+      "length": 705866,
+      "tail": "1e9cb81d1e836e754c821a9e107e62c8f505a1faeade29706ad9b5697072546a.bin",
+      "size": 5459277
+    },
+    "THEMA_ORCA_SAD.ogg": {
+      "archive": 1,
+      "offset": 10168975,
+      "length": 735609,
+      "tail": "519231e3815d7694591c7fd41c51130a9a12f1c99fd1ea9cd3c2d5ee4316cc57.bin",
+      "size": 6049065
+    },
+    "THEMA_POLICE_SWAT_4.ogg": {
+      "archive": 1,
+      "offset": 10904637,
+      "length": 665702,
+      "tail": "25cfe0d5abb89a4231955893284f0a4578af0f8c04b8515c70ecd73ecae83823.bin",
+      "size": 4063857
+    },
+    "THEMA_PRYDWEN.ogg": {
+      "archive": 1,
+      "offset": 11570386,
+      "length": 674989,
+      "tail": "3343e9300f2a524e18ce43eab55f06cbe9cf1cbad5ef4f56f2353092adcea0b8.bin",
+      "size": 3822026
+    },
+    "THEMA_SECURITY_AGENT.ogg": {
+      "archive": 1,
+      "offset": 12245429,
+      "length": 664942,
+      "tail": "44f5ed11e118c725fc3fb305f002522384e1619dd0e1fe245fc62b58873c16ec.bin",
+      "size": 4735338
+    },
+    "THEMA_SECURITY_AGENT_02.ogg": {
+      "archive": 1,
+      "offset": 12910428,
+      "length": 655959,
+      "tail": "ba6e3fccb2549c28d3186f6f1ecb2590d4b8009cdfe1ae3ea30ab5ad499ec7d2.bin",
+      "size": 4078968
+    },
+    "THEMA_SIGMA.ogg": {
+      "archive": 1,
+      "offset": 13566432,
+      "length": 656121,
+      "tail": "66ced880241f9f714b8407877f13124bdf89fb476be4a10bb517a02a34f7a496.bin",
+      "size": 3634545
+    },
+    "THEMA_SOF_JOHN.ogg": {
+      "archive": 1,
+      "offset": 14222601,
+      "length": 678822,
+      "tail": "afa1856247a229b7c94dd6efb2d401f37409e554982544aec0218ae198ef5fc0.bin",
+      "size": 4606392
+    },
+    "THEMA_STREGA.ogg": {
+      "archive": 1,
+      "offset": 14901469,
+      "length": 671735,
+      "tail": "b24b81dad8a9a02ba68d4aa7fde21936e07973901f6bb7136aeb701716b44cce.bin",
+      "size": 3160774
+    },
+    "THEMA_SUMMER.ogg": {
+      "archive": 1,
+      "offset": 15573250,
+      "length": 682342,
+      "tail": "798a34bbb393321b2500350d51ba41d8bcbb68c2af693f60fa30abc77e020867.bin",
+      "size": 3698476
+    },
+    "THEMA_SUMMER_02.ogg": {
+      "archive": 1,
+      "offset": 16255641,
+      "length": 600749,
+      "tail": "08254654b3c9fb20c684ab8deb3ad8b12b2cfc77f294919a91c2d4a3c266e6e9.bin",
+      "size": 2243000
+    },
+    "THEMA_SWAN_LAKE_WITHINTRO.ogg": {
+      "archive": 1,
+      "offset": 16856449,
+      "length": 632306,
+      "tail": "9e749f588422fa222a543d4bbd62119be52d3110a24c949f743c4a79aeb97e04.bin",
+      "size": 6409466
+    },
+    "THEMA_WHITERABBIT.ogg": {
+      "archive": 1,
+      "offset": 17488806,
+      "length": 717208,
+      "tail": "4d371e7206b8761bf316407fd75423546f2b7f953ec34ff95b520a922f4c41ae.bin",
+      "size": 4119591
+    },
+    "THEMA_WOLFSBANE.ogg": {
+      "archive": 1,
+      "offset": 18206063,
+      "length": 623113,
+      "tail": "4aa5e0588a75a3059adeba0304fd5e9c0dd7b8c10211396cd5fb79e19c495661.bin",
+      "size": 4205067
+    },
+    "THEMA_XMAS.ogg": {
+      "archive": 1,
+      "offset": 18829220,
+      "length": 714908,
+      "tail": "0e62867e16c754fae905be74dcb01bf71409ede98d969553031100cd2057f5bc.bin",
+      "size": 3041132
+    },
+    "UI_DIVE.ogg": {
+      "archive": 1,
+      "offset": 19544169,
+      "length": 680081,
+      "tail": "a38aa18fbf4476ebc366576fe17b0937b6e624a1359f06b014d7fc0652f250ea.bin",
+      "size": 5264897
+    }
+  }
+}
