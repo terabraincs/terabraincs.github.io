@@ -1,22 +1,13 @@
 .settings {
+  margin-block: -4px;
+}
+
+.overlay {
   position: fixed;
   z-index: 130;
   top: 75%;
   right: max(12px, calc(env(safe-area-inset-right) + 4px));
   transform: translateY(-50%);
-}
-
-:global(body:has([data-story-mobile-viewport])) .settings[data-site-settings-placement="floating"],
-:global(body:has([data-webtoon-original])) .settings {
-  display: none;
-}
-
-@media (width < 40rem) {
-  :global(body:has([data-home-hub])) .settings {
-    top: auto;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    transform: none;
-  }
 }
 
 .trigger,
@@ -31,8 +22,7 @@
   width: 56px;
   height: 56px;
   border: 0;
-  border-radius: 50%;
-  background: #171a21;
+  background: transparent;
 }
 
 :global(body:has([data-story-cutscene="true"])) .trigger {
@@ -49,7 +39,10 @@
   line-height: 1;
 }
 
-.trigger:hover,
+.trigger:hover {
+  color: #fff;
+}
+
 .close:hover {
   background: #373a3d;
 }

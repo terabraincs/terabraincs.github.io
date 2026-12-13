@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import SiteSettings from "@/components/SiteSettings";
 import styles from "./StoryMobileViewport.module.css";
 
 const MOBILE_QUERY = "(hover: none) and (pointer: coarse)";
@@ -180,9 +179,8 @@ export default function StoryMobileViewport({ children, header, footer }: {
           </div>
           </main>
           {footer}
-          <SiteSettings placement="story" />
         </div>
-      ) : <SiteSettings placement="story" />}
+      ) : null}
     </div>
   );
 }

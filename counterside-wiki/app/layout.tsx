@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import StoryOperationScrollHotkeyOverlayProvider from "@/components/story/StoryOperationScrollHotkeyOverlay";
-import SiteSettings from "@/components/SiteSettings";
+import { SiteAudioGesture } from "@/components/SiteSettings";
 import { SITE_NAME } from "@/lib/siteBrand";
 import machineGap from "./machine-gap.png";
 import "./globals.css";
@@ -24,7 +24,7 @@ export default function RootLayout({
         <StoryOperationScrollHotkeyOverlayProvider>
           {children}
         </StoryOperationScrollHotkeyOverlayProvider>
-        <SiteSettings placement="floating" />
+        <SiteAudioGesture />
       </body>
     </html>
   );

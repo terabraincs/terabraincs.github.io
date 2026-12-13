@@ -6,6 +6,7 @@ import Link from "next/link";
 import StoryWaitBox from "@/components/story/StoryWaitBox";
 import type { MatchTenConfig } from "@/lib/matchTen";
 import { miniGames, type MinigamePreparationProps } from "@/lib/minigames";
+import SiteSettings from "@/components/SiteSettings";
 import { registerPreparedMinigameAssets } from "@/lib/minigameAssets";
 import { prepareMinigameAssets } from "@/lib/prepareMinigameAssets";
 import styles from "./MinigameLaunch.module.css";
@@ -58,6 +59,7 @@ export default function MinigameLaunch(props: LaunchProps) {
   const runtime: MinigamePreparationProps = { active: !loading, onPrepared, onPreparationError };
   return (
     <div className="flex min-w-0 flex-1 flex-col" data-minigame-launch={state.phase}>
+      {game !== "match-ten" && <SiteSettings overlay />}
       {(state.phase === "prepare" || state.phase === "ready") && (
         <div className="flex min-w-0 flex-1 flex-col" inert={loading} style={loading ? { visibility: "hidden" } : undefined}>
           {props.game === "match-ten" ? <MatchTenGame config={props.config} {...runtime} />

@@ -34,7 +34,13 @@ const volumeStep = 5;
 const dataLabels = { spine: "스파인", story: "스토리", minigame: "미니게임" } satisfies Record<SiteDownloadCategory, string>;
 const dataCategories = Object.keys(dataLabels) as SiteDownloadCategory[];
 
-export default function SiteSettings({ placement }: { placement: "floating" | "story" }) {
+// Audio must still unlock on touch devices on pages without the site header.
+export function SiteAudioGesture() {
+  useEffect(registerSiteAudioGesture, []);
+  return null;
+}
+
+export default function SiteSettings({ overlay = false }: { overlay?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const downloadSizeRead = useRef(0);
   const title = useId();
@@ -43,10 +49,6 @@ export default function SiteSettings({ placement }: { placement: "floating" | "s
   const [clearing, setClearing] = useState<SiteDownloadCategory | null>(null);
   const [dataMessage, setDataMessage] = useState("");
   const [downloadSizes, setDownloadSizes] = useState<Partial<Record<SiteDownloadCategory, number | null>>>({});
-
-  useEffect(() => {
-    if (placement === "floating") return registerSiteAudioGesture();
-  }, [placement]);
 
   function applyValue(category: SiteAudioLevel, text: string) {
     const number = text.trim();
@@ -81,7 +83,7 @@ export default function SiteSettings({ placement }: { placement: "floating" | "s
   }
 
   return (
-    <div className={styles.settings} data-site-settings-placement={placement}>
+    <div className={overlay ? styles.overlay : styles.settings}>
       <button
         type="button"
         className={styles.trigger}
