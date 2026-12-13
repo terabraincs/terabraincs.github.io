@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   applicationName: SITE_NAME,
   icons: { apple: machineGap.src },
-  description:
-    "카운터사이드의 사원, 장비, 함선, 오퍼레이터, 콘텐츠 정보를 정리하는 웹사이트입니다.",
+  description: "카운터사이드 인게임 정보 사이트 입니다.",
 };
 
 export default function RootLayout({
