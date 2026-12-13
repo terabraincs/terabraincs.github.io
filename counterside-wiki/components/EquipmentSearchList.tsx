@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "@/components/AssetImage";
 import Link from "next/link";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
@@ -50,7 +50,7 @@ function matchesEquipmentKinds(
   );
 }
 
-function getSearchText(item: EquipmentListItem) {
+function getSearchFields(item: EquipmentListItem) {
   return [
     item.name,
     item.id,
@@ -61,9 +61,7 @@ function getSearchText(item: EquipmentListItem) {
     item.isExclusive ? "전용장비" : "",
     item.mainStatLabel,
     ...item.privateUnitNames,
-  ]
-    .join(" ")
-    .toLowerCase();
+  ];
 }
 
 export default function EquipmentSearchList({
@@ -75,7 +73,7 @@ export default function EquipmentSearchList({
   const [selectedFilters, setSelectedFilters] = useState<FilterState>(() =>
     createEmptyFilters(),
   );
-  const normalizedKeyword = searchKeyword.trim().toLowerCase();
+  const matchesSearch = useSearchMatcher(searchKeyword);
   const filterSections = useMemo<FilterSection[]>(() => {
     return [
       {
@@ -104,8 +102,7 @@ export default function EquipmentSearchList({
   );
   const filteredEquipment = useMemo(() => {
     const filtered = equipment.filter((item) => {
-      const matchesKeyword =
-        !normalizedKeyword || getSearchText(item).includes(normalizedKeyword);
+      const matchesKeyword = matchesSearch(getSearchFields(item));
 
       return (
         matchesKeyword &&
@@ -119,7 +116,7 @@ export default function EquipmentSearchList({
           first.name.localeCompare(second.name, "ko-KR"),
         )
       : filtered;
-  }, [equipment, normalizedKeyword, selectedFilters, sortMode]);
+  }, [equipment, matchesSearch, selectedFilters, sortMode]);
   function toggleFilterValue(key: FilterKey, value: string) {
     setSelectedFilters((currentFilters) => {
       const currentValues = currentFilters[key];

@@ -1,6 +1,11 @@
 import Image from "@/components/AssetImage";
-import type { ChangeEventHandler } from "react";
+import { useMemo, type ChangeEventHandler } from "react";
+import { createSearchMatcher } from "@/lib/search";
 import styles from "./SearchInput.module.css";
+
+export function useSearchMatcher(query: string) {
+  return useMemo(() => createSearchMatcher(query), [query]);
+}
 
 type SearchInputProps = {
   value: string;

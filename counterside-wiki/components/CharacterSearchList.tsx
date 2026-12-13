@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "@/components/AssetImage";
 import UnitCollectionCard from "@/components/UnitCollectionCard";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
 import CharacterAwakenCircuit from "@/components/CharacterAwakenCircuit";
@@ -71,7 +71,7 @@ function createEmptyFilters(): FilterState {
   };
 }
 
-function getSearchText(character: CharacterCard) {
+function getSearchFields(character: CharacterCard) {
   const displayIndexText = character.displayIndex
     ? String(character.displayIndex)
     : "";
@@ -89,9 +89,7 @@ function getSearchText(character: CharacterCard) {
     paddedDisplayIndexText,
     paddedDisplayIndexText ? `ID. ${paddedDisplayIndexText}` : "",
     character.profileName,
-  ]
-    .join(" ")
-    .toLowerCase();
+  ];
 }
 
 const roleTypeIconMap: Record<string, string> = {
@@ -259,7 +257,7 @@ export default function CharacterSearchList({
   const [selectedFilters, setSelectedFilters] = useState<FilterState>(() =>
     createEmptyFilters(),
   );
-  const normalizedKeyword = searchKeyword.trim().toLowerCase();
+  const matchesSearch = useSearchMatcher(searchKeyword);
   const costFilterOptions = useMemo(() => {
     const costs = characters
       .map((character) =>
@@ -335,9 +333,7 @@ export default function CharacterSearchList({
   );
   const filteredCharacters = useMemo(() => {
     const filtered = characters.filter((character) => {
-      const matchesKeyword =
-        !normalizedKeyword ||
-        getSearchText(character).includes(normalizedKeyword);
+      const matchesKeyword = matchesSearch(getSearchFields(character));
       const matchesUnitType = matchesSelectedFilter(
         selectedFilters.unitTypes,
         character.unitType,
@@ -388,7 +384,7 @@ export default function CharacterSearchList({
           first.name.localeCompare(second.name, "ko-KR"),
         )
       : filtered;
-  }, [characters, normalizedKeyword, selectedFilters, sortMode]);
+  }, [characters, matchesSearch, selectedFilters, sortMode]);
 
   function toggleFilterValue(key: FilterKey, value: string) {
     setSelectedFilters((currentFilters) => {

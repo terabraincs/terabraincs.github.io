@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import Image from "@/components/AssetImage";
 import CollectionAcquisitionList from "@/components/CollectionAcquisitionList";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import ListResultCount from "@/components/ListResultCount";
 import type { CollectionEmblemItem } from "@/lib/collectionEmblems";
 
@@ -21,27 +21,15 @@ export default function CollectionEmblemList({
   const [sortMode, setSortMode] = useState<"order" | "name">("order");
   const [selectedEmblem, setSelectedEmblem] =
     useState<CollectionEmblemItem | null>(null);
-  const normalizedKeyword = keyword.trim().toLocaleLowerCase("ko-KR");
+  const matchesSearch = useSearchMatcher(keyword);
   const visibleEmblems = useMemo(() => {
     return emblems
-      .filter((emblem) => {
-        const matchesKeyword =
-          !normalizedKeyword ||
-          [
-            emblem.name,
-            emblem.description,
-            emblem.typeName,
-            ...emblem.acquisition.flatMap((entry) => [
-              entry.source,
-              entry.detail,
-            ]),
-          ]
-            .join(" ")
-            .toLocaleLowerCase("ko-KR")
-            .includes(normalizedKeyword);
-
-        return matchesKeyword;
-      })
+      .filter((emblem) => matchesSearch([
+        emblem.name,
+        emblem.description,
+        emblem.typeName,
+        ...emblem.acquisition.flatMap((entry) => [entry.source, entry.detail]),
+      ]))
       .sort((first, second) => {
         if (sortMode === "name") {
           return first.name.localeCompare(second.name, "ko-KR");
@@ -54,7 +42,7 @@ export default function CollectionEmblemList({
           first.id - second.id
         );
       });
-  }, [emblems, normalizedKeyword, sortMode]);
+  }, [emblems, matchesSearch, sortMode]);
 
   useSelectionDialog(selectedEmblem, setSelectedEmblem);
 

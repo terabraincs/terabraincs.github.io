@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import UnitCollectionCard from "@/components/UnitCollectionCard";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
 import RarityIcon from "@/components/RarityIcon";
@@ -14,16 +14,14 @@ type OperatorSearchListProps = {
   selection?: CollectionSelection<OperatorListItem>;
 };
 
-function getSearchText(operator: OperatorListItem) {
+function getSearchFields(operator: OperatorListItem) {
   return [
     operator.name,
     operator.title,
     operator.grade,
     operator.skillName,
     operator.id,
-  ]
-    .join(" ")
-    .toLowerCase();
+  ];
 }
 
 export function OperatorCollectionCard({
@@ -55,7 +53,7 @@ export default function OperatorSearchList({
   const [searchKeyword, setSearchKeyword] = useState("");
   const [sortMode, setSortMode] = useState<"order" | "name">("order");
   const [selectedGrade, setSelectedGrade] = useState("");
-  const normalizedKeyword = searchKeyword.trim().toLowerCase();
+  const matchesSearch = useSearchMatcher(searchKeyword);
   const gradeOptions = useMemo(() => {
     return ["SSR", "SR", "R", "N"].filter((grade) =>
       operators.some((operator) => operator.grade === grade),
@@ -63,8 +61,7 @@ export default function OperatorSearchList({
   }, [operators]);
   const filteredOperators = useMemo(() => {
     const filtered = operators.filter((operator) => {
-      const matchesKeyword =
-        !normalizedKeyword || getSearchText(operator).includes(normalizedKeyword);
+      const matchesKeyword = matchesSearch(getSearchFields(operator));
       const matchesGrade =
         !selectedGrade || operator.grade === selectedGrade;
 
@@ -75,7 +72,7 @@ export default function OperatorSearchList({
           first.name.localeCompare(second.name, "ko-KR"),
         )
       : filtered;
-  }, [normalizedKeyword, operators, selectedGrade, sortMode]);
+  }, [matchesSearch, operators, selectedGrade, sortMode]);
 
   return (
     <div className="mt-8">

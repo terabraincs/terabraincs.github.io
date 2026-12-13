@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type Poi
 import Image from "@/components/AssetImage";
 import CharacterAwakenCircuit from "@/components/CharacterAwakenCircuit";
 import { CharacterCollectionCard } from "@/components/CharacterSearchList";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import { FilterOptionButton } from "@/components/FilterControls";
 import { useBodyScrollLock } from "@/lib/useDialogEffects";
 import type { ImageMakerAsset, ImageMakerCatalog, ImageMakerCategory } from "@/lib/imageMakerTypes";
@@ -82,10 +82,10 @@ export default function ImageMaker({ catalog }: { catalog: ImageMakerCatalog }) 
   const sourceKey = JSON.stringify([...new Set(scene.layers.filter((layer) => layer.visible && layer.src).map((layer) => layer.src))].sort());
   const sources: string[] = JSON.parse(sourceKey);
   const ready = !imageError && sources.every((source) => images.has(source));
+  const matchesSearch = useSearchMatcher(search);
   const filtered = useMemo(() => {
-    const keyword = search.trim().toLocaleLowerCase();
-    return catalog.assets.filter((asset) => asset.category === category && (!keyword || `${asset.name} ${asset.searchText}`.toLocaleLowerCase().includes(keyword)));
-  }, [catalog.assets, category, search]);
+    return catalog.assets.filter((asset) => asset.category === category && matchesSearch([asset.name, asset.searchText]));
+  }, [catalog.assets, category, matchesSearch]);
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
   const visibleAssets = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);

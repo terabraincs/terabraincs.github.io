@@ -14,7 +14,7 @@ import AssetImage from "@/components/AssetImage";
 import { getSpineAnimationLabel, getSpineSkinLabel } from "@/lib/spineDisplayNames";
 import SpineNameSelect from "./SpineNameSelect";
 import SpineZoomControl from "./SpineZoomControl";
-import SearchInput from "./SearchInput";
+import SearchInput, { useSearchMatcher } from "./SearchInput";
 import { useCharacterSpineEffects } from "./useCharacterSpineEffects";
 import { characterSpineBodyDissolveTexture, createCharacterSpineDissolveBody } from "@/lib/characterSpineEffectRig";
 import { useCharacterSpineCompanion } from "./useCharacterSpineCompanion";
@@ -355,7 +355,7 @@ export default function SpineViewer({
   const effects = { ...primaryEffects, status: primaryEffects.status || companion.status };
   const companionBodyBoundsRef = useRef(companion.bodyBounds);
 
-  const deferredQuery = useDeferredValue(query.trim().toLowerCase());
+  const matchesSearch = useSearchMatcher(useDeferredValue(query));
 
   useEffect(() => {
     if (loadState === "error") {
@@ -415,24 +415,16 @@ export default function SpineViewer({
         return false;
       }
 
-      if (!deferredQuery) {
-        return true;
-      }
-
-      const searchTarget = [
+      return matchesSearch([
         model.displayName,
         model.name,
         model.bundle,
         model.variant,
         model.relativeDirectory,
         ...getModelCategoryIds(model),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return searchTarget.includes(deferredQuery);
+      ]);
     });
-  }, [deferredQuery, manifest, selectedCategorySet]);
+  }, [matchesSearch, manifest, selectedCategorySet]);
 
   const disposeCurrentModel = useCallback(() => {
     sdClockCleanupRef.current?.();

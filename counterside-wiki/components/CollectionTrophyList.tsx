@@ -8,7 +8,7 @@ import CharacterAwakenCircuit from "@/components/CharacterAwakenCircuit";
 import CollectionTrophySpineViewer from "@/components/CollectionTrophySpineViewer";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import RarityIcon from "@/components/RarityIcon";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import ListResultCount from "@/components/ListResultCount";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
 import { matchesSelectedFilter, toggleSelectedValue } from "@/lib/listFilters";
@@ -87,7 +87,7 @@ export default function CollectionTrophyList({
     useState<TrophyFilterState>(createEmptyFilters);
   const [selectedTrophy, setSelectedTrophy] =
     useState<CollectionTrophyItem | null>(null);
-  const normalizedKeyword = searchKeyword.trim().toLocaleLowerCase("ko-KR");
+  const matchesSearch = useSearchMatcher(searchKeyword);
   const availableRoles = useMemo(() => {
     const roles = new Set(trophies.map((trophy) => trophy.role).filter(Boolean));
     return roleOptions.filter((role) => roles.has(role));
@@ -98,18 +98,13 @@ export default function CollectionTrophyList({
   );
   const visibleTrophies = useMemo(() => {
     return trophies.filter((trophy) => {
-      const matchesKeyword =
-        !normalizedKeyword ||
-        [
-          trophy.name,
-          trophy.description,
-          trophy.grade,
-          trophy.role,
-          trophy.categoryName,
-        ]
-          .join(" ")
-          .toLocaleLowerCase("ko-KR")
-          .includes(normalizedKeyword);
+      const matchesKeyword = matchesSearch([
+        trophy.name,
+        trophy.description,
+        trophy.grade,
+        trophy.role,
+        trophy.categoryName,
+      ]);
 
       return (
         matchesKeyword &&
@@ -124,7 +119,7 @@ export default function CollectionTrophyList({
 
       return first.order - second.order;
     });
-  }, [normalizedKeyword, selectedFilters, sortMode, trophies]);
+  }, [matchesSearch, selectedFilters, sortMode, trophies]);
 
   useSelectionDialog(selectedTrophy, setSelectedTrophy);
 

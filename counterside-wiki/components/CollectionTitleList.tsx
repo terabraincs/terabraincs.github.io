@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "@/components/AssetImage";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import ListResultCount from "@/components/ListResultCount";
 import type {
   CollectionTitleCategory,
@@ -26,23 +26,18 @@ export default function CollectionTitleList({
   const [keyword, setKeyword] = useState("");
   const [categoryId, setCategoryId] = useState(0);
   const [sortMode, setSortMode] = useState<"order" | "name">("order");
-  const normalizedKeyword = keyword.trim().toLocaleLowerCase("ko-KR");
+  const matchesSearch = useSearchMatcher(keyword);
   const visibleTitles = useMemo(() => {
     return titles
       .filter((title) => {
         const matchesCategory =
           categoryId === 0 || title.categoryId === categoryId;
-        const matchesKeyword =
-          !normalizedKeyword ||
-          [
-            title.name,
-            title.description,
-            title.categoryName,
-            String(title.id),
-          ]
-            .join(" ")
-            .toLocaleLowerCase("ko-KR")
-            .includes(normalizedKeyword);
+        const matchesKeyword = matchesSearch([
+          title.name,
+          title.description,
+          title.categoryName,
+          title.id,
+        ]);
 
         return matchesCategory && matchesKeyword;
       })
@@ -53,7 +48,7 @@ export default function CollectionTitleList({
 
         return first.order - second.order || first.id - second.id;
       });
-  }, [categoryId, normalizedKeyword, sortMode, titles]);
+  }, [categoryId, matchesSearch, sortMode, titles]);
 
   return (
     <>

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import GuidePageCanvas from "@/components/GuidePageCanvas";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import type { GuideCategory, GuideNode, GuidePage } from "@/lib/guideTypes";
 import { loadCloudflareGuidePage } from "@/lib/cloudflareGuide";
 import styles from "./GuideViewer.module.css";
@@ -18,8 +18,6 @@ function fullscreenSnapshot() {
   if (!document.fullscreenEnabled) return "unavailable";
   return document.fullscreenElement?.hasAttribute("data-guide-viewer") ? "active" : "available";
 }
-
-const normalize = (value: string) => value.normalize("NFKC").trim().toLocaleLowerCase("ko-KR");
 
 function mapGuideImages(node: GuideNode, urls: ReadonlyMap<string, string>): GuideNode {
   const image = node.image;
@@ -39,14 +37,14 @@ export default function GuideViewer({ categories }: { categories: GuideCategory[
   const navigationRef = useRef<HTMLElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const fullscreen = useSyncExternalStore(subscribeFullscreen, fullscreenSnapshot, () => "unavailable");
-  const normalizedQuery = normalize(query);
+  const matchesSearch = useSearchMatcher(query);
 
   const filteredCategories = useMemo(() => categories.map((category) => ({
     ...category,
-    articles: normalize(category.title).includes(normalizedQuery)
+    articles: matchesSearch(category.title)
       ? category.articles
-      : category.articles.filter((article) => normalize(article.title).includes(normalizedQuery)),
-  })).filter((category) => category.articles.length > 0), [categories, normalizedQuery]);
+      : category.articles.filter((article) => matchesSearch(article.title)),
+  })).filter((category) => category.articles.length > 0), [categories, matchesSearch]);
   const category = filteredCategories.find((item) => item.articles.some((article) => article.id === selectedId))
     ?? filteredCategories[0];
   const article = category?.articles.find((item) => item.id === selectedId) ?? category?.articles[0];
@@ -67,7 +65,7 @@ export default function GuideViewer({ categories }: { categories: GuideCategory[
     if (offset < 0 || offset + selected.offsetHeight > navigation.clientHeight) {
       navigation.scrollTop += offset - 8;
     }
-  }, [category?.id, normalizedQuery]);
+  }, [category?.id, matchesSearch]);
 
   useEffect(() => {
     if (!pageId || !articleId) return;

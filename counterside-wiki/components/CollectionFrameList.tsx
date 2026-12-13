@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import CollectionAcquisitionList from "@/components/CollectionAcquisitionList";
 import CollectionFramePreview from "@/components/CollectionFramePreview";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import ListResultCount from "@/components/ListResultCount";
 import type { CollectionFrameItem } from "@/lib/collectionFrames";
 
@@ -19,25 +19,14 @@ export default function CollectionFrameList({
   const [sortMode, setSortMode] = useState<"order" | "name">("order");
   const [selectedFrame, setSelectedFrame] =
     useState<CollectionFrameItem | null>(null);
-  const normalizedKeyword = keyword.trim().toLocaleLowerCase("ko-KR");
+  const matchesSearch = useSearchMatcher(keyword);
   const visibleFrames = useMemo(() => {
     return frames
-      .filter((frame) => {
-        return (
-          !normalizedKeyword ||
-          [
-            frame.name,
-            frame.description,
-            ...frame.acquisition.flatMap((entry) => [
-              entry.source,
-              entry.detail,
-            ]),
-          ]
-            .join(" ")
-            .toLocaleLowerCase("ko-KR")
-            .includes(normalizedKeyword)
-        );
-      })
+      .filter((frame) => matchesSearch([
+        frame.name,
+        frame.description,
+        ...frame.acquisition.flatMap((entry) => [entry.source, entry.detail]),
+      ]))
       .sort((first, second) => {
         if (sortMode === "name") {
           return first.name.localeCompare(second.name, "ko-KR");
@@ -50,7 +39,7 @@ export default function CollectionFrameList({
           first.id - second.id
         );
       });
-  }, [frames, normalizedKeyword, sortMode]);
+  }, [frames, matchesSearch, sortMode]);
 
   useSelectionDialog(selectedFrame, setSelectedFrame);
 

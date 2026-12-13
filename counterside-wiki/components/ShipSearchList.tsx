@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "@/components/AssetImage";
 import CollectionCardAction from "@/components/CollectionCardAction";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
 import RarityIcon from "@/components/RarityIcon";
@@ -36,15 +36,13 @@ function createEmptyFilters(): FilterState {
   };
 }
 
-function getSearchText(ship: ShipListItem) {
+function getSearchFields(ship: ShipListItem) {
   return [
     ship.name,
     ship.title,
     ship.grade,
     ship.shipType,
-  ]
-    .join(" ")
-    .toLowerCase();
+  ];
 }
 
 function getShipFilterValue(ship: ShipListItem, key: FilterKey) {
@@ -128,7 +126,7 @@ export default function ShipSearchList({ ships, selection }: ShipSearchListProps
   const [selectedFilters, setSelectedFilters] = useState<FilterState>(() =>
     createEmptyFilters(),
   );
-  const normalizedKeyword = searchKeyword.trim().toLowerCase();
+  const matchesSearch = useSearchMatcher(searchKeyword);
   const filterSections = useMemo<FilterSection[]>(() => {
     const sections: FilterSection[] = [
       {
@@ -164,8 +162,7 @@ export default function ShipSearchList({ ships, selection }: ShipSearchListProps
   );
   const filteredShips = useMemo(() => {
     const filtered = ships.filter((ship) => {
-      const matchesKeyword =
-        !normalizedKeyword || getSearchText(ship).includes(normalizedKeyword);
+      const matchesKeyword = matchesSearch(getSearchFields(ship));
       const matchesShipTitle = matchesSelectedFilter(
         selectedFilters.shipTitles,
         ship.title,
@@ -186,7 +183,7 @@ export default function ShipSearchList({ ships, selection }: ShipSearchListProps
           first.name.localeCompare(second.name, "ko-KR"),
         )
       : filtered;
-  }, [normalizedKeyword, selectedFilters, ships, sortMode]);
+  }, [matchesSearch, selectedFilters, ships, sortMode]);
 
   useEffect(() => {
     if (!isFilterOpen) return;

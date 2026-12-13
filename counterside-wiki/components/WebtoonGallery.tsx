@@ -6,14 +6,13 @@ import { loadCloudflareWebtoonPage } from "@/lib/cloudflareWebtoons";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
 import ListResultCount from "@/components/ListResultCount";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import { matchesOptionalSelectedFilter, matchesSelectedFilter, toggleSelectedValue } from "@/lib/listFilters";
 import { useBodyScrollLock } from "@/lib/useDialogEffects";
 import { WEBTOON_COLLECTIONS, WEBTOON_LANGUAGES, type WebtoonEntry, type WebtoonPage } from "@/lib/webtoonTypes";
 import styles from "./WebtoonGallery.module.css";
 
 const collectionLabels = new Map(WEBTOON_COLLECTIONS.map(({ value, label }) => [value, label]));
-const normalize = (value: string) => value.normalize("NFKC").trim().toLocaleLowerCase("ko-KR");
 const languageLabels = new Map(WEBTOON_LANGUAGES.map(({ value, label }) => [value, label]));
 const languageOrder = new Map(WEBTOON_LANGUAGES.map(({ value }, index) => [value, index]));
 
@@ -99,7 +98,7 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
   const filterTitleId = useId();
-  const normalizedQuery = normalize(query);
+  const matchesSearch = useSearchMatcher(query);
   const availableSeries = useMemo(() => Array.from(new Set(entries
     .flatMap((entry) => entry.series ? [entry.series] : [])))
     .sort((first, second) => first.localeCompare(second, "ko-KR", { numeric: true })), [entries]);
@@ -113,11 +112,11 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
     .filter((entry) => matchesSelectedFilter(selectedFilters.collections, entry.collection)
       && matchesOptionalSelectedFilter(selectedFilters.authors, entry.series)
       && matchesSelectedFilter(selectedFilters.languages, entry.language)
-      && normalize(entry.searchText).includes(normalizedQuery))
+      && matchesSearch(entry.searchText))
     .sort((first, second) => (sortMode === "name" ? first.title.localeCompare(second.title, "ko-KR", { numeric: true }) : 0)
       || first.order - second.order
       || (languageOrder.get(first.language) ?? 0) - (languageOrder.get(second.language) ?? 0)),
-  [entries, selectedFilters, normalizedQuery, sortMode]);
+  [entries, selectedFilters, matchesSearch, sortMode]);
   const selectedIndex = filteredEntries.findIndex((entry) => entry.id === selectedId);
   const selected = filteredEntries[selectedIndex];
   const clientPage = selected?.collection === "client" && selected.pages.length === 1 ? selected.pages[0] : undefined;

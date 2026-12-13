@@ -6,7 +6,7 @@ import { useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import AssetImage from "@/components/AssetImage";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
-import SearchInput from "@/components/SearchInput";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
 import { toggleSelectedValue } from "@/lib/listFilters";
 import type { CutsceneImage, CutsceneStoryGroup } from "@/lib/cutscenes";
@@ -39,7 +39,7 @@ export default function CutsceneGallery({ images, storyGroups }: {
   const titleId = useId();
   const filterTitleId = useId();
   const isOpen = selectedId !== null || isFilterOpen;
-  const normalizedKeyword = keyword.trim().normalize("NFKC").toLocaleLowerCase("ko-KR");
+  const matchesSearch = useSearchMatcher(keyword);
   const filterSections: {
     key: keyof FilterState;
     title: string;
@@ -58,13 +58,12 @@ export default function CutsceneGallery({ images, storyGroups }: {
       if (selectedFilters.categories.length && !selectedFilters.categories.includes(image.category)) return false;
       if (selectedFilters.kinds.length && !selectedFilters.kinds.includes(image.kind)) return false;
       if (selectedFilters.stories.length && !image.stories.some((name) => selectedFilters.stories.includes(name))) return false;
-      return !normalizedKeyword || [image.name, image.id, ...image.stories, ...image.categories]
-        .join(" ").normalize("NFKC").toLocaleLowerCase("ko-KR").includes(normalizedKeyword);
+      return matchesSearch([image.name, image.id, ...image.stories, ...image.categories]);
     });
     return sortMode === "name"
       ? filtered.sort((first, second) => first.name.localeCompare(second.name, "ko-KR"))
       : filtered;
-  }, [images, selectedFilters, normalizedKeyword, sortMode]);
+  }, [images, selectedFilters, matchesSearch, sortMode]);
   const selectedIndex = filteredImages.findIndex((image) => image.id === selectedId);
   const selected = selectedIndex >= 0 ? filteredImages[selectedIndex] : null;
   const originalUrl = selected ? cloudflareCutsceneOriginalUrl(selected.imagePath) : undefined;
