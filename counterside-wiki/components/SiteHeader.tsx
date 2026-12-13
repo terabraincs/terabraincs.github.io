@@ -14,7 +14,7 @@ const menuItems = [
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[#343844] bg-[#0b0d12]/95 backdrop-blur">
+    <header className="relative z-50 shrink-0 border-b border-[#343844] bg-[#0b0d12] md:sticky md:top-0 md:bg-[#0b0d12]/95 md:backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <Link
           href="/"
@@ -33,13 +33,13 @@ export default function SiteHeader() {
 
         <nav
           aria-label="주요 메뉴"
-          className="flex w-full min-w-0 flex-wrap items-center gap-1 text-sm font-medium text-[#9ca3af] md:w-auto md:justify-end"
+          className="grid w-full min-w-0 grid-cols-4 items-center gap-1 text-sm font-medium text-[#9ca3af] sm:flex sm:flex-wrap md:w-auto md:justify-end"
         >
           {menuItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="shrink-0 whitespace-nowrap rounded px-3 py-2 transition hover:bg-[#171a21] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#9ca3af]"
+              className="shrink-0 whitespace-nowrap rounded py-2 text-center transition hover:bg-[#171a21] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#9ca3af] sm:px-3"
             >
               {item.label}
             </Link>

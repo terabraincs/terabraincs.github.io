@@ -11,6 +11,14 @@
   display: none;
 }
 
+@media (width < 40rem) {
+  :global(body:has([data-home-hub])) .settings {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+}
+
 .trigger,
 .close {
   display: grid;

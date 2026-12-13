@@ -80,11 +80,11 @@ const hubCards = [
 
 const backupLinks = [
   {
-    title: "라운지 백업",
+    title: "라운지",
     href: "https://lounge.counterside.kro.kr/",
   },
   {
-    title: "공식 홈페이지 백업",
+    title: "홈페이지",
     href: "https://counterside.kro.kr/website/",
   },
 ];
@@ -92,9 +92,9 @@ const backupLinks = [
 export default function Home() {
   return (
     <SitePage>
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section data-home-hub className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-3xl">
-          <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="break-keep text-[clamp(1.75rem,9vw,2.25rem)] font-bold leading-tight text-white sm:text-5xl">
             카운터사이드 웹뷰어
           </h1>
           <p className="mt-4 text-sm leading-6 text-[#9ca3af] sm:text-base">
@@ -103,22 +103,22 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {hubCards.map((card) => (
             <HubCard key={card.href} {...card} />
           ))}
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5">
           {backupLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[88px] items-center justify-between gap-4 rounded-lg border border-[#343844] bg-[#171a21] p-5 text-xl font-bold text-white transition duration-200 hover:-translate-y-1 hover:border-white hover:shadow-[0_18px_50px_rgba(255,255,255,0.18)] focus:outline-none focus:ring-2 focus:ring-white"
+              className="flex min-h-[88px] items-center justify-between gap-1 rounded-lg border border-[#343844] bg-[#171a21] p-3 text-base font-bold text-white transition duration-200 hover:-translate-y-1 hover:border-white hover:shadow-[0_18px_50px_rgba(255,255,255,0.18)] focus:outline-none focus:ring-2 focus:ring-white sm:gap-4 sm:p-5 sm:text-xl"
             >
-              <span>{link.title}</span>
+              <span>{link.title} <span className="block sm:inline">백업</span></span>
               <span aria-hidden="true">↗</span>
             </a>
           ))}

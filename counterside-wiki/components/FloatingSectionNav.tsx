@@ -54,7 +54,9 @@ export default function FloatingSectionNav({
 
     function update() {
       frame = 0;
-      const offset = Math.ceil(header?.getBoundingClientRect().height ?? 80);
+      const offset = header && getComputedStyle(header).position === "sticky"
+        ? Math.ceil(header.getBoundingClientRect().height)
+        : 0;
       setHeaderHeight(offset);
       let current = "";
       for (const target of targets) {
