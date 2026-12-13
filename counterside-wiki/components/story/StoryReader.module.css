@@ -42,16 +42,20 @@
   text-align: center;
 }
 
-.loadingScreen span {
+.loadingScreen > span {
   color: #e62f40;
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.34em;
 }
 
-.loadingScreen strong {
+.loadingScreen > strong {
   font-size: clamp(18px, 2vw, 30px);
   letter-spacing: 0.08em;
+}
+
+.loadingScreen .storyWaitText {
+  text-shadow: 0 1px 3px #000, 0 0 2px #000;
 }
 
 .cutsceneHotkeyOverlay {
@@ -3406,11 +3410,7 @@
   font-size: min(1.6667vw, 2.963vh);
   font-weight: 400;
   line-height: 1.5;
-  text-shadow:
-    min(0.1042vw, 0.1852vh) min(0.1042vw, 0.1852vh) rgb(0 0 0 / 50%),
-    min(0.1042vw, 0.1852vh) max(-0.1042vw, -0.1852vh) rgb(0 0 0 / 50%),
-    max(-0.1042vw, -0.1852vh) min(0.1042vw, 0.1852vh) rgb(0 0 0 / 50%),
-    max(-0.1042vw, -0.1852vh) max(-0.1042vw, -0.1852vh) rgb(0 0 0 / 50%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
   transition: transform 100ms cubic-bezier(0.333333, 1, 0.666667, 1);
 }
 

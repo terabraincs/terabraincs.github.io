@@ -11241,17 +11241,32 @@ export default function StoryReader() {
   ) : null;
 
   if (!manifest || !selectedEpisode || (isOmenIntro && mode === "episode")) {
+    const loadError = manifestError || episodeError;
+    const cancelEpisodeLoad = () => {
+      // The request can be cancelled before the manifest sets the entry mode.
+      if (isStoryOmenIntroRequest(new URLSearchParams(window.location.search))) {
+        router.push(STORY_OMEN_RETURN_URL);
+      } else {
+        completeOperationViewerExit();
+      }
+    };
+
     return (
       <main className={styles.loadingScreen}>
-        <span>COUNTERSIDE</span>
-        <strong>
-          {manifestError || episodeError || (sceneError ? "컷신 준비 실패" : "STORY DATA LOADING")}
-        </strong>
-        {isOmenIntro && (manifestError || episodeError) ? (
-          <Link href={STORY_OMEN_RETURN_URL}>전조로 돌아가기</Link>
-        ) : null}
-        {sceneLoadFailure}
-        {selectedScene && !scene && manifest ? <StoryWaitBox ui={manifest.ui} progress={sceneLoadProgress} onCancel={cancelSceneLoad} /> : null}
+        {loadError ? (
+          <>
+            <span>COUNTERSIDE</span>
+            <strong>{loadError}</strong>
+            {isOmenIntro ? <Link href={STORY_OMEN_RETURN_URL}>전조로 돌아가기</Link> : null}
+          </>
+        ) : sceneLoadFailure ?? (
+          <StoryWaitBox
+            ui={manifest?.ui}
+            progress={selectedScene ? sceneLoadProgress : undefined}
+            progressLabel={selectedScene ? "컷신 준비 진행률" : "에피소드 준비 진행률"}
+            onCancel={selectedScene ? cancelSceneLoad : cancelEpisodeLoad}
+          />
+        )}
         {operationScrollHotkeyOverlay}
         {cutsceneHotkeyOverlay}
       </main>
