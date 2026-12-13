@@ -4,7 +4,7 @@ import CatalogPage from "@/components/CatalogPage";
 import { loadCharacters } from "@/lib/characters";
 
 export const metadata: Metadata = {
-  title: "사원 | 카운터사이드 웹뷰어",
+  title: "사원",
   description: "카운터사이드 사원 목록을 확인하는 페이지입니다.",
 };
 

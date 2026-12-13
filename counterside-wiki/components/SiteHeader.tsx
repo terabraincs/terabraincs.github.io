@@ -1,5 +1,7 @@
-import Image from "@/components/AssetImage";
+import Image from "next/image";
 import Link from "next/link";
+import machineGap from "@/app/machine-gap.png";
+import { SITE_NAME } from "@/lib/siteBrand";
 
 const menuItems = [
   { label: "사원", href: "/characters" },
@@ -18,17 +20,21 @@ export default function SiteHeader() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <Link
           href="/"
-          aria-label="카운터사이드 웹뷰어 홈으로 이동"
-          className="inline-flex h-12 items-center transition hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-[#9ca3af] focus:ring-offset-2 focus:ring-offset-[#0b0d12]"
+          aria-label={`TeraBrain(${SITE_NAME}) 홈으로 이동`}
+          className="inline-flex w-fit shrink-0 items-center gap-3 rounded-lg transition hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-[#9ca3af] focus:ring-offset-2 focus:ring-offset-[#0b0d12]"
         >
-          <Image
-            src="/counterside_logo.webp"
-            alt="카운터사이드 웹뷰어"
-            width={801}
-            height={303}
-            priority
-            className="h-12 w-auto object-contain"
-          />
+          <span className="size-12 overflow-hidden rounded-full border-2 border-white bg-white">
+            {/* 머신갑 PNG의 비대칭 투명 여백을 보정한다. */}
+            <Image
+              src={machineGap}
+              alt=""
+              priority
+              className="size-full translate-x-[3.3%] translate-y-[0.75%] object-cover"
+            />
+          </span>
+          <span className="text-2xl font-bold leading-none tracking-tight text-white">
+            TeraBrain
+          </span>
         </Link>
 
         <nav

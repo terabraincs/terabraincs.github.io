@@ -5,7 +5,7 @@ import SitePage from "@/components/SitePage";
 import { getCollectionEmblemData } from "@/lib/collectionEmblems";
 
 export const metadata: Metadata = {
-  title: "엠블럼 | 카운터사이드 웹뷰어",
+  title: "엠블럼",
   description: "카운터사이드의 프로필 엠블럼을 확인하는 페이지입니다.",
 };
 

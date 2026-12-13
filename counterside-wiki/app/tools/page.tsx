@@ -5,8 +5,8 @@ import CatalogPage from "@/components/CatalogPage";
 import { toolsCatalog } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "도구 | 카운터사이드 웹뷰어",
-  description: "카운터사이드 웹뷰어의 도구를 선택하는 페이지입니다.",
+  title: "도구",
+  description: "카운터사이드 관련 도구를 선택하는 페이지입니다.",
 };
 
 export default function ToolsPage() {

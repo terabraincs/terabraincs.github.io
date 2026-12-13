@@ -3,6 +3,7 @@ import SitePage from "@/components/SitePage";
 import { getCutsceneCoverImagePath } from "@/lib/cutscenes";
 import { getWebtoonCover } from "@/lib/webtoons";
 import { cloudflareImageUrl } from "@/lib/cloudflareDirectAssets";
+import { SITE_NAME } from "@/lib/siteBrand";
 
 const webtoonCover = getWebtoonCover();
 const hubCards = [
@@ -95,7 +96,7 @@ export default function Home() {
       <section data-home-hub className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-3xl">
           <h1 className="break-keep text-[clamp(1.75rem,9vw,2.25rem)] font-bold leading-tight text-white sm:text-5xl">
-            카운터사이드 웹뷰어
+            {SITE_NAME}
           </h1>
           <p className="mt-4 text-sm leading-6 text-[#9ca3af] sm:text-base">
             이 웹페이지는 자료를 소유, 권리를 주장하지 않습니다. 모든 권리는

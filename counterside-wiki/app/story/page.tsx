@@ -5,7 +5,7 @@ import StorylineMap from "@/components/StorylineMap";
 import { loadStorylineLayout } from "@/lib/storyline";
 
 export const metadata: Metadata = {
-  title: "스토리 연대기 | 카운터사이드 웹뷰어",
+  title: "스토리 연대기",
   description:
     "카운터사이드 메인스트림과 서브스트림의 연대기 및 연결 관계를 확인합니다.",
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MinigameLaunch from "@/components/minigames/MinigameLaunch";
 
 export const metadata: Metadata = {
-  title: "나이엘의 검술 훈련 | 카운터사이드 웹뷰어",
+  title: "나이엘의 검술 훈련",
   description: "좌우에서 다가오는 침식체를 베어내는 미니게임입니다.",
 };
 

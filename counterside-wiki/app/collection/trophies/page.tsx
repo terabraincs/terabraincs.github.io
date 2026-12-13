@@ -6,7 +6,7 @@ import SitePage from "@/components/SitePage";
 import { getCollectionTrophyData } from "@/lib/collectionTrophies";
 
 export const metadata: Metadata = {
-  title: "트로피 | 카운터사이드 웹뷰어",
+  title: "트로피",
   description: "카운터사이드의 사원형 SD 트로피를 확인하는 페이지입니다.",
 };
 

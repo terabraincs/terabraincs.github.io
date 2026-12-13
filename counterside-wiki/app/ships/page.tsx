@@ -4,7 +4,7 @@ import CatalogPage from "@/components/CatalogPage";
 import { loadShips } from "@/lib/ships";
 
 export const metadata: Metadata = {
-  title: "함선 | 카운터사이드 웹뷰어",
+  title: "함선",
   description: "카운터사이드 함선 목록을 확인하는 페이지입니다.",
 };
 

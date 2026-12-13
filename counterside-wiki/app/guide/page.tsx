@@ -4,7 +4,7 @@ import SitePage from "@/components/SitePage";
 import { getGuideCategories } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "인게임 가이드 | 카운터사이드 웹뷰어",
+  title: "인게임 가이드",
   description: "카운터사이드의 시스템과 콘텐츠 안내를 확인할 수 있습니다.",
 };
 

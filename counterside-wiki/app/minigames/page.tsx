@@ -7,7 +7,7 @@ import SitePage from "@/components/SitePage";
 import { miniGames } from "@/lib/minigames";
 
 export const metadata: Metadata = {
-  title: "미니게임 | 카운터사이드 웹뷰어",
+  title: "미니게임",
   description: "카운터사이드 인게임 미니게임을 플레이하는 페이지입니다.",
 };
 

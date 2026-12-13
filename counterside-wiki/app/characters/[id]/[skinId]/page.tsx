@@ -44,7 +44,7 @@ export async function generateMetadata({
   const detail = getCharacterSkinDetail(id, skinId);
 
   return {
-    title: `${detail?.skin.title ?? "스킨 상세"} | 카운터사이드 웹뷰어`,
+    title: detail?.skin.title ?? "스킨 상세",
     description: detail
       ? `${detail.unitName}의 ${detail.skin.title} 스킨 정보입니다.`
       : "카운터사이드 사원 스킨 상세 정보입니다.",

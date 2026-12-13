@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { loadMusicTracks } from "@/lib/music";
 
 export const metadata: Metadata = {
-  title: "주크박스 | 카운터사이드 웹뷰어",
+  title: "주크박스",
   description: "카운터사이드 수록 음악을 선택하고 재생하는 주크박스입니다.",
 };
 

@@ -30,7 +30,7 @@ export async function generateMetadata({
   const equipment = getEquipmentDetail(id);
 
   return {
-    title: `${equipment?.name ?? "장비 상세"} | 카운터사이드 웹뷰어`,
+    title: equipment?.name ?? "장비 상세",
     description: "카운터사이드 장비 상세 정보를 확인하는 페이지입니다.",
   };
 }

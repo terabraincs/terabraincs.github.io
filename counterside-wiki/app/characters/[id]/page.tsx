@@ -32,7 +32,7 @@ export async function generateMetadata({
   });
 
   return {
-    title: `${detail.name || detail.employeeId || "사원 상세"} | 카운터사이드 웹뷰어`,
+    title: detail.name || detail.employeeId || "사원 상세",
     description: "카운터사이드 사원 상세 정보를 정리하는 페이지입니다.",
   };
 }

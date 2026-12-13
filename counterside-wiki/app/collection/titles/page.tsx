@@ -5,7 +5,7 @@ import SitePage from "@/components/SitePage";
 import { getCollectionTitleData } from "@/lib/collectionTitles";
 
 export const metadata: Metadata = {
-  title: "칭호 | 카운터사이드 웹뷰어",
+  title: "칭호",
   description: "카운터사이드의 유저 칭호와 획득 조건을 확인하는 페이지입니다.",
 };
 

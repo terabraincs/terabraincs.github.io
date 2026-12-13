@@ -9,7 +9,7 @@ import { getCollectionTitleData } from "@/lib/collectionTitles";
 import trophyThumbnail from "@/data/collection-trophy-thumbnail.json";
 
 export const metadata: Metadata = {
-  title: "수집 요소 | 카운터사이드 웹뷰어",
+  title: "수집 요소",
   description:
     "카운터사이드의 칭호, 엠블럼, 프레임과 트로피를 확인하는 페이지입니다.",
 };

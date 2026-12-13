@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SpineViewer from "@/components/SpineViewer";
 
 export const metadata: Metadata = {
-  title: "Spine 뷰어 | 카운터사이드 웹뷰어",
+  title: "Spine 뷰어",
   description:
     "카운터사이드 카드 일러스트와 Spine 3.7 애니메이션을 확인하는 뷰어입니다.",
 };

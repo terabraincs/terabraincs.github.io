@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { getMatchTenConfig } from "@/lib/matchTen";
 
 export const metadata: Metadata = {
-  title: "탕비실 침공작전 | 카운터사이드 웹뷰어",
+  title: "탕비실 침공작전",
   description: "숫자의 합이 10이 되도록 선택해 간식을 획득하는 미니게임입니다.",
 };
 

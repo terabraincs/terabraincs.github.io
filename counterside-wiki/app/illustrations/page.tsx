@@ -4,7 +4,7 @@ import SitePage from "@/components/SitePage";
 import { getCutsceneImages, getCutsceneStoryGroups } from "@/lib/cutscenes";
 
 export const metadata: Metadata = {
-  title: "일러스트 | 카운터사이드 웹뷰어",
+  title: "일러스트",
   description: "카운터사이드 스토리에 등장하는 일러스트를 모아 볼 수 있습니다.",
 };
 

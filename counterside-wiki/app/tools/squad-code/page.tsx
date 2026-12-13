@@ -4,7 +4,7 @@ import SquadCodeTool from "@/components/SquadCodeTool";
 import { loadSquadCatalog } from "@/lib/squadCatalog";
 
 export const metadata: Metadata = {
-  title: "편성 공유코드 | 도구 | 카운터사이드 웹뷰어",
+  title: "편성 공유코드 | 도구",
   description: "카운터사이드 소대를 편성하고 공유코드를 생성하거나 확인할 수 있습니다.",
 };
 
