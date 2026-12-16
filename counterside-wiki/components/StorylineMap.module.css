@@ -833,7 +833,7 @@
   font-family: "CounterSide Chronicle";
   font-style: normal;
   font-weight: 400;
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/MainFont.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/MainFont.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -841,7 +841,7 @@
   font-family: "CounterSide Chronicle Number";
   font-style: normal;
   font-weight: 400;
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
   font-display: swap;
 }
 

@@ -88,7 +88,7 @@ const backupLinks = [
   },
   {
     title: "홈페이지",
-    href: "https://counterside.kro.kr/website/",
+    href: "https://counterside.kro.kr/",
   },
 ];
 

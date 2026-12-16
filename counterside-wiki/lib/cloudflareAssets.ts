@@ -1,6 +1,6 @@
 import runtime from "./data/pages-runtime-assets.json" with { type: "json" };
 
-export const cloudflareAssetOrigin = "https://cside-assets.pages.dev";
+export const cloudflareAssetOrigin = "https://assets.terabrain.kr";
 
 export function cloudflareAssetUrl(pathname: string) {
   return new URL(pathname, cloudflareAssetOrigin).href;

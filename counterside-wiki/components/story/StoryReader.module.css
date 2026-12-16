@@ -1,6 +1,6 @@
 @font-face {
   font-family: "CounterSide Story";
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/MainFont.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/MainFont.ttf") format("truetype");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -10,7 +10,7 @@
  * by the Chronicle shell even when the Reader route is opened directly. */
 @font-face {
   font-family: "CounterSide Chronicle";
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/MainFont.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/MainFont.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
   font-family: "CounterSide CounterCase Number";
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
   font-style: normal;
   font-weight: 600;
   font-display: swap;

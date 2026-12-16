@@ -1,7 +1,7 @@
 # 테라브레인
 카운터사이드에 관한 여러 정보,기능이 구현된 아카이브 웹사이트입니다.
 아직 개발중입니다.
-### [counterside.kro.kr](counterside.kro.kr)
+### [terabrain.kr](https://terabrain.kr/)
 
 ## 구현된 기능
 

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Guide Main";
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/MainFont.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/MainFont.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Guide Number";
-  src: url("https://cside-assets.pages.dev/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  src: url("https://assets.terabrain.kr/game-assets/common/fonts/Rajdhani-SemiBold.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

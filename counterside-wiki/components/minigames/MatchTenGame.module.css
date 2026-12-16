@@ -68,7 +68,7 @@
 
 .outerLoopBackground {
   position: absolute;
-  background-image: url("https://cside-assets.pages.dev/game-assets/match-ten/client-exact/texture/UI_SINGLE_MATCHTEN_BG_02.png");
+  background-image: url("https://assets.terabrain.kr/game-assets/match-ten/client-exact/texture/UI_SINGLE_MATCHTEN_BG_02.png");
   background-repeat: repeat;
   background-size: 20% 33.333333%;
   animation: uvFlow 5s linear infinite;
