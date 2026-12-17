@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useBodyScrollLock } from "@/lib/useDialogEffects";
 
 import { useId, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -185,7 +186,7 @@ export default function CutsceneGallery({ images, storyGroups }: {
       </dialog>
 
       {filteredImages.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4" data-testid="cutscene-grid">
+        <TileImageGrid className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4" data-testid="cutscene-grid">
           {filteredImages.map((image) => (
             <button
               key={image.id}
@@ -224,7 +225,7 @@ export default function CutsceneGallery({ images, storyGroups }: {
               </div>
             </button>
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-8 rounded-md border border-[#343844] bg-[#171a21] px-5 py-16 text-center text-sm font-bold text-[#9ca3af]">
           검색 조건에 맞는 일러스트가 없습니다.

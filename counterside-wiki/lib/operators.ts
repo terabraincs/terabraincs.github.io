@@ -2,6 +2,7 @@ import { createDictionaryTextMap as createTextMap } from "@/lib/textTable";
 import fs from "node:fs";
 import path from "node:path";
 import { hasBuildPublicImage } from "@/lib/buildPublicImages";
+import { getOperatorProfileIcon, type CharacterProfileIcon } from "@/lib/characterProfileIcon";
 import { createVoiceAudioPath } from "@/lib/voice";
 import { cloudflareImageUrl } from "@/lib/cloudflareDirectAssets";
 
@@ -147,6 +148,7 @@ export type OperatorListItem = {
 
 export type OperatorDetail = OperatorListItem & {
   sortId: number;
+  profileIcon: CharacterProfileIcon | null;
   description: string;
   tacticalSkill: OperatorSkill | null;
   passiveSkills: OperatorSkill[];
@@ -821,6 +823,7 @@ function createOperatorDetail(
     grade: gradeInfo.label,
     gradeColor: gradeInfo.color,
     imagePath: getImagePath("operator_face", operator.m_FaceCardName),
+    profileIcon: getOperatorProfileIcon(operator.m_InvenIconName),
     skillName: tacticalSkill?.name ?? "",
     skillIconPath: tacticalSkill?.iconPath ?? "",
     passiveCount: passiveSkills.length,

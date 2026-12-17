@@ -1,10 +1,13 @@
 "use client";
 
-import { useCallback, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ResolvedCloudflareImage } from "@/components/CloudflareImage";
-import { loadCloudflareWebtoonPage } from "@/lib/cloudflareWebtoons";
+import { loadCloudflareWebtoonPage, preloadWebtoon } from "@/lib/cloudflareWebtoons";
+import { loadWebtoonThumbnail } from "@/lib/webtoonThumbnails";
+import TileImageGrid from "@/components/TileImageGrid";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
+import FilterDialog from "@/components/FilterDialog";
 import ListResultCount from "@/components/ListResultCount";
 import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import { matchesOptionalSelectedFilter, matchesSelectedFilter, toggleSelectedValue } from "@/lib/listFilters";
@@ -15,6 +18,7 @@ import styles from "./WebtoonGallery.module.css";
 const collectionLabels = new Map(WEBTOON_COLLECTIONS.map(({ value, label }) => [value, label]));
 const languageLabels = new Map(WEBTOON_LANGUAGES.map(({ value, label }) => [value, label]));
 const languageOrder = new Map(WEBTOON_LANGUAGES.map(({ value }, index) => [value, index]));
+const hoverDelayMs = 60;
 
 type FilterState = { languages: string[]; collections: string[]; authors: string[] };
 const createEmptyFilters = (): FilterState => ({ languages: [], collections: [], authors: [] });
@@ -31,7 +35,9 @@ function WebtoonImage({ page, entry, number = 1, label = "", reader = false, eag
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const { id, language } = entry;
-  const load = useCallback(() => loadCloudflareWebtoonPage(id, language, number), [id, language, number]);
+  const load = useCallback((download?: typeof fetch) => reader
+    ? loadCloudflareWebtoonPage(id, language, number)
+    : loadWebtoonThumbnail(id, download), [reader, id, language, number]);
   const artworkStyle = {
     "--image-width": `${page.width}px`,
     "--image-ratio": page.width / page.height,
@@ -51,7 +57,7 @@ function WebtoonImage({ page, entry, number = 1, label = "", reader = false, eag
     >
       <ResolvedCloudflareImage
         key={attempt}
-        src={page.imagePath}
+        src={reader ? page.imagePath : ""}
         load={load}
         alt={reader ? label : ""}
         width={page.width}
@@ -87,17 +93,14 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
   const [query, setQuery] = useState("");
   const [selectedFilters, setSelectedFilters] = useState<FilterState>(createEmptyFilters);
   const [sortMode, setSortMode] = useState<"order" | "name">("order");
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [visiblePage, setVisiblePage] = useState(0);
   const [originalUrls, setOriginalUrls] = useState<Partial<Record<number, string>>>({});
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const filterDialogRef = useRef<HTMLDialogElement>(null);
-  const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
   const titleId = useId();
-  const filterTitleId = useId();
   const matchesSearch = useSearchMatcher(query);
   const availableSeries = useMemo(() => Array.from(new Set(entries
     .flatMap((entry) => entry.series ? [entry.series] : [])))
@@ -119,6 +122,8 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
   [entries, selectedFilters, matchesSearch, sortMode]);
   const selectedIndex = filteredEntries.findIndex((entry) => entry.id === selectedId);
   const selected = filteredEntries[selectedIndex];
+  const previousEntry = selected && filteredEntries[selectedIndex - 1];
+  const nextEntry = selected && filteredEntries[selectedIndex + 1];
   const clientPage = selected?.collection === "client" && selected.pages.length === 1 ? selected.pages[0] : undefined;
   const clientSizing = clientPage ? {
     "--client-aspect-ratio": clientPage.width / clientPage.height,
@@ -132,7 +137,49 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
     ? `/webtoons/original/?${new URLSearchParams({ id: selected.id, language: selected.language, page: String(visiblePage + 1) })}`
     : imageUrl;
 
-  useBodyScrollLock(selectedId !== null || isFilterOpen);
+  useBodyScrollLock(selectedId !== null);
+
+  function cancelPendingHover() {
+    window.clearTimeout(hoverTimer.current);
+  }
+
+  function scheduleHover(pointerType: string, entry: WebtoonEntry | undefined) {
+    if (pointerType !== "mouse") return;
+    cancelPendingHover();
+    if (!entry) return;
+    hoverTimer.current = window.setTimeout(() => {
+      void preloadWebtoon(entry.id, entry.language);
+    }, hoverDelayMs);
+  }
+
+  useEffect(() => cancelPendingHover, [filteredEntries]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const stage = stageRef.current;
+    if (!dialog || !stage) return;
+
+    const scrollReader = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY) return;
+      // Leave scrolling over the artwork to the browser, including trackpad momentum.
+      if (event.composedPath().includes(stage) || stage.scrollHeight <= stage.clientHeight) return;
+
+      // In a short window, let the controls scroll into view first.
+      const footer = event.target instanceof Element ? event.target.closest("footer") : null;
+      if (footer && (event.deltaY < 0 ? footer.scrollTop > 0 : footer.scrollTop + footer.clientHeight < footer.scrollHeight)) return;
+
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? stage.clientHeight
+        : event.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? Number.parseFloat(getComputedStyle(stage).lineHeight) || 16
+          : 1;
+      event.preventDefault();
+      stage.scrollBy({ top: event.deltaY * unit, behavior: "instant" });
+    };
+
+    dialog.addEventListener("wheel", scrollReader, { passive: false });
+    return () => dialog.removeEventListener("wheel", scrollReader);
+  }, []);
 
   function toggleFilterValue(key: keyof FilterState, value: string) {
     setSelectedFilters((current) => ({
@@ -141,16 +188,13 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
     }));
   }
 
-  function selectWebtoon(id: string) {
-    setSelectedId(id);
+  function selectWebtoon(entry: WebtoonEntry | undefined) {
+    cancelPendingHover();
+    if (!entry) return;
+    setSelectedId(entry.id);
     setVisiblePage(0);
     setOriginalUrls({});
     stageRef.current?.scrollTo({ left: 0, top: 0, behavior: "instant" });
-  }
-
-  function moveSelection(offset: number) {
-    const next = filteredEntries[selectedIndex + offset];
-    if (next) selectWebtoon(next.id);
   }
 
   function updateVisiblePage() {
@@ -183,13 +227,22 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
           <div className="flex items-end gap-3 sm:shrink-0">
             <div className="flex min-w-0 flex-1 flex-col gap-2 sm:w-40 sm:flex-none">
               <span className="text-sm font-bold text-white">조건 필터</span>
-              <button
-                ref={filterTriggerRef}
-                type="button"
-                aria-haspopup="dialog"
-                onClick={() => { setIsFilterOpen(true); filterDialogRef.current?.showModal(); }}
-                className="h-11 rounded-md border border-[#343844] bg-[#0b0d12] px-3 text-sm font-bold text-[#e5e7eb] transition hover:border-white hover:text-white focus:outline-none focus:ring-2 focus:ring-[#9ca3af]/30"
-              >필터{activeFilterCount > 0 ? ` ${activeFilterCount}개` : ""}</button>
+              <FilterDialog activeCount={activeFilterCount} onReset={() => setSelectedFilters(createEmptyFilters())}>
+                {filterSections.filter((section) => section.options.length > 0).map((section) => (
+                  <section key={section.key} aria-label={`웹툰 ${section.title}`}>
+                    <FilterSectionHeading>{section.title}</FilterSectionHeading>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {section.options.map(({ value, label }) => (
+                        <FilterOptionButton
+                          key={value}
+                          selected={selectedFilters[section.key].includes(value)}
+                          onClick={() => toggleFilterValue(section.key, value)}
+                        >{label}</FilterOptionButton>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </FilterDialog>
             </div>
           </div>
         </div>
@@ -201,66 +254,24 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
         </div>
       </section>
 
-      <dialog
-        ref={filterDialogRef}
-        className={styles.filterDialog}
-        aria-labelledby={filterTitleId}
-        onClose={() => { setIsFilterOpen(false); filterTriggerRef.current?.focus({ preventScroll: true }); }}
-      >
-        <div className="flex items-center justify-between gap-4 border-b border-[#4b5563] pb-4">
-          <h2 id={filterTitleId} className="text-center text-2xl font-black text-[#e5e7eb]">필터</h2>
-          <button
-            type="button"
-            onClick={() => filterDialogRef.current?.close()}
-            className="border border-[#4b5563] px-3 py-1 text-sm font-bold text-[#9ca3af] transition hover:border-[#9ca3af] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#6b7280]"
-          >닫기</button>
-        </div>
-        <div className="mt-5 space-y-5">
-          {filterSections.filter((section) => section.options.length > 0).map((section) => (
-            <section key={section.key} aria-label={`웹툰 ${section.title}`}>
-              <FilterSectionHeading>{section.title}</FilterSectionHeading>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {section.options.map(({ value, label }) => (
-                  <FilterOptionButton
-                    key={value}
-                    selected={selectedFilters[section.key].includes(value)}
-                    onClick={() => toggleFilterValue(section.key, value)}
-                  >{label}</FilterOptionButton>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-col gap-2 border-t border-[#4b5563] pt-4 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={() => setSelectedFilters(createEmptyFilters())}
-            className="min-h-12 min-w-28 border border-[#5b6270] bg-[#181b22] px-6 py-3 text-base font-black text-[#d1d5db] transition hover:border-[#9ca3af] hover:bg-[#222631] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#6b7280]"
-          >초기화</button>
-          <button
-            type="button"
-            onClick={() => filterDialogRef.current?.close()}
-            className="min-h-12 min-w-28 border border-[#6b7280] bg-[#2d333d] px-6 py-3 text-base font-black text-white transition hover:border-[#d1d5db] hover:bg-[#3f4754] focus:outline-none focus:ring-2 focus:ring-[#9ca3af]"
-          >확인</button>
-        </div>
-      </dialog>
-
       {filteredEntries.length ? (
-        <ul className={styles.grid} aria-label="웹툰 목록">
-          {filteredEntries.map((entry, index) => (
+        <TileImageGrid as="ul" className={styles.grid} aria-label="웹툰 목록">
+          {filteredEntries.map((entry) => (
             <li key={entry.id}>
               <button
                 type="button"
                 className={styles.card}
                 aria-haspopup="dialog"
                 aria-label={`${entry.title} · ${languageLabels.get(entry.language)} 보기`}
+                onPointerEnter={(event) => scheduleHover(event.pointerType, entry)}
+                onPointerLeave={cancelPendingHover}
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget;
-                  selectWebtoon(entry.id);
+                  selectWebtoon(entry);
                   dialogRef.current?.showModal();
                 }}
               >
-                <WebtoonImage page={entry} entry={entry} eager={index < 2} />
+                <WebtoonImage page={entry} entry={entry} />
                 <span className={styles.caption}>
                   <span>{entry.title}</span>
                   <span className={styles.badges}>
@@ -271,7 +282,7 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
               </button>
             </li>
           ))}
-        </ul>
+        </TileImageGrid>
       ) : (
         <div className={styles.empty} role="status">
           <p>검색 조건에 맞는 웹툰이 없습니다.</p>
@@ -284,6 +295,7 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
         style={clientSizing}
         aria-labelledby={titleId}
         onClose={() => {
+          cancelPendingHover();
           setSelectedId(null);
           triggerRef.current?.focus({ preventScroll: true });
         }}
@@ -291,7 +303,7 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
           if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
-            moveSelection(event.key === "ArrowLeft" ? -1 : 1);
+            selectWebtoon(event.key === "ArrowLeft" ? previousEntry : nextEntry);
           }
         }}
       >
@@ -327,9 +339,19 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
         <footer className={styles.dialogFooter}>
           <div className={styles.controls}>
             <div className={styles.pager} aria-label="웹툰 이동">
-              <button type="button" className={styles.button} disabled={selectedIndex <= 0} onClick={() => moveSelection(-1)} aria-label="이전 웹툰">이전</button>
+              <button
+                type="button" className={styles.button} disabled={!previousEntry} aria-label="이전 웹툰"
+                onPointerEnter={(event) => scheduleHover(event.pointerType, previousEntry)}
+                onPointerLeave={cancelPendingHover}
+                onClick={() => selectWebtoon(previousEntry)}
+              >이전</button>
               <span aria-live="polite" aria-atomic="true">{selectedIndex + 1} / {filteredEntries.length}</span>
-              <button type="button" className={styles.button} disabled={selectedIndex >= filteredEntries.length - 1} onClick={() => moveSelection(1)} aria-label="다음 웹툰">다음</button>
+              <button
+                type="button" className={styles.button} disabled={!nextEntry} aria-label="다음 웹툰"
+                onPointerEnter={(event) => scheduleHover(event.pointerType, nextEntry)}
+                onPointerLeave={cancelPendingHover}
+                onClick={() => selectWebtoon(nextEntry)}
+              >다음</button>
             </div>
             {originalUrl ? (
               <a className={`${styles.button} ${styles.originalLink}`} href={originalUrl} target="_blank" rel="noopener noreferrer">

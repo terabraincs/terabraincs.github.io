@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "@/components/AssetImage";
 import UnitCollectionCard from "@/components/UnitCollectionCard";
@@ -591,7 +592,7 @@ export default function CharacterSearchList({
       `}</style>
 
       {filteredCharacters.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <TileImageGrid className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {filteredCharacters.map((character) => (
             <CharacterCollectionCard
               key={character.id}
@@ -602,7 +603,7 @@ export default function CharacterSearchList({
               selectionLabel={selection?.getLabel?.(character)}
             />
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-8 rounded-lg border border-[#343844] bg-[#171a21] px-4 py-12 text-center text-sm font-semibold text-[#9ca3af]">
           검색 결과가 없습니다.

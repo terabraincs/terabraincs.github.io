@@ -6,6 +6,7 @@ import type { CollectionCardSelectionProps } from "@/lib/collectionSelection";
 
 type CollectionCardActionProps = {
   href: string;
+  prefetch?: boolean;
   className: string;
   children: ReactNode;
 } & CollectionCardSelectionProps;
@@ -13,6 +14,7 @@ type CollectionCardActionProps = {
 /** Keep catalog navigation and picker selection on the same card markup. */
 export default function CollectionCardAction({
   href,
+  prefetch,
   className,
   children,
   onSelect,
@@ -22,7 +24,7 @@ export default function CollectionCardAction({
   selectionHasPopup,
 }: CollectionCardActionProps) {
   if (!onSelect) {
-    return <Link href={href} className={className}>{children}</Link>;
+    return <Link href={href} prefetch={prefetch} className={className}>{children}</Link>;
   }
 
   return (

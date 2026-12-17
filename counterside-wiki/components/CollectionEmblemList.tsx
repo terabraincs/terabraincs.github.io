@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useSelectionDialog } from "@/lib/useDialogEffects";
 
 import { useMemo, useState } from "react";
@@ -75,7 +76,7 @@ export default function CollectionEmblemList({
       </section>
 
       {visibleEmblems.length > 0 ? (
-        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <TileImageGrid className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {visibleEmblems.map((emblem) => (
             <button
               key={emblem.id}
@@ -104,7 +105,7 @@ export default function CollectionEmblemList({
               </h2>
             </button>
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-5 border border-[#343844] bg-[#171a21] px-5 py-16 text-center text-sm font-bold text-[#9ca3af]">
           조건에 맞는 엠블럼이 없습니다.

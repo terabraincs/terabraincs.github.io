@@ -1,5 +1,7 @@
+import HomeCalendar from "@/components/HomeCalendar";
 import HubCard from "@/components/HubCard";
 import SitePage from "@/components/SitePage";
+import { loadHomeBirthdays } from "@/lib/birthdayCalendar";
 import { cloudflareAssetUrl } from "@/lib/cloudflareAssets";
 import { getWebtoonCover } from "@/lib/webtoons";
 import { cloudflareImageUrl } from "@/lib/cloudflareDirectAssets";
@@ -106,7 +108,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <HomeCalendar birthdays={loadHomeBirthdays()} />
+
+        <hr className="my-5 border-[#343844] sm:my-7" />
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {hubCards.map((card) => (
             <HubCard key={card.href} {...card} />
           ))}

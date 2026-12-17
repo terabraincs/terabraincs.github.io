@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useSelectionDialog } from "@/lib/useDialogEffects";
 
 import { useMemo, useState } from "react";
@@ -296,7 +297,7 @@ export default function CollectionTrophyList({
       ) : null}
 
       {visibleTrophies.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <TileImageGrid className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {visibleTrophies.map((trophy) => (
               <button
                 key={trophy.id}
@@ -347,7 +348,7 @@ export default function CollectionTrophyList({
                 </div>
               </button>
             ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-8 rounded-lg border border-[#343844] bg-[#171a21] px-4 py-12 text-center text-sm font-semibold text-[#9ca3af]">
           검색 결과가 없습니다.

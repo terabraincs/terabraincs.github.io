@@ -101,7 +101,12 @@ export default async function OperatorDetailPage({
             <OperatorProfilePanel operator={operator} profile={profile} />
             {profile?.intro ? (
               <DetailSection id="introduction" title="소개" number={sectionNumber("introduction")}>
-                <ProfileIntroduction text={profile.intro} />
+                <ProfileIntroduction
+                  text={profile.intro}
+                  icon={operator.profileIcon}
+                  name={operator.name}
+                  grade={operator.grade}
+                />
               </DetailSection>
             ) : null}
             <OperatorStatsPanel stats={operator.stats} sectionNumber={sectionNumber("stats")} />

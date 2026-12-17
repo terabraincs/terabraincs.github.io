@@ -1,0 +1,42 @@
+.filterDialog {
+  width: min(42rem, calc(100vw - 32px));
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  overflow-y: auto;
+  border: 1px solid #4b5563;
+  padding: 20px;
+  background: linear-gradient(90deg, #151515 0%, #303030 100%);
+  color: #e5e7eb;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 60%);
+  scrollbar-color: #6b7280 #151515;
+  scrollbar-width: thin;
+}
+
+.filterDialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.filterDialog::-webkit-scrollbar {
+  width: 12px;
+}
+
+.filterDialog::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+.filterDialog::-webkit-scrollbar-track {
+  background: #151515;
+  border-left: 1px solid #343844;
+}
+
+.filterDialog::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border: 3px solid #151515;
+}
+
+.filterDialog::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}

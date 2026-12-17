@@ -296,6 +296,10 @@
       256,
       244
     ],
+    "/unit/unit_icon/AB_INVEN_ICON_NKM_NPC_SYSOP.png": [
+      256,
+      256
+    ],
     "/unit/unit_icon/AB_INVEN_ICON_NKM_UNIT_ACADEMY_CA_TWINTAIL.png": [
       256,
       244
@@ -2311,6 +2315,174 @@
     "/unit/unit_icon/AB_INVEN_ICON_NKM_UNIT_ZODIAC_C_SCISSORS.png": [
       256,
       244
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_ACADEMY_FRESHMAN.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_AGNES.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_ALICIA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_ANASTASIA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_ASHA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_AUTOMATA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_BOOK.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_CANARY_STAFF.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_CHLOE.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_CREW.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_DAIN.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_DAIN_PR.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_DOGABI.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_GRACE.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_GRAFFITI.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_HESTIA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_JANG_WEI.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_KIMHANA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_LEEJISOO.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_LEE_SUYEON.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_LEE_YOONJUNG.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_LENA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_MARK_FINRI.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_MASTER.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_MITCH.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_MOMO.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_MOTHER.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_NAHIRIN.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_NATALIA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_OLD_ALICIA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_OLIVIA_PARK.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_RAS_TOWER.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_RAT.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_REPLACER_COMMANDAR.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_REPLACER_KING.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_REPLACER_LOOK.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_ROOT_DRUID.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_SERINA_SUMMER.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_SHASHA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_SPEAKER.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_VILLETTA.png": [
+      256,
+      256
+    ],
+    "/unit/unit_icon/AB_INVEN_ICON_OPR_VIVIEN.png": [
+      256,
+      256
     ]
   },
   "imagePaths": [

@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useMemo, useState } from "react";
 import UnitCollectionCard from "@/components/UnitCollectionCard";
 import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
@@ -132,7 +133,7 @@ export default function OperatorSearchList({
       </div>
 
       {filteredOperators.length > 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <TileImageGrid className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {filteredOperators.map((operator) => (
             <OperatorCollectionCard
               key={operator.id}
@@ -143,7 +144,7 @@ export default function OperatorSearchList({
               selectionLabel={selection?.getLabel?.(operator)}
             />
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-6 rounded-md border border-[#343844] bg-[#171a21] px-4 py-10 text-center text-sm font-semibold text-[#9ca3af]">
           검색 결과가 없습니다.

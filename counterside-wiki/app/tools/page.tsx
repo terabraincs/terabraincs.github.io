@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ToolsPage() {
   return (
     <CatalogPage title="도구">
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {toolsCatalog.map((tool) => (
           <Link
             key={tool.slug}
@@ -23,7 +23,8 @@ export default function ToolsPage() {
               src={tool.imagePath}
               alt=""
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              loading="eager"
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
               className="object-cover object-center transition duration-300 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />

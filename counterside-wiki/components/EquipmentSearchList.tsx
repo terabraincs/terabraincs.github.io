@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useMemo, useState } from "react";
 import Image from "@/components/AssetImage";
 import Link from "next/link";
@@ -276,7 +277,7 @@ export default function EquipmentSearchList({
       `}</style>
 
       {filteredEquipment.length > 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <TileImageGrid className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filteredEquipment.map((item) => (
             <Link
               key={item.id}
@@ -341,7 +342,7 @@ export default function EquipmentSearchList({
               </div>
             </Link>
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-6 rounded-md border border-[#343844] bg-[#171a21] px-4 py-10 text-center text-sm font-semibold text-[#9ca3af]">
           검색 결과가 없습니다.

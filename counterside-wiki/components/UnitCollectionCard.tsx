@@ -6,7 +6,9 @@ import { CARD_ARTWORK } from "@/lib/characterCardAppearance";
 
 type UnitCollectionCardProps = {
   href: string;
+  prefetch?: boolean;
   name: string;
+  nameSize?: "base" | "large";
   title: string;
   grade: string;
   gradeColor: string;
@@ -18,12 +20,17 @@ type UnitCollectionCardProps = {
 
 /** Shared employee/operator tile; callers supply their own badges and asset URL. */
 export default function UnitCollectionCard({
-  href, name, title, grade, gradeColor, imagePath, nameBadge, artworkBackground, footer,
+  href, prefetch, name, nameSize = "base", title, grade, gradeColor, imagePath, nameBadge, artworkBackground, footer,
   onSelect, selected, selectionBadge, selectionLabel, selectionHasPopup,
 }: UnitCollectionCardProps) {
+  const nameStyle = nameSize === "large"
+    ? "text-lg sm:text-xl leading-snug break-keep [overflow-wrap:anywhere]"
+    : "line-clamp-2 text-base leading-6";
+
   return (
     <CollectionCardAction
       href={href}
+      prefetch={prefetch}
       onSelect={onSelect}
       selected={selected}
       selectionBadge={selectionBadge}
@@ -52,11 +59,11 @@ export default function UnitCollectionCard({
         <div>
           {nameBadge ? (
             <div className="flex items-start justify-between gap-2">
-              <h2 className="min-w-0 flex-1 line-clamp-2 text-base font-bold leading-6 text-white group-hover:text-white">{name}</h2>
+              <h2 className={`min-w-0 flex-1 font-bold text-white group-hover:text-white ${nameStyle}`}>{name}</h2>
               <span className="flex h-6 shrink-0 items-center leading-6">{nameBadge}</span>
             </div>
           ) : (
-            <h2 className="line-clamp-2 text-base font-bold leading-6 text-white group-hover:text-white">{name}</h2>
+            <h2 className={`font-bold text-white group-hover:text-white ${nameStyle}`}>{name}</h2>
           )}
           <p className="mt-1 line-clamp-1 text-xs text-[#9ca3af]" title={title}>{title}</p>
         </div>

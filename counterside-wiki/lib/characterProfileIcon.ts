@@ -58,6 +58,21 @@ export function getCharacterProfileIcon(unitId: number): CharacterProfileIcon | 
   return icon;
 }
 
+/** Operator PNGs already contain the full inventory canvas, including transparent padding. */
+export function getOperatorProfileIcon(iconName?: string): CharacterProfileIcon | null {
+  if (!iconName) return null;
+  const icon = getCloudflareProfileIcon(`/unit/unit_icon/${iconName}.png`);
+  if (!icon) return null;
+  const { width, height } = icon;
+  return {
+    ...icon,
+    sprite: {
+      width, height, textureWidth: width, textureHeight: height,
+      offsetX: 0, offsetY: 0, imageIsCanvas: true,
+    },
+  };
+}
+
 /** NKCUISlot.SetSkinData uses the skin's own portrait and skin-grade frame. */
 export function getCharacterSkinProfileIcon(skinId: number): {
   icon: CharacterProfileIcon;

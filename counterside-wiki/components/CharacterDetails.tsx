@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "@/components/AssetImage";
 import BattleVoiceList from "@/components/BattleVoiceList";
 import CharacterAwakenCircuit from "@/components/CharacterAwakenCircuit";
-import CharacterProfileIcon from "@/components/CharacterProfileIcon";
 import CharacterReactorPanel from "@/components/CharacterReactorPanel";
 import CharacterSkillIcon from "@/components/CharacterSkillIcon";
 import { CharacterSkillMotionButton, CharacterSkillPlaybackProvider } from "@/components/CharacterSkillPlayback";
@@ -539,13 +538,7 @@ export default function CharacterDetails({ detailPath, remote, dialogueAudio, ti
 
           return (
             <DetailSection key={section.id} id={section.id} title={section.title} number={index + 1}>
-              <ProfileIntroduction text={detail.intro}>
-                {profileIcon ? (
-                  <div className="w-fit rounded-md border border-[#343844] bg-[#171a21] p-3">
-                    <CharacterProfileIcon icon={profileIcon} name={detail.name} grade={detail.grade} />
-                  </div>
-                ) : null}
-              </ProfileIntroduction>
+              <ProfileIntroduction text={detail.intro} icon={profileIcon} name={detail.name} grade={detail.grade} />
             </DetailSection>
           );
         })}

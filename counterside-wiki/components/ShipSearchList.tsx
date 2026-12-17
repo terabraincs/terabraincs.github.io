@@ -1,5 +1,6 @@
 "use client";
 
+import TileImageGrid from "@/components/TileImageGrid";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "@/components/AssetImage";
 import CollectionCardAction from "@/components/CollectionCardAction";
@@ -401,7 +402,7 @@ export default function ShipSearchList({ ships, selection }: ShipSearchListProps
       `}</style>
 
       {filteredShips.length > 0 ? (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <TileImageGrid className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredShips.map((ship) => (
             <ShipCollectionCard
               key={ship.id}
@@ -412,7 +413,7 @@ export default function ShipSearchList({ ships, selection }: ShipSearchListProps
               selectionLabel={selection?.getLabel?.(ship)}
             />
           ))}
-        </div>
+        </TileImageGrid>
       ) : (
         <div className="mt-6 rounded-md border border-[#343844] bg-[#171a21] px-4 py-10 text-center text-sm font-semibold text-[#9ca3af]">
           검색 결과가 없습니다.
