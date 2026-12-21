@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import DetailLink from "@/components/DetailLink";
 import Image from "@/components/AssetImage";
 import CharacterAwakenCircuit from "@/components/CharacterAwakenCircuit";
 import { FilterOptionButton, FilterSectionHeading } from "@/components/FilterControls";
@@ -47,9 +47,10 @@ function CalendarDay({ day, month, today, profiles }: {
     <div className={styles.day} aria-current={today ? "date" : undefined}>
       <span className={styles.date}>{day}</span>
       {profiles.map(person => (
-        <Link
+        <DetailLink
           key={person.href}
           href={person.href}
+          detailUrl={person.detailUrl}
           prefetch={false}
           className={styles.person}
           aria-label={`${month}월 ${day}일 · ${person.type} ${person.title} ${person.name} ${person.occasion}`}
@@ -63,7 +64,7 @@ function CalendarDay({ day, month, today, profiles }: {
             </span>
             <span className={styles.occasion}>{person.occasion}</span>
           </span>
-        </Link>
+        </DetailLink>
       ))}
     </div>
   );
@@ -201,6 +202,7 @@ export default function BirthdayCalendar({ profiles }: { profiles: BirthdayProfi
               <UnitCollectionCard
                 key={profile.href}
                 href={profile.href}
+                detailUrl={profile.detailUrl}
                 prefetch={false}
                 name={profile.name}
                 nameSize="large"

@@ -1,5 +1,6 @@
 "use client";
 
+import { preloadStoryEpisode } from "@/lib/cloudflareStoryData";
 import { storyOperationHeaderImages, useCloudflareCatalogStyles } from "@/components/useCloudflareCatalogStyles";
 import Image from "@/components/AssetImage";
 import StoryRelatedText from "./StoryRelatedText";
@@ -1262,6 +1263,10 @@ export default function StorySeasonalViewer({
   const selectedEpisode =
     episodes.find((episode) => episode.episodeId === displayedEpisodeId) ??
     defaultEpisode;
+  useEffect(() => {
+    preloadStoryEpisode(displayedEpisodeId);
+  }, [displayedEpisodeId]);
+
   const relatedStoryById = new Map(
     relatedStories.map((story) => [story.episodeId, story]),
   );

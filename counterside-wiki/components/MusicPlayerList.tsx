@@ -2,6 +2,7 @@
 
 import Image from "@/components/AssetImage";
 import { useCloudflareCatalogStyles } from "@/components/useCloudflareCatalogStyles";
+import { useHoverPreload } from "@/components/useHoverPreload";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { MusicTrack } from "@/lib/music";
 import { getDefaultSiteAudioLevels, getSiteAudioLevels, setSiteAudioLevel, subscribeToSiteAudio } from "@/lib/siteAudioLevels";
@@ -23,6 +24,19 @@ const jukeboxImages = {
   "--jukebox-scroll-background": `${ASSET_PATH}/AB_UI_BRM_SCROLL_BG.png`,
 };
 const SEEN_TRACKS_STORAGE_KEY = "counterside-jukebox-seen";
+const trackHoverDelayMs = 100;
+
+// The host serves the entire Ogg. Keep the Blob for local seeking during playback.
+async function downloadTrack(track: MusicTrack, signal: AbortSignal) {
+  const response = await fetch(track.audioPath, { signal });
+  if (!response.ok) throw new Error(`Music asset HTTP ${response.status}`);
+  return response.blob();
+}
+
+function requestTrack(track: MusicTrack) {
+  const controller = new AbortController();
+  return { trackId: track.id, controller, blob: downloadTrack(track, controller.signal) };
+}
 
 function formatTime(value: number) {
   if (!Number.isFinite(value) || value < 0) {
@@ -64,7 +78,8 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
   const imageStyle = useCloudflareCatalogStyles(jukeboxImages);
   const firstPlayableTrack = tracks.find((track) => !track.isLocked) ?? tracks[0];
   const audioRef = useRef<HTMLAudioElement>(null);
-  const audioRequestRef = useRef<AbortController | null>(null);
+  const audioRequestRef = useRef<ReturnType<typeof requestTrack> | null>(null);
+  const previewRef = useRef<ReturnType<typeof requestTrack> | null>(null);
   const audioSourceRef = useRef<{ trackId: string; url: string } | null>(null);
   const [activeTrackId, setActiveTrackId] = useState(firstPlayableTrack?.id ?? "");
   const [playbackState, setPlaybackState] = useState<PlaybackState>("idle");
@@ -80,7 +95,8 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
   const isPlaying = playbackState === "playing";
 
   useEffect(() => () => {
-    audioRequestRef.current?.abort();
+    previewRef.current?.controller.abort();
+    audioRequestRef.current?.controller.abort();
     if (audioSourceRef.current) URL.revokeObjectURL(audioSourceRef.current.url);
   }, []);
 
@@ -102,6 +118,22 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
 
     return [...registeredTracks, ...unregisteredTracks];
   }, [sortMode, tracks]);
+  const { schedule, cancelEvents, cancel: cancelHover } = useHoverPreload(displayedTracks);
+
+  async function preloadTrack(track: MusicTrack) {
+    if (track.isLocked || !track.audioPath || audioSourceRef.current?.trackId === track.id ||
+        audioRequestRef.current?.trackId === track.id || previewRef.current?.trackId === track.id) return;
+
+    // Only keep the most recent hover. Never cancel a request taken over by playback.
+    previewRef.current?.controller.abort();
+    const preview = requestTrack(track);
+    previewRef.current = preview;
+    try {
+      await preview.blob;
+    } catch {
+      if (previewRef.current === preview) previewRef.current = null;
+    }
+  }
 
   useEffect(() => {
     const restoreStorageId = window.setTimeout(() => {
@@ -153,6 +185,8 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
       return;
     }
 
+    cancelHover();
+    if (audioRequestRef.current?.trackId === track.id) return;
     markTrackAsSeen(track.id);
 
     const source = audioSourceRef.current;
@@ -179,8 +213,11 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
       return;
     }
 
-    audioRequestRef.current?.abort();
-    const request = new AbortController();
+    audioRequestRef.current?.controller.abort();
+    const preview = previewRef.current;
+    previewRef.current = null;
+    if (preview?.trackId !== track.id) preview?.controller.abort();
+    const request = preview?.trackId === track.id ? preview : requestTrack(track);
     audioRequestRef.current = request;
     audioSourceRef.current = null;
     audio.pause();
@@ -195,18 +232,14 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
     setPlaybackState("loading");
 
     try {
-      // The asset host serves the whole Ogg for range requests. A Blob lets
-      // the browser seek within the selected track using its local media data.
-      const response = await fetch(track.audioPath, { signal: request.signal });
-      if (!response.ok) throw new Error(`Music asset HTTP ${response.status}`);
-      const blob = await response.blob();
-      request.signal.throwIfAborted();
+      const blob = await request.blob;
+      request.controller.signal.throwIfAborted();
       const url = URL.createObjectURL(blob);
       audioSourceRef.current = { trackId: track.id, url };
       audio.src = url;
       await audio.play();
     } catch {
-      if (!request.signal.aborted) setPlaybackState("error");
+      if (!request.controller.signal.aborted) setPlaybackState("error");
     } finally {
       if (audioRequestRef.current === request) audioRequestRef.current = null;
     }
@@ -402,6 +435,8 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
                   <button
                     type="button"
                     disabled={track.isLocked}
+                    {...cancelEvents}
+                    onPointerEnter={(event) => schedule(event, () => preloadTrack(track), trackHoverDelayMs)}
                     onClick={() => void playTrack(track)}
                     aria-label={track.isLocked ? `${track.title} 잠김` : `${track.title} ${isTrackPlaying ? "일시정지" : "재생"}`}
                     className={styles.trackSelectButton}

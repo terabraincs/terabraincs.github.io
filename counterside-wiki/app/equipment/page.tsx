@@ -1,3 +1,4 @@
+import { withEquipmentDetail } from "@/lib/detailPreloads";
 import type { Metadata } from "next";
 import EquipmentSearchList from "@/components/EquipmentSearchList";
 import CatalogPage from "@/components/CatalogPage";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function EquipmentPage() {
-  const equipment = loadEquipment();
+  const equipment = loadEquipment().map(withEquipmentDetail);
   const isUsingLocalData = equipment.length > 0;
 
   return (

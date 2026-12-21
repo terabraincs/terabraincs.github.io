@@ -1,10 +1,12 @@
 "use client";
 
+import { useHoverPreload } from "@/components/useHoverPreload";
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import GuidePageCanvas from "@/components/GuidePageCanvas";
 import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import type { GuideCategory, GuideNode, GuidePage } from "@/lib/guideTypes";
-import { loadCloudflareGuidePage } from "@/lib/cloudflareGuide";
+import { loadCloudflareGuidePage, preloadGuideArticle } from "@/lib/cloudflareGuide";
 import styles from "./GuideViewer.module.css";
 
 type PageResult = { key: string; page: GuidePage | null; failed: boolean };
@@ -99,6 +101,11 @@ export default function GuideViewer({ categories }: { categories: GuideCategory[
     };
   }, [articleId, pageId, requestKey]);
 
+  const { hover } = useHoverPreload(filteredCategories, articleId);
+  function articleHover(id: string) {
+    return hover(id === articleId ? undefined : () => preloadGuideArticle(id));
+  }
+
   function selectArticle(id: string) {
     setSelectedId(id);
     setPosition({ articleId: id, index: 0 });
@@ -139,6 +146,7 @@ export default function GuideViewer({ categories }: { categories: GuideCategory[
                   className={styles.categoryButton}
                   aria-expanded={item.id === category.id}
                   aria-controls={`guide-category-${item.id}`}
+                  {...articleHover(item.articles[0].id)}
                   onClick={() => selectArticle(item.articles[0].id)}
                 >
                   <span>{item.title}</span><span aria-hidden="true">{item.id === category.id ? "−" : "+"}</span>
@@ -150,6 +158,7 @@ export default function GuideViewer({ categories }: { categories: GuideCategory[
                         type="button"
                         className={styles.articleButton}
                         aria-current={entry.id === article.id ? "page" : undefined}
+                        {...articleHover(entry.id)}
                         onClick={() => selectArticle(entry.id)}
                       >{entry.title}</button>
                     </li>

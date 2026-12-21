@@ -16,6 +16,7 @@ import type { CollectionCardSelectionProps, CollectionSelection } from "@/lib/co
 export type CharacterCard = {
   id: string;
   href: string;
+  detailUrl?: string;
   name: string;
   profileName?: string;
   title: string;
@@ -178,6 +179,7 @@ export function CharacterCollectionCard({
   return (
     <UnitCollectionCard
       href={character.href}
+      detailUrl={character.detailUrl}
       {...selectionProps}
       name={character.name}
       nameBadge={nameBadge}

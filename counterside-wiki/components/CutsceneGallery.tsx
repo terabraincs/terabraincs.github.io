@@ -1,5 +1,7 @@
 "use client";
 
+import { useHoverPreload } from "@/components/useHoverPreload";
+
 import TileImageGrid from "@/components/TileImageGrid";
 import { useBodyScrollLock } from "@/lib/useDialogEffects";
 
@@ -70,6 +72,14 @@ export default function CutsceneGallery({ images, storyGroups }: {
   const originalUrl = selected ? cloudflareCutsceneOriginalUrl(selected.imagePath) : undefined;
 
   useBodyScrollLock(isOpen);
+  const { hover } = useHoverPreload(filteredImages, selectedId);
+  function artworkHover(image?: CutsceneImage) {
+    return hover(image && (async () => {
+      const original = new Image();
+      original.fetchPriority = "low";
+      original.src = cloudflareCutsceneOriginalUrl(image.imagePath);
+    }));
+  }
 
   function moveSelection(offset: number) {
     const nextImage = filteredImages[selectedIndex + offset];
@@ -195,6 +205,7 @@ export default function CutsceneGallery({ images, storyGroups }: {
               aria-label={`${getTileName(image.name)} 확대 보기`}
               aria-haspopup="dialog"
               data-image-id={image.id}
+              {...artworkHover(image)}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setSelectedId(image.id);
@@ -262,12 +273,12 @@ export default function CutsceneGallery({ images, storyGroups }: {
           <h2 id={titleId} title={selected?.name} className="line-clamp-2 min-w-0 break-words text-base leading-6 font-bold text-white sm:text-lg sm:leading-6">{selected?.name ?? "일러스트"}</h2>
           <button type="button" className={buttonClass} aria-label="일러스트 닫기" onClick={() => dialogRef.current?.close()}>닫기</button>
         </header>
-        {selected ? (
+        {selected && originalUrl ? (
           <>
             <div className={styles.imageStage} style={{ "--cutscene-ratio": selected.displayWidth / selected.displayHeight } as CSSProperties}>
               <AssetImage
                 key={selected.id}
-                src={selected.imagePath}
+                src={originalUrl}
                 alt={selected.name}
                 width={selected.width}
                 height={selected.height}
@@ -278,9 +289,9 @@ export default function CutsceneGallery({ images, storyGroups }: {
             <div className={styles.dialogDetails}>
               <div className={styles.controls}>
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <button type="button" className={buttonClass} disabled={selectedIndex <= 0} onClick={() => moveSelection(-1)} aria-label="이전 일러스트">이전</button>
+                  <button type="button" className={buttonClass} disabled={selectedIndex <= 0} {...artworkHover(filteredImages[selectedIndex - 1])} onClick={() => moveSelection(-1)} aria-label="이전 일러스트">이전</button>
                   <span className="min-w-16 text-center text-xs font-semibold text-[#d1d5db] tabular-nums sm:text-sm" aria-live="polite" aria-atomic="true">{selectedIndex + 1} / {filteredImages.length}</span>
-                  <button type="button" className={buttonClass} disabled={selectedIndex >= filteredImages.length - 1} onClick={() => moveSelection(1)} aria-label="다음 일러스트">다음</button>
+                  <button type="button" className={buttonClass} disabled={selectedIndex >= filteredImages.length - 1} {...artworkHover(filteredImages[selectedIndex + 1])} onClick={() => moveSelection(1)} aria-label="다음 일러스트">다음</button>
                 </div>
                 <a className={buttonClass} href={originalUrl} target="_blank" rel="noreferrer">원본 보기<span className="sr-only"> (새 탭)</span></a>
               </div>

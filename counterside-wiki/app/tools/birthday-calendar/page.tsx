@@ -1,3 +1,4 @@
+import { withCharacterDetail } from "@/lib/detailPreloads";
 import type { Metadata } from "next";
 import BirthdayCalendar from "@/components/BirthdayCalendar";
 import CatalogPage from "@/components/CatalogPage";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function BirthdayCalendarPage() {
   return (
     <CatalogPage wide title="생일 달력" backLink={{ href: "/tools", label: "도구 목록" }}>
-      <BirthdayCalendar profiles={loadBirthdayProfiles()} />
+      <BirthdayCalendar profiles={loadBirthdayProfiles().map(withCharacterDetail)} />
     </CatalogPage>
   );
 }

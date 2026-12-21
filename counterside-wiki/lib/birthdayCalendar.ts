@@ -12,6 +12,7 @@ export type BirthdayProfile = {
   type: string;
   title: string;
   href: string;
+  detailUrl?: string;
   portrait: string;
   imagePath?: string;
   grade: string;

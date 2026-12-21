@@ -3,7 +3,7 @@
 import TileImageGrid from "@/components/TileImageGrid";
 import { useMemo, useState } from "react";
 import Image from "@/components/AssetImage";
-import Link from "next/link";
+import DetailLink from "@/components/DetailLink";
 import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import CollectionSortButtons from "@/components/CollectionSortButtons";
 import ListResultCount from "@/components/ListResultCount";
@@ -12,7 +12,7 @@ import { matchesSelectedFilter as matchesFilter, toggleSelectedValue } from "@/l
 import type { EquipmentListItem } from "@/lib/equipment";
 
 type EquipmentSearchListProps = {
-  equipment: EquipmentListItem[];
+  equipment: (EquipmentListItem & { detailUrl?: string })[];
 };
 
 type FilterKey =
@@ -279,9 +279,10 @@ export default function EquipmentSearchList({
       {filteredEquipment.length > 0 ? (
         <TileImageGrid className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filteredEquipment.map((item) => (
-            <Link
+            <DetailLink
               key={item.id}
               href={item.href}
+              detailUrl={item.detailUrl}
               className="group overflow-hidden rounded-md border border-[#343844] bg-[#171a21] transition hover:-translate-y-1 hover:border-white hover:bg-[#1d2029] focus:outline-none focus:ring-2 focus:ring-[#9ca3af]"
             >
               <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#0f1117]">
@@ -340,7 +341,7 @@ export default function EquipmentSearchList({
                   {item.unitType}
                 </p>
               </div>
-            </Link>
+            </DetailLink>
           ))}
         </TileImageGrid>
       ) : (

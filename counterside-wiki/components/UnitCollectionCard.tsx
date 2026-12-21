@@ -6,6 +6,7 @@ import { CARD_ARTWORK } from "@/lib/characterCardAppearance";
 
 type UnitCollectionCardProps = {
   href: string;
+  detailUrl?: string;
   prefetch?: boolean;
   name: string;
   nameSize?: "base" | "large";
@@ -20,7 +21,7 @@ type UnitCollectionCardProps = {
 
 /** Shared employee/operator tile; callers supply their own badges and asset URL. */
 export default function UnitCollectionCard({
-  href, prefetch, name, nameSize = "base", title, grade, gradeColor, imagePath, nameBadge, artworkBackground, footer,
+  href, detailUrl, prefetch, name, nameSize = "base", title, grade, gradeColor, imagePath, nameBadge, artworkBackground, footer,
   onSelect, selected, selectionBadge, selectionLabel, selectionHasPopup,
 }: UnitCollectionCardProps) {
   const nameStyle = nameSize === "large"
@@ -30,6 +31,7 @@ export default function UnitCollectionCard({
   return (
     <CollectionCardAction
       href={href}
+      detailUrl={detailUrl}
       prefetch={prefetch}
       onSelect={onSelect}
       selected={selected}

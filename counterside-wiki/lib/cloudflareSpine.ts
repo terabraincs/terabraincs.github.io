@@ -23,18 +23,33 @@ export async function loadCloudflareSpineTextureMember(archivePath: string, memb
   return zip.member(member);
 }
 
-export async function loadCloudflareSpine(model: Pick<SpineModel, "kind" | "id" | "jsonUrl" | "atlasUrl" | "textureUrl">, signal?: AbortSignal, download?: typeof fetch) {
+type HostedModel = Pick<SpineModel, "kind" | "id" | "jsonUrl" | "atlasUrl" | "textureUrl">;
+
+function findModel(index: SpineIndex, model: HostedModel) {
+  const source = index.models[model.id];
+  if (index.format !== "zip-stored" || !source?.archive.path.startsWith("packs/")) return null;
+  const { json, atlas, texture } = source.members;
+  if (sharedSpineEffectAssetUrl(model.jsonUrl) !== sharedSpineEffectAssetUrl("/" + json)
+    || sharedSpineEffectAssetUrl(model.atlasUrl) !== sharedSpineEffectAssetUrl("/" + atlas)
+    || sharedSpineEffectAssetUrl(model.textureUrl) !== sharedSpineEffectAssetUrl("/" + texture)) return null;
+  return source;
+}
+
+export async function preloadSpineArchive(model: HostedModel) {
+  if (model.kind !== "spine") return;
+  const source = findModel(await loadCloudflareIndex<SpineIndex>(spineIndexPath), model);
+  if (source) await loadCloudflareZip(spineIndexPath, source.archive);
+}
+
+export async function loadCloudflareSpine(model: HostedModel, signal?: AbortSignal, download?: typeof fetch) {
   if (model.kind !== "spine") return null;
   try {
     signal?.throwIfAborted();
     const index = await loadCloudflareIndex<SpineIndex>(spineIndexPath, download);
     signal?.throwIfAborted();
-    const source = index.models[model.id];
-    if (index.format !== "zip-stored" || !source?.archive.path.startsWith("packs/")) return null;
+    const source = findModel(index, model);
+    if (!source) return null;
     const { json, atlas, texture } = source.members;
-    if (sharedSpineEffectAssetUrl(model.jsonUrl) !== sharedSpineEffectAssetUrl("/" + json)
-      || sharedSpineEffectAssetUrl(model.atlasUrl) !== sharedSpineEffectAssetUrl("/" + atlas)
-      || sharedSpineEffectAssetUrl(model.textureUrl) !== sharedSpineEffectAssetUrl("/" + texture)) return null;
     const zip = await loadCloudflareZip(spineIndexPath, source.archive, download);
     signal?.throwIfAborted();
     const skeleton = zip.member(json), atlasData = zip.member(atlas), textureData = zip.member(texture);

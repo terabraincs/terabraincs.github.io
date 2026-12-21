@@ -20,36 +20,45 @@ type GeneralVoiceIndex = {
 const battleIndex = "/battle-voice/audio-index.json";
 const generalIndex = "/general-voice/voice-index.json";
 
-async function getAudio(indexPath: string, archive?: CloudflareArchive, member?: string) {
-  if (!archive || !member) return null;
-  const zip = await loadCloudflareZip(indexPath, archive);
-  const bytes = zip.member(member);
-  return bytes ? new Blob([bytes], { type: "audio/ogg" }) : null;
+async function resolveVoice(legacyUrl: string, language: Language, battle?: BattleVoiceArchiveClip) {
+  if (battle) {
+    const index = await loadCloudflareIndex<BattleVoiceIndex>(battleIndex);
+    const unit = index.units[battle.unitStrId];
+    if (!unit) return null;
+    const variant = unit.skins[String(battle.skinId)] ?? unit.base;
+    const group = variant.groups.find(group => group.id === battle.groupId);
+    const clip = group?.clips.find(clip => clip.id === battle.clipId && clip.bundle.toLowerCase() === battle.bundle.toLowerCase());
+    const archive = variant.archives[language];
+    const member = clip?.members[language];
+    return archive && member ? { indexPath: battleIndex, archive, member } : null;
+  }
+
+  // Existing dialogue URLs carry the original bundle and sound ID. The index resolves the spoken language.
+  const pathname = new URL(legacyUrl, "https://local.invalid").pathname;
+  const reference = /\/(unit_voice|operator_voice)\/([a-z0-9_]+)\.(?:vkor|vjpn)\/([a-z0-9_]+\.ogg)$/i.exec(pathname);
+  if (!reference) return null;
+  const [, folder, bundle, file] = reference;
+  const category = folder.toLowerCase() === "unit_voice" ? "unit" : "operator";
+  const index = await loadCloudflareIndex<GeneralVoiceIndex>(generalIndex);
+  const source = index.bundles[category][bundle.toLowerCase()]?.[language];
+  if (!source) return null;
+  const archive = index.owners[category][source.ownerId]?.[language];
+  return archive ? { indexPath: generalIndex, archive, member: `${source.memberDirectory}/${file}` } : null;
+}
+
+// Share the ZIP request with playback. Only a click should extract a clip or attach audio.
+export async function preloadCloudflareVoice(legacyUrl: string, language: Language, battle?: BattleVoiceArchiveClip) {
+  const source = await resolveVoice(legacyUrl, language, battle);
+  if (source) await loadCloudflareZip(source.indexPath, source.archive);
 }
 
 export async function loadCloudflareVoice(legacyUrl: string, language: Language, battle?: BattleVoiceArchiveClip) {
   try {
-    if (battle) {
-      const index = await loadCloudflareIndex<BattleVoiceIndex>(battleIndex);
-      const unit = index.units[battle.unitStrId];
-      if (!unit) return null;
-      const variant = unit.skins[String(battle.skinId)] ?? unit.base;
-      const group = variant.groups.find(group => group.id === battle.groupId);
-      const clip = group?.clips.find(clip => clip.id === battle.clipId && clip.bundle.toLowerCase() === battle.bundle.toLowerCase());
-      return await getAudio(battleIndex, variant.archives[language], clip?.members[language]);
-    }
-
-    // Existing dialogue URLs carry the original bundle and sound ID. The index resolves the spoken language.
-    const pathname = new URL(legacyUrl, "https://local.invalid").pathname;
-    const reference = /\/(unit_voice|operator_voice)\/([a-z0-9_]+)\.(?:vkor|vjpn)\/([a-z0-9_]+\.ogg)$/i.exec(pathname);
-    if (!reference) return null;
-    const [, folder, bundle, file] = reference;
-    const category = folder.toLowerCase() === "unit_voice" ? "unit" : "operator";
-    const index = await loadCloudflareIndex<GeneralVoiceIndex>(generalIndex);
-    const source = index.bundles[category][bundle.toLowerCase()]?.[language];
+    const source = await resolveVoice(legacyUrl, language, battle);
     if (!source) return null;
-    const archive = index.owners[category][source.ownerId]?.[language];
-    return await getAudio(generalIndex, archive, `${source.memberDirectory}/${file}`);
+    const zip = await loadCloudflareZip(source.indexPath, source.archive);
+    const bytes = zip.member(source.member);
+    return bytes ? new Blob([bytes], { type: "audio/ogg" }) : null;
   } catch {
     return null;
   }

@@ -2,10 +2,12 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import DetailLink from "@/components/DetailLink";
 import type { CollectionCardSelectionProps } from "@/lib/collectionSelection";
 
 type CollectionCardActionProps = {
   href: string;
+  detailUrl?: string;
   prefetch?: boolean;
   className: string;
   children: ReactNode;
@@ -14,6 +16,7 @@ type CollectionCardActionProps = {
 /** Keep catalog navigation and picker selection on the same card markup. */
 export default function CollectionCardAction({
   href,
+  detailUrl,
   prefetch,
   className,
   children,
@@ -24,6 +27,9 @@ export default function CollectionCardAction({
   selectionHasPopup,
 }: CollectionCardActionProps) {
   if (!onSelect) {
+    if (detailUrl || prefetch === false) {
+      return <DetailLink href={href} detailUrl={detailUrl} prefetch={prefetch} className={className}>{children}</DetailLink>;
+    }
     return <Link href={href} prefetch={prefetch} className={className}>{children}</Link>;
   }
 

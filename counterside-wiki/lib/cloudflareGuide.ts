@@ -7,6 +7,12 @@ type GuideIndex = {
 
 const indexPath = "/guide/guide-index.json";
 
+export async function preloadGuideArticle(articleId: string) {
+  const index = await loadCloudflareIndex<GuideIndex>(indexPath);
+  const article = index.articles[articleId];
+  if (article) await loadCloudflareZip(indexPath, article.archive);
+}
+
 export async function loadCloudflareGuidePage(articleId: string, pageId: string) {
   try {
     const index = await loadCloudflareIndex<GuideIndex>(indexPath);

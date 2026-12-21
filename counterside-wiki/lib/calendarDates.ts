@@ -1,6 +1,6 @@
 import type { BirthdayProfile } from "./birthdayCalendar";
 
-export type HomeBirthday = Pick<BirthdayProfile, "name" | "href" | "portrait" | "occasion" | "month" | "day">;
+export type HomeBirthday = Pick<BirthdayProfile, "name" | "href" | "detailUrl" | "portrait" | "occasion" | "month" | "day">;
 
 const dayMs = 86_400_000;
 const koreaOffsetMs = 9 * 3_600_000;

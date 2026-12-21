@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "@/components/AssetImage";
 import { useVoiceLanguage } from "@/components/VoiceLanguageControls";
-import { loadCloudflareVoice, type BattleVoiceArchiveClip } from "@/lib/cloudflareVoice";
+import { useHoverPreload } from "@/components/useHoverPreload";
+import { loadCloudflareVoice, preloadCloudflareVoice, type BattleVoiceArchiveClip } from "@/lib/cloudflareVoice";
 import { setSiteMediaSource, setSiteMediaVolume } from "@/lib/siteMediaVolume";
 
 type PlaybackState = "idle" | "loading" | "playing" | "error";
@@ -123,6 +124,9 @@ function VoicePlayer({
   const [playbackState, setPlaybackState] = useState<PlaybackState>("idle");
   const isPlaying = playbackState === "playing";
   const isPlaybackActive = isPlaying || playbackState === "loading";
+  const { hover, cancel } = useHoverPreload(src, battleArchive);
+  // Numbered clips without a battle target belong to the unused voice list.
+  const canPreload = !isPlaybackActive && (number === undefined || battleArchive !== undefined);
   const buttonLabel = isPlaying ? `${label} 일시정지` : `${label} 재생`;
 
   const stop = useCallback(function stop() {
@@ -159,6 +163,7 @@ function VoicePlayer({
   }
 
   async function togglePlayback() {
+    cancel();
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -191,6 +196,7 @@ function VoicePlayer({
         aria-pressed={number !== undefined ? isPlaybackActive : undefined}
         data-voice-playing={isPlaybackActive ? "true" : "false"}
         title={playbackState === "error" ? "음원을 재생할 수 없습니다" : buttonLabel}
+        {...hover(canPreload ? () => preloadCloudflareVoice(src, language, battleArchive) : undefined)}
         onClick={togglePlayback}
         className={number !== undefined
           ? `${numberedButtonClassName} ${isPlaybackActive

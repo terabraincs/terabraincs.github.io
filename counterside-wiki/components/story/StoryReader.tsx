@@ -67,7 +67,7 @@ import {
 } from "@/lib/storyAudioCache";
 import { getStoryClientAudioVolume } from "@/lib/storyAudioVolume";
 import { setSiteMediaVolume } from "@/lib/siteMediaVolume";
-import { fetchCloudflareStoryData, fetchCloudflareStoryScene } from "@/lib/cloudflareStoryData";
+import { fetchCloudflareStoryData, fetchCloudflareStoryScene, preloadStoryScripts } from "@/lib/cloudflareStoryData";
 import { createStoryAssetDownload, StoryAssetDownloadError, type StoryDownloadCache } from "@/lib/storyAssetDownload";
 import { prepareStoryMovie, type PreparedStoryMovie } from "@/lib/cloudflareStoryMovie";
 import StoryHostedMovie from "@/components/story/StoryHostedMovie";
@@ -5311,6 +5311,12 @@ export default function StoryReader() {
   const [selectedScene, setSelectedScene] = useState<StorySceneSummary | null>(null);
   const [sceneLoadProgress, setSceneLoadProgress] = useState(0);
   const sceneLoadController = useRef<AbortController | null>(null);
+  const scriptPreview = useRef<{ controller: AbortController; download: typeof fetch } | null>(null);
+  const releaseScripts = useCallback(() => {
+    scriptPreview.current?.controller.abort();
+    scriptPreview.current = null;
+  }, []);
+  useEffect(() => releaseScripts, [selectedEpisode?.id, releaseScripts]);
   const sceneDownloads = useRef<{ url: string; files: StoryDownloadCache } | null>(null);
   const characterDownloadSignal = useRef<AbortSignal | undefined>(undefined);
   const [failedScene, setFailedScene] = useState<StorySceneSummary | null>(null);
@@ -5326,13 +5332,14 @@ export default function StoryReader() {
   const [sceneError, setSceneError] = useState("");
   const cancelSceneLoad = useCallback(() => {
     sceneLoadController.current?.abort();
+    releaseScripts();
     sceneDownloads.current = null;
     setSelectedScene(null);
     setFailedScene(null);
     setSceneError("");
     setSceneLoadProgress(0);
     if (isOmenIntro) router.push(STORY_OMEN_RETURN_URL);
-  }, [isOmenIntro, router]);
+  }, [isOmenIntro, router, releaseScripts]);
   const [commandIndex, setCommandIndex] = useState(0);
   const [visualState, setVisualState] = useState<StoryVisualState>(
     createInitialStoryVisualState,
@@ -6576,11 +6583,13 @@ export default function StoryReader() {
     const download = createStoryAssetDownload(signal, files, undefined, "story");
     setSceneLoadProgress(0);
 
+    const scriptDownload = scriptPreview.current?.download ?? download;
     void fetchCloudflareStoryScene(selectedScene.url, selectedEpisode?.id, manifest, {
       cache: process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
       signal: controller.signal,
-    }, download)
+    }, scriptDownload)
       .then((response) => {
+        signal.throwIfAborted();
         if (!response.ok) {
           throw new Error(`컷신 요청 실패 (HTTP ${response.status}): ${selectedScene.url}`);
         }
@@ -6675,6 +6684,7 @@ export default function StoryReader() {
       .catch((error: unknown) => {
         if (!controller.signal.aborted) {
           controller.abort();
+          releaseScripts();
           if (!(error instanceof StoryAssetDownloadError)) files.clear();
           setFailedScene(selectedScene);
           setSelectedScene(null);
@@ -6693,6 +6703,7 @@ export default function StoryReader() {
     isCounterCaseEpisode,
     isOmenIntro,
     loadCharacters,
+    releaseScripts,
     manifest,
     selectedCounterCaseAct,
     selectedEpisode?.bgmName,
@@ -11193,6 +11204,17 @@ export default function StoryReader() {
     setIsStageInfoOpen(false);
   }
 
+  function prepareStageScripts() {
+    if (!selectedEpisode || !manifest || scriptPreview.current) return;
+    const controller = new AbortController();
+    const download = createStoryAssetDownload(controller.signal, new Map(), undefined, "story");
+    scriptPreview.current = { controller, download };
+    void preloadStoryScripts(selectedEpisode.id, manifest, download).catch(() => {
+      // Leave the existing error dialog and retry flow to explicit playback.
+      if (scriptPreview.current?.download === download) releaseScripts();
+    });
+  }
+
   function enterScene(summary: StorySceneSummary) {
     unlockAudio();
     setLastNaturalEndFxName("");
@@ -11522,6 +11544,7 @@ export default function StoryReader() {
                   onClick={(event) => {
                     playStoryUiPointerSound(event);
                     snapshotCounterCaseScrollSurface("acts", true);
+                    prepareStageScripts();
                     setSelectedCounterCaseAct(counterCaseAct.act);
                     setSelectedAct(counterCaseAct.act);
                   }}
@@ -12176,6 +12199,7 @@ export default function StoryReader() {
                           );
                         }
                       }
+                      prepareStageScripts();
                       setSelectedStageId(stage.id);
                       setIsStageInfoOpen(true);
                     }}

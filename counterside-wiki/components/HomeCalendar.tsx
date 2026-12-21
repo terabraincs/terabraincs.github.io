@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DetailLink from "@/components/DetailLink";
 import Image from "@/components/AssetImage";
 import { birthdayWeek, dDay, type HomeBirthday } from "@/lib/calendarDates";
 import { useKoreanDate } from "@/lib/useKoreanDate";
@@ -58,8 +59,9 @@ export default function HomeCalendar({ birthdays }: { birthdays: HomeBirthday[] 
         <ul className={styles.people} aria-busy={!today}>
           {entries.map(({ date, person }) => (
             <li key={person.href}>
-              <Link
+              <DetailLink
                 href={person.href}
+                detailUrl={person.detailUrl}
                 prefetch={false}
                 className={styles.person}
                 aria-current={date === today ? "date" : undefined}
@@ -72,7 +74,7 @@ export default function HomeCalendar({ birthdays }: { birthdays: HomeBirthday[] 
                   <strong>{person.name}</strong>
                   <time className={styles.countdown} dateTime={date}>{dDay(today, date)}</time>
                 </span>
-              </Link>
+              </DetailLink>
             </li>
           ))}
           {today && !entries.length && <li className={styles.empty}>이 기간에는 생일인 캐릭터가 없어요.</li>}

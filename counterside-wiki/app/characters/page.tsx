@@ -1,3 +1,4 @@
+import { withCharacterDetail } from "@/lib/detailPreloads";
 import type { Metadata } from "next";
 import CharacterSearchList from "@/components/CharacterSearchList";
 import CatalogPage from "@/components/CatalogPage";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function CharactersPage() {
   return (
     <CatalogPage title="사원 목록">
-      <CharacterSearchList characters={loadCharacters()} />
+      <CharacterSearchList characters={loadCharacters().map(withCharacterDetail)} />
     </CatalogPage>
   );
 }

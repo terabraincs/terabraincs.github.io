@@ -1,5 +1,8 @@
 "use client";
 
+import { useHoverPreload } from "@/components/useHoverPreload";
+
+import { preloadSpineArchive } from "@/lib/cloudflareSpine";
 import TileImageGrid from "@/components/TileImageGrid";
 import { useSelectionDialog } from "@/lib/useDialogEffects";
 
@@ -123,6 +126,10 @@ export default function CollectionTrophyList({
   }, [matchesSearch, selectedFilters, sortMode, trophies]);
 
   useSelectionDialog(selectedTrophy, setSelectedTrophy);
+  const { hover } = useHoverPreload(visibleTrophies, selectedTrophy);
+  function trophyHover({ spine }: CollectionTrophyItem) {
+    return hover(spine ? () => preloadSpineArchive(spine.model) : undefined);
+  }
 
   function toggleFilterValue<Key extends keyof TrophyFilterState>(
     key: Key,
@@ -303,6 +310,7 @@ export default function CollectionTrophyList({
                 key={trophy.id}
                 type="button"
                 aria-haspopup="dialog"
+                {...trophyHover(trophy)}
                 onClick={() => setSelectedTrophy(trophy)}
                 className="group min-w-0 overflow-hidden rounded-lg border border-[#343844] bg-[#171a21] text-left transition duration-200 hover:-translate-y-1 hover:border-white hover:bg-[#222631] focus:outline-none focus:ring-2 focus:ring-[#9ca3af]"
               >

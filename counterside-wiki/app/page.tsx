@@ -1,3 +1,4 @@
+import { withCharacterDetail } from "@/lib/detailPreloads";
 import HomeCalendar from "@/components/HomeCalendar";
 import HubCard from "@/components/HubCard";
 import SitePage from "@/components/SitePage";
@@ -108,7 +109,7 @@ export default function Home() {
           </p>
         </div>
 
-        <HomeCalendar birthdays={loadHomeBirthdays()} />
+        <HomeCalendar birthdays={loadHomeBirthdays().map(withCharacterDetail)} />
 
         <hr className="my-5 border-[#343844] sm:my-7" />
 

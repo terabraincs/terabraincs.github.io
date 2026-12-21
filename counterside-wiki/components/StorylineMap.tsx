@@ -1,5 +1,6 @@
 "use client";
 
+import { preloadStoryEpisode } from "@/lib/cloudflareStoryData";
 import { storySessionStorage as sessionStorage } from "@/lib/storySessionStorage";
 import { storyOperationHeaderImages, useCloudflareCatalogStyles } from "@/components/useCloudflareCatalogStyles";
 import { useCloudflareCatalogImageUrl } from "@/components/CloudflareImage";
@@ -2540,6 +2541,7 @@ export default function StorylineMap({
     // STV-CHR-068: source Open keeps music when BGM lookup is empty, and
     // non-forced PlayMusic keeps the current instance for the same track.
     setSelectedNode(node);
+    preloadStoryEpisode(node.episodeId);
 
     if (!node.bgmPath) {
       return;

@@ -1,5 +1,7 @@
 "use client";
 
+import { useHoverPreload } from "@/components/useHoverPreload";
+
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ResolvedCloudflareImage } from "@/components/CloudflareImage";
 import { loadCloudflareWebtoonPage, preloadWebtoon } from "@/lib/cloudflareWebtoons";
@@ -18,7 +20,6 @@ import styles from "./WebtoonGallery.module.css";
 const collectionLabels = new Map(WEBTOON_COLLECTIONS.map(({ value, label }) => [value, label]));
 const languageLabels = new Map(WEBTOON_LANGUAGES.map(({ value, label }) => [value, label]));
 const languageOrder = new Map(WEBTOON_LANGUAGES.map(({ value }, index) => [value, index]));
-const hoverDelayMs = 60;
 
 type FilterState = { languages: string[]; collections: string[]; authors: string[] };
 const createEmptyFilters = (): FilterState => ({ languages: [], collections: [], authors: [] });
@@ -99,7 +100,6 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
   const titleId = useId();
   const matchesSearch = useSearchMatcher(query);
   const availableSeries = useMemo(() => Array.from(new Set(entries
@@ -139,20 +139,10 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
 
   useBodyScrollLock(selectedId !== null);
 
-  function cancelPendingHover() {
-    window.clearTimeout(hoverTimer.current);
+  const { hover, cancel: cancelPendingHover } = useHoverPreload(filteredEntries, selectedId);
+  function webtoonHover(entry?: WebtoonEntry) {
+    return hover(entry && (() => preloadWebtoon(entry.id, entry.language)));
   }
-
-  function scheduleHover(pointerType: string, entry: WebtoonEntry | undefined) {
-    if (pointerType !== "mouse") return;
-    cancelPendingHover();
-    if (!entry) return;
-    hoverTimer.current = window.setTimeout(() => {
-      void preloadWebtoon(entry.id, entry.language);
-    }, hoverDelayMs);
-  }
-
-  useEffect(() => cancelPendingHover, [filteredEntries]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -263,8 +253,7 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
                 className={styles.card}
                 aria-haspopup="dialog"
                 aria-label={`${entry.title} · ${languageLabels.get(entry.language)} 보기`}
-                onPointerEnter={(event) => scheduleHover(event.pointerType, entry)}
-                onPointerLeave={cancelPendingHover}
+                {...webtoonHover(entry)}
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget;
                   selectWebtoon(entry);
@@ -341,15 +330,13 @@ export default function WebtoonGallery({ entries }: { entries: WebtoonEntry[] })
             <div className={styles.pager} aria-label="웹툰 이동">
               <button
                 type="button" className={styles.button} disabled={!previousEntry} aria-label="이전 웹툰"
-                onPointerEnter={(event) => scheduleHover(event.pointerType, previousEntry)}
-                onPointerLeave={cancelPendingHover}
+                {...webtoonHover(previousEntry)}
                 onClick={() => selectWebtoon(previousEntry)}
               >이전</button>
               <span aria-live="polite" aria-atomic="true">{selectedIndex + 1} / {filteredEntries.length}</span>
               <button
                 type="button" className={styles.button} disabled={!nextEntry} aria-label="다음 웹툰"
-                onPointerEnter={(event) => scheduleHover(event.pointerType, nextEntry)}
-                onPointerLeave={cancelPendingHover}
+                {...webtoonHover(nextEntry)}
                 onClick={() => selectWebtoon(nextEntry)}
               >다음</button>
             </div>
