@@ -8,8 +8,8 @@ import { useKoreanDate } from "@/lib/useKoreanDate";
 import styles from "./HomeCalendar.module.css";
 
 const serviceDates = [
-  { label: "출시일", date: "2020-02-04" },
-  { label: "서비스 종료일", date: "2026-08-26" },
+  { label: "카운터사이드 출시일", date: "2020-02-04" },
+  { label: "카운터사이드 서비스 종료일", date: "2026-08-26" },
 ];
 
 function monthDay(date: string) {
@@ -23,13 +23,7 @@ export default function HomeCalendar({ birthdays }: { birthdays: HomeBirthday[] 
 
   return (
     <div className={styles.panels}>
-      <section className={styles.panel} aria-labelledby="service-title">
-        <h2 id="service-title" className={styles.heading}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 4v5h5M3.7 8.5a9 9 0 1 1-.4 6M12 7v5l3 2" />
-          </svg>
-          카운터사이드
-        </h2>
+      <section className={`${styles.panel} ${styles.servicePanel}`} aria-label="서비스 일정">
         <dl className={styles.dates}>
           {serviceDates.map(({ label, date }) => (
             <div key={date}>

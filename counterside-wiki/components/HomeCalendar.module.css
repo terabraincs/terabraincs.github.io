@@ -54,16 +54,30 @@
   color: white;
 }
 
-.dates,
-.people {
-  display: grid;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #343844;
+.panel.servicePanel {
+  align-self: start;
+  min-height: 0;
 }
 
 .dates {
-  gap: 20px;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 33px;
+}
+
+.dates::after {
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  height: 1px;
+  background: #343844;
+  content: "";
+}
+
+.people {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #343844;
 }
 
 .dates > div {
@@ -88,6 +102,7 @@
 }
 
 .people {
+  display: grid;
   place-content: center;
   flex: 1;
   grid-template-columns: repeat(auto-fit, min(100%, 100px));
@@ -184,14 +199,13 @@
     gap: 5px;
   }
 
-  .dates,
+  .dates {
+    gap: 25px;
+  }
+
   .people {
     margin-top: 12px;
     padding-top: 12px;
-  }
-
-  .dates {
-    gap: 16px;
   }
 
   .dates > div {

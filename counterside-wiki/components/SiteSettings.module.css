@@ -343,3 +343,82 @@
     grid-column: 1 / -1;
   }
 }
+
+.compact {
+  grid-template-columns: 1fr 44px;
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+.compact > label {
+  grid-column: 1;
+  gap: 6px;
+}
+
+.compact > label svg {
+  color: #a9caff;
+}
+
+.compact .adjustment {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  --step-size: 32px;
+}
+
+.compact .slider {
+  --track-fill: linear-gradient(#f4f7ff, #f4f7ff);
+}
+
+.compact .slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background-color: #36445c;
+}
+
+.compact .slider::-moz-range-track {
+  height: 4px;
+  background: #36445c;
+}
+
+.compact .slider::-moz-range-progress {
+  height: 4px;
+}
+
+.compact .slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+}
+
+.compact .slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.compact .value {
+  grid-area: 1 / 2;
+  height: 28px;
+  color: inherit;
+  font-size: 18px;
+}
+
+@container (max-width: 250px) {
+  .compact {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .compact .value {
+    height: 24px;
+    font-size: 16px;
+  }
+
+  .compact .adjustment {
+    --step-size: 28px;
+  }
+}

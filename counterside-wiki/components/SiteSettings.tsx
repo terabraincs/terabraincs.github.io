@@ -40,23 +40,100 @@ export function SiteAudioGesture() {
   return null;
 }
 
-export default function SiteSettings({ overlay = false }: { overlay?: boolean }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const downloadSizeRead = useRef(0);
-  const title = useId();
+export function SiteVolumeControl({ category, jukebox = false }: { category: SiteAudioLevel; jukebox?: boolean }) {
+  const inputId = useId();
   const levels = useSyncExternalStore(subscribeToSiteAudio, getSiteAudioLevels, getDefaultSiteAudioLevels);
-  const [edit, setEdit] = useState<{ category: SiteAudioLevel; text: string } | null>(null);
-  const [clearing, setClearing] = useState<SiteDownloadCategory | null>(null);
-  const [dataMessage, setDataMessage] = useState("");
-  const [downloadSizes, setDownloadSizes] = useState<Partial<Record<SiteDownloadCategory, number | null>>>({});
+  const value = Math.round(levels[category] * 100);
+  const label = jukebox ? "음악 볼륨" : labels[category];
+  const [edit, setEdit] = useState<string | null>(null);
 
-  function applyValue(category: SiteAudioLevel, text: string) {
+  function applyValue(text: string) {
     const number = text.trim();
     if (/^[+-]?\d+(?:\.\d+)?$/u.test(number) && Number.isFinite(Number(number))) {
       setSiteAudioLevel(category, Math.round(Number(number)) / 100);
     }
     setEdit(null);
   }
+
+  return (
+    <div className={jukebox ? `${styles.row} ${styles.compact}` : styles.row} data-master={category === "master"}>
+      <label htmlFor={inputId}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d={jukebox ? channelIcons.master : channelIcons[category]} />
+        </svg>
+        {label}
+      </label>
+      <div className={styles.adjustment}>
+        {!jukebox && (
+          <button
+            type="button"
+            className={styles.step}
+            aria-label={`${label} 음량 줄이기`}
+            disabled={value === 0}
+            onClick={() => setSiteAudioLevel(category, (value - volumeStep) / 100)}
+          >
+            −
+          </button>
+        )}
+        <input
+          id={inputId}
+          className={styles.slider}
+          type="range"
+          min={0}
+          max={100}
+          value={value}
+          aria-valuetext={`${value}%`}
+          style={{ "--volume-fill": `${value}%` } as CSSProperties}
+          onChange={(event) => setSiteAudioLevel(category, event.currentTarget.valueAsNumber / 100)}
+        />
+        {!jukebox && (
+          <button
+            type="button"
+            className={styles.step}
+            aria-label={`${label} 음량 높이기`}
+            disabled={value === 100}
+            onClick={() => setSiteAudioLevel(category, (value + volumeStep) / 100)}
+          >
+            +
+          </button>
+        )}
+      </div>
+      <input
+        type="text"
+        inputMode="numeric"
+        aria-label={jukebox ? "음악 볼륨 직접 입력" : `${label} 음량 직접 입력`}
+        title="클릭해서 직접 입력"
+        className={styles.value}
+        value={edit ?? String(value)}
+        onFocus={(event) => {
+          setEdit(String(value));
+          event.currentTarget.select();
+        }}
+        onChange={(event) => setEdit(event.currentTarget.value)}
+        onBlur={(event) => {
+          if (edit !== null) applyValue(event.currentTarget.value);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            applyValue(event.currentTarget.value);
+          } else if (event.key === "Escape" && edit !== null) {
+            event.preventDefault();
+            setEdit(null);
+          }
+        }}
+      />
+    </div>
+  );
+}
+
+export default function SiteSettings({ overlay = false }: { overlay?: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const downloadSizeRead = useRef(0);
+  const title = useId();
+  const [clearing, setClearing] = useState<SiteDownloadCategory | null>(null);
+  const [dataMessage, setDataMessage] = useState("");
+  const [downloadSizes, setDownloadSizes] = useState<Partial<Record<SiteDownloadCategory, number | null>>>({});
 
   async function refreshDownloadSizes() {
     const read = ++downloadSizeRead.current;
@@ -108,7 +185,6 @@ export default function SiteSettings({ overlay = false }: { overlay?: boolean })
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
         onKeyUp={(event) => event.stopPropagation()}
-        onClose={() => setEdit(null)}
       >
         <div className={styles.heading}>
           <h2 id={title}>설정</h2>
@@ -119,78 +195,9 @@ export default function SiteSettings({ overlay = false }: { overlay?: boolean })
         <section aria-labelledby={`${title}-audio`}>
           <h3 id={`${title}-audio`} className={styles.sectionTitle}>음량 설정</h3>
           <div className={styles.rows}>
-            {(["master", ...siteAudioCategories] as const).map((category) => {
-              const value = Math.round(levels[category] * 100);
-              const label = labels[category];
-              const inputId = `${title}-${category}`;
-              const editing = edit?.category === category;
-              return (
-                <div key={category} className={styles.row} data-master={category === "master"}>
-                  <label htmlFor={inputId}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={channelIcons[category]} />
-                    </svg>
-                    {label}
-                  </label>
-                  <div className={styles.adjustment}>
-                    <button
-                      type="button"
-                      className={styles.step}
-                      aria-label={`${label} 음량 줄이기`}
-                      disabled={value === 0}
-                      onClick={() => setSiteAudioLevel(category, (value - volumeStep) / 100)}
-                    >
-                      −
-                    </button>
-                    <input
-                      id={inputId}
-                      className={styles.slider}
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={value}
-                      aria-valuetext={`${value}%`}
-                      style={{ "--volume-fill": `${value}%` } as CSSProperties}
-                      onChange={(event) => setSiteAudioLevel(category, event.currentTarget.valueAsNumber / 100)}
-                    />
-                    <button
-                      type="button"
-                      className={styles.step}
-                      aria-label={`${label} 음량 높이기`}
-                      disabled={value === 100}
-                      onClick={() => setSiteAudioLevel(category, (value + volumeStep) / 100)}
-                    >
-                      +
-                    </button>
-                  </div>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    aria-label={`${label} 음량 직접 입력`}
-                    title="클릭해서 직접 입력"
-                    className={styles.value}
-                    value={editing ? edit.text : String(value)}
-                    onFocus={(event) => {
-                      setEdit({ category, text: String(value) });
-                      event.currentTarget.select();
-                    }}
-                    onChange={(event) => setEdit({ category, text: event.currentTarget.value })}
-                    onBlur={(event) => {
-                      if (editing) applyValue(category, event.currentTarget.value);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        event.preventDefault();
-                        applyValue(category, event.currentTarget.value);
-                      } else if (event.key === "Escape" && editing) {
-                        event.preventDefault();
-                        setEdit(null);
-                      }
-                    }}
-                  />
-                </div>
-              );
-            })}
+            {(["master", ...siteAudioCategories] as const).map((category) => (
+              <SiteVolumeControl key={category} category={category} />
+            ))}
           </div>
         </section>
         <section className={styles.data} aria-labelledby={`${title}-data`}>

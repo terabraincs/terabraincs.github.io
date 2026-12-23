@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "@/components/AssetImage";
+import SearchInput, { useSearchMatcher } from "@/components/SearchInput";
 import { useCloudflareCatalogStyles } from "@/components/useCloudflareCatalogStyles";
 import { useHoverPreload } from "@/components/useHoverPreload";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { MusicTrack } from "@/lib/music";
-import { getDefaultSiteAudioLevels, getSiteAudioLevels, setSiteAudioLevel, subscribeToSiteAudio } from "@/lib/siteAudioLevels";
+import { SiteVolumeControl } from "@/components/SiteSettings";
 import { setSiteMediaVolume } from "@/lib/siteMediaVolume";
 import styles from "./Jukebox.module.css";
 
@@ -87,9 +88,11 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
   const [duration, setDuration] = useState(firstPlayableTrack?.duration ?? 0);
   const [canSeek, setCanSeek] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("default");
+  const [query, setQuery] = useState("");
+  const matchesSearch = useSearchMatcher(query);
+  const listRef = useRef<HTMLOListElement>(null);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>("none");
   const [isRandom, setIsRandom] = useState(false);
-  const volumeLevel = useSyncExternalStore(subscribeToSiteAudio, getSiteAudioLevels, getDefaultSiteAudioLevels).bgm;
   const [newTrackIds, setNewTrackIds] = useState<Set<string>>(() => new Set());
   const activeTrack = tracks.find((track) => track.id === activeTrackId) ?? null;
   const isPlaying = playbackState === "playing";
@@ -100,7 +103,7 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
     if (audioSourceRef.current) URL.revokeObjectURL(audioSourceRef.current.url);
   }, []);
 
-  const displayedTracks = useMemo(() => {
+  const sortedTracks = useMemo(() => {
     const registeredTracks = tracks.filter((track) => track.isRegistered);
     const unregisteredTracks = tracks.filter((track) => !track.isRegistered);
 
@@ -118,6 +121,10 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
 
     return [...registeredTracks, ...unregisteredTracks];
   }, [sortMode, tracks]);
+  const displayedTracks = useMemo(
+    () => sortedTracks.filter((track) => matchesSearch(track.title)),
+    [sortedTracks, matchesSearch],
+  );
   const { schedule, cancelEvents, cancel: cancelHover } = useHoverPreload(displayedTracks);
 
   async function preloadTrack(track: MusicTrack) {
@@ -246,7 +253,7 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
   }
 
   function getPlaybackQueue() {
-    const currentQueue = displayedTracks.filter((track) => !track.isLocked);
+    const currentQueue = sortedTracks.filter((track) => !track.isLocked);
 
     if (currentQueue.some((track) => track.id === activeTrackId)) {
       return currentQueue;
@@ -413,9 +420,21 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
                 이름
               </button>
             </div>
+            <SearchInput
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                if (listRef.current) listRef.current.scrollTop = 0;
+              }}
+              ariaLabel="검색"
+              containerClassName={styles.trackSearch}
+            />
           </div>
 
-          <ol className={styles.trackList}>
+          <ol ref={listRef} className={styles.trackList}>
+            {displayedTracks.length === 0 && (
+              <li className={styles.emptyResults}><span role="status">검색 결과가 없습니다.</span></li>
+            )}
             {displayedTracks.map((track) => {
               const isActive = activeTrackId === track.id;
               const isTrackPlaying = isActive && isPlaying;
@@ -585,29 +604,7 @@ export default function MusicPlayerList({ tracks }: MusicPlayerListProps) {
             </div>
 
             <div className={styles.volumeControl}>
-              <label htmlFor="jukebox-volume" title="음량">
-                <Image
-                  src={`${ASSET_PATH}/NKM_UI_POPUP_ICON_SOUND.png`}
-                  alt=""
-                  width={24}
-                  height={25}
-                />
-                <span className="sr-only">음량</span>
-              </label>
-              <input
-                id="jukebox-volume"
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={Math.round(volumeLevel * 100)}
-                onChange={(event) => setSiteAudioLevel("bgm", event.currentTarget.valueAsNumber / 100)}
-                aria-label="음악 재생 음량"
-                className={styles.volumeSlider}
-              />
-              <output htmlFor="jukebox-volume">
-                {Math.round(volumeLevel * 100)}%
-              </output>
+              <SiteVolumeControl category="bgm" jukebox />
             </div>
 
           </div>
