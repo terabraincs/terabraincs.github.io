@@ -69,7 +69,7 @@ export default function CharacterSkinCard({
       className={`group grid overflow-hidden border border-[#343844] bg-[#171a21] transition hover:border-white hover:bg-[#1d2028] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${largeImage ? "sm:grid-cols-[220px_minmax(0,1fr)]" : "sm:grid-cols-[180px_minmax(0,1fr)]"}`}
     >
       <div className={`flex items-center justify-center border-b border-[#343844] bg-[#111318] sm:border-b-0 sm:border-r ${largeImage ? "p-2" : "p-3"}`}>
-        <div className={`relative aspect-[256/354] max-w-full overflow-hidden bg-[#0b0d12] ${largeImage ? "w-[200px]" : "w-[150px]"}`}>
+        <div className={`relative aspect-[256/354] max-w-full overflow-hidden rounded-md bg-[#0b0d12] ${largeImage ? "w-[200px]" : "w-[150px]"}`}>
           {skin.backgroundPath ? (
             <Image
               src={skin.backgroundPath}

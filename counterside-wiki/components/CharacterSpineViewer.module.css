@@ -10,7 +10,7 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid #343844;
-  border-radius: 6px;
+  border-radius: var(--unit-box-radius);
   background: #10131a;
 }
 
@@ -49,11 +49,12 @@
   width: min(12%, 90px);
   height: 32px;
   border: 1px solid #566078;
-  border-radius: 5px;
+  border-radius: var(--unit-box-radius);
   background: #263043;
 }
 
 .previewStage {
+  border-radius: var(--unit-box-radius);
   background:
     repeating-conic-gradient(#252d3a 0 25%, #1a202c 0 50%) 50% / 24px 24px;
 }
@@ -81,7 +82,7 @@
 
 .prompt button {
   border: 1px solid #fff;
-  border-radius: 5px;
+  border-radius: var(--unit-box-radius);
   background: #fff;
   padding: 10px 20px;
   color: #111318;

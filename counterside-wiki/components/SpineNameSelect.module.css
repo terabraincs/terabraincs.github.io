@@ -54,7 +54,7 @@
   justify-content: space-between;
   gap: 10px;
   border: 1px solid #3a4050;
-  border-radius: 3px;
+  border-radius: var(--unit-box-radius, 3px);
   background: #080a0f;
   padding: 0 12px;
   color: #fff;
@@ -117,7 +117,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid #626b7a;
-  border-radius: 3px;
+  border-radius: var(--unit-box-radius, 3px);
   background: #11151d;
   padding: 4px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
@@ -135,7 +135,7 @@
   width: 100%;
   min-height: 36px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--unit-box-radius, 2px);
   background: transparent;
   padding: 7px 10px;
   color: #fff;

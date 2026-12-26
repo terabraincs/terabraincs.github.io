@@ -16,7 +16,7 @@
   overflow: hidden;
   margin-bottom: 10px;
   border: 1px solid #343844;
-  border-radius: 8px;
+  border-radius: var(--unit-box-radius, 8px);
   background: #111318;
   box-shadow: 0 8px 28px #0006;
 }
@@ -60,7 +60,7 @@
   gap: 8px;
   padding: 12px 11px;
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: var(--unit-box-radius, 5px);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
@@ -103,7 +103,7 @@
   margin-left: auto;
   padding: 10px 14px;
   border: 1px solid #606773;
-  border-radius: 7px;
+  border-radius: var(--unit-box-radius, 7px);
   background: #171a21;
   color: #e5e7eb;
   box-shadow: 0 4px 16px #0006;

@@ -2,7 +2,7 @@
 import { minigameAssetUrl } from "@/lib/minigameAssets";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { preloadStorySpineRuntime } from "@/components/story/StorySpineActor";
 
 export type SwordTrainingActorKind = "player" | "normal" | "yellow" | "boss";
@@ -86,7 +86,9 @@ export default function SwordTrainingActors({ width, height, actors, className, 
   const latest = useRef({ width, height, actors, onError, onReady });
   const renderRef = useRef<(() => void) | null>(null);
   const [status, setStatus] = useState("loading");
-  latest.current = { width, height, actors, onError, onReady };
+  useLayoutEffect(() => {
+    latest.current = { width, height, actors, onError, onReady };
+  }, [width, height, actors, onError, onReady]);
 
   useEffect(() => {
     const host = hostRef.current;

@@ -46,7 +46,7 @@ export default async function ShipDetailPage({ params }: ShipDetailPageProps) {
 
   return (
     <SitePage>
-      <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <article className="unit-detail mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <PageBackLink href="/ships">함선 목록</PageBackLink>
 
         <header className="mt-5 border-b border-[#343844] pb-6">
@@ -133,7 +133,7 @@ export default async function ShipDetailPage({ params }: ShipDetailPageProps) {
             <ShipSkillPanel shipId={ship.id} skillStages={ship.skillStages} />
           </section>
 
-          <section id="spine" className="mt-8 min-w-0 scroll-mt-24 rounded-md border border-[#343844] bg-[#171a21] p-5">
+          <section id="spine" className="mt-8 min-w-0 scroll-mt-24">
             <SectionTitle title="스파인 뷰어" />
             <CharacterSpineViewer subject="ship" name={ship.name} unitStrId={ship.id} models={getShipSpineModels(ship.id)} />
           </section>

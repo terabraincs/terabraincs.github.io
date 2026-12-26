@@ -4,7 +4,7 @@
   container-type: inline-size;
   overflow: hidden;
   border: 1px solid #343844;
-  border-radius: 8px;
+  border-radius: var(--unit-box-radius);
   background: #171a21;
 }
 .content {

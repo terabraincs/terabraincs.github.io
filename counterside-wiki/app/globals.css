@@ -37,6 +37,15 @@ a {
   text-decoration: none;
 }
 
+.unit-detail {
+  --unit-box-radius: var(--radius-md);
+}
+
+/* Round complete boxes, leaving table dividers and split button seams straight. */
+.unit-detail :where(.border:not(.rounded-full, .rounded-none), blockquote) {
+  border-radius: var(--unit-box-radius);
+}
+
 .voice-dialogue-card {
   transition:
     background-color 160ms ease,

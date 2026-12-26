@@ -50,7 +50,7 @@ export default async function CharacterDetailPage({
     <div id="profile" className="flex min-h-screen flex-col bg-[#0b0d12] text-[#e5e7eb]">
       <SiteHeader />
       <main className="flex-1">
-        <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <article className="unit-detail mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <PageBackLink href="/characters">사원 목록</PageBackLink>
 
           <header className="mt-5 border-b border-[#343844] pb-5">

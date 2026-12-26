@@ -3,7 +3,7 @@ import { minigameAssetUrl } from "@/lib/minigameAssets";
 import type { MinigamePreparationProps } from "@/lib/minigames";
 
 
-import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { swordClientCanvas, swordClientWorldRect, type SwordClientAsset } from '@/lib/swordTrainingClientLayout';
 import { sampleSwordTrainingClientAnimation } from '@/lib/swordTrainingClientAnimation';
@@ -114,18 +114,50 @@ function bindings(layout: Layout) {
   return { root, entry, create, menu, result, home };
 }
 
-export default function CafeStregaClientGame({ active = true, onPrepared, onPreparationError }: MinigamePreparationProps) {
-  const router = useRouter();
-  const host = useRef<HTMLDivElement>(null);
+function useCafeRuntime(bundle: Bundle | null) {
+  const [audioError, setAudioError] = useState<string | null>(null);
+  const [audioReady, setAudioReady] = useState(false);
   const time = useRef(0);
   const hold = useRef<{ direction: 'up' | 'down'; config: CafeHoldConfig; state: CafeHoldState } | null>(null);
   const audio = useRef<CafeStregaAudioV2 | null>(null);
+  const playClick = useCallback((key: string) => audio.current?.play(key), []);
+  const beginHold = useCallback((direction: 'up' | 'down', config: CafeHoldConfig) => {
+    hold.current = { direction, config, state: cafeBeginHold(config) };
+  }, []);
+  const endHold = useCallback(() => { hold.current = null; }, []);
+  const gameTime = useCallback(() => time.current, []);
+  const activateAudio = useCallback((path: string, restart = false) => audio.current?.activate(path, restart), []);
+  const unlockAudio = useCallback(() => audio.current?.unlock(), []);
+  const advanceTime = useCallback((dt: number, blocked: boolean, pointers: number) => {
+    time.current += dt;
+    const current = hold.current;
+    if (!current || blocked) return { at: time.current, repeat: null };
+    const advanced = cafeAdvanceHold(current.state, current.config, dt, pointers);
+    current.state = advanced.state;
+    return { at: time.current, repeat: { direction: current.direction, count: advanced.invocations } };
+  }, []);
+  useEffect(() => {
+    if (!bundle) return;
+    let disposed = false;
+    const bus = new CafeStregaAudioV2(bundle.audio, setAudioError);
+    audio.current = bus;
+    void bus.preload(Object.keys(bundle.audio.clips)).then(() => {
+      if (!disposed) setAudioReady(true);
+    }, () => { /* The audio bus reports the failed clip. */ });
+    return () => { disposed = true; bus.dispose(); if (audio.current === bus) audio.current = null; };
+  }, [bundle]);
+
+  return { audioReady, audioError, unlockAudio, gameTime, advanceTime, playClick, activateAudio, beginHold, endHold };
+}
+
+export default function CafeStregaClientGame({ active = true, onPrepared, onPreparationError }: MinigamePreparationProps) {
+  const router = useRouter();
+  const host = useRef<HTMLDivElement>(null);
   const [elapsed, setElapsed] = useState(0);
   const [size, setSize] = useState({ width: 1920, height: 1080 });
   const [bundle, setBundle] = useState<Bundle | null>(null);
+  const { audioReady, audioError, unlockAudio, gameTime, advanceTime, playClick, activateAudio, beginHold, endHold } = useCafeRuntime(bundle);
   const [error, setError] = useState<string | null>(null);
-  const [audioError, setAudioError] = useState<string | null>(null);
-  const [audioReady, setAudioReady] = useState(false);
   const [localState, setLocalState] = useState<CafeStregaLocalState | null>(null);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>('loading');
   const [dailyClock, setDailyClock] = useState(() => Date.now());
@@ -150,10 +182,12 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
   const heldInput = useRef({ pointers: new Set<number>(), keys: new Set<string>() });
   const [menuFx, setMenuFx] = useState({ on: false, off: false, onKey: 0, offKey: 0 });
   const frameCommitPending = useRef(false);
-  const lastRecipe = useRef<number | null>(null);
+  const [lastRecipe, setLastRecipe] = useState<number | null>(null);
   const inventory = useMemo(() => localState?.inventory ?? {}, [localState]);
   const latest = useRef({ inventory, blocked: false });
-  latest.current = { inventory, blocked: localState === null || result !== null || missionOpened !== null };
+  useLayoutEffect(() => {
+    latest.current = { inventory, blocked: localState === null || result !== null || missionOpened !== null };
+  }, [inventory, localState, result, missionOpened]);
   const canvas = swordClientCanvas(size.width, size.height);
   const missionPrewarmKey = `${canvas.width}:${canvas.height}`;
   const missionPrewarmReady = missionPrewarmReadyKey === missionPrewarmKey;
@@ -167,15 +201,15 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     setPhase('entry');
     if (menuFx.on) {
       setMenuFx(previous => ({ ...previous, off: true, offKey: previous.offKey + 1 }));
-      audio.current?.activate(source.create.path('m_objMenuSelectOffFx'));
+      activateAudio(source.create.path('m_objMenuSelectOffFx'));
     }
     setScript(null);
     setEntryScript(null);
     setPendingHello(false);
     setTooltip(null);
-    hold.current = null;
-    setTrack({ name: 'SINGLE_CAFE_STEP_02to01', started: time.current });
-  }, [source, menuFx.on]);
+    endHold();
+    setTrack({ name: 'SINGLE_CAFE_STEP_02to01', started: gameTime() });
+  }, [source, menuFx.on, gameTime, activateAudio, endHold]);
   const catalog = useMemo<CafeStregaLocalCatalog | null>(() => bundle ? {
     ingredientIds: bundle.data.ingredientIds,
     recipes: bundle.data.recipes,
@@ -201,7 +235,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     const loaded = loadCafeStregaLocalState(catalog, now);
     return loaded.storageAvailable ? loaded.state : localState;
   }, [catalog, localState, storageStatus]);
-  const openEntryScript = useCallback((type: 1 | 2, input: string) => {
+  const openEntryScript = useCallback((type: 1 | 2, input: string, at = gameTime()) => {
     if (!bundle || !source) return;
     const path = source.entry.path(type === 1 ? 'm_lbType1Msg' : 'm_lbType2Msg');
     const sequence = bundle.dialogue.nodes[path]?.find(value => value.input === input);
@@ -213,11 +247,11 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       type,
       sequence,
       index: 0,
-      started: previous?.started ?? time.current,
-      shownAt: time.current,
+      started: previous?.started ?? at,
+      shownAt: at,
       outro: previous?.outro ?? null,
     }));
-  }, [bundle, source]);
+  }, [bundle, source, gameTime]);
   const fxm = useMemo(() => {
     if (!bundle) return null;
     // NKCUISlot.SetMiscItemData -> TurnOffExtraUI -> SetAwakenFX(null).
@@ -272,17 +306,16 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     ? <CafeStregaImage {...props} geometry={bundle.imageGeometry} />
     : undefined, [bundle]);
   const recipeId = bundle ? cafeRecipeForSelection(bundle.data.recipes, createState)?.itemId ?? null : null;
+  if (phase === 'create' && recipeId !== lastRecipe) {
+    setLastRecipe(recipeId);
+    setMenuFx(recipeId !== null
+      ? { ...menuFx, on: true, off: false, onKey: menuFx.onKey + 1 }
+      : { ...menuFx, off: true, offKey: menuFx.offKey + 1 });
+  }
   useEffect(() => {
-    if (!source || phase !== 'create' || recipeId === lastRecipe.current) return;
-    const hadRecipe = lastRecipe.current !== null; lastRecipe.current = recipeId;
-    if (recipeId !== null) {
-      setMenuFx(previous => ({ ...previous, on: true, off: false, onKey: previous.onKey + 1 }));
-      audio.current?.activate(source.create.path('m_objMenuSelectOnFx'));
-    } else if (hadRecipe) {
-      setMenuFx(previous => ({ ...previous, off: true, offKey: previous.offKey + 1 }));
-      audio.current?.activate(source.create.path('m_objMenuSelectOffFx'));
-    }
-  }, [source, phase, recipeId]);
+    if (!source || phase !== 'create' || !menuFx.on) return;
+    activateAudio(source.create.path(menuFx.off ? 'm_objMenuSelectOffFx' : 'm_objMenuSelectOnFx'));
+  }, [source, phase, menuFx, activateAudio]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -329,17 +362,6 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       }).catch((cause: unknown) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : String(cause)); });
     return () => controller.abort();
   }, []);
-
-  useEffect(() => {
-    if (!bundle || !source) return;
-    let disposed = false;
-    const bus = new CafeStregaAudioV2(bundle.audio, setAudioError);
-    audio.current = bus;
-    void bus.preload(Object.keys(bundle.audio.clips)).then(() => {
-      if (!disposed) setAudioReady(true);
-    }, () => { /* The audio bus reports the failed clip. */ });
-    return () => { disposed = true; bus.dispose(); if (audio.current === bus) audio.current = null; };
-  }, [bundle, source]);
 
   useEffect(() => {
     const failure = error ?? audioError;
@@ -397,18 +419,22 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     return () => window.clearTimeout(timer);
   }, [catalog, localState, loadMutationState]);
 
-  useEffect(() => {
-    if (!bundle || !source || dailyOrderDayKey === null || dailyRemainingDeliveryCount === null || phase !== 'entry') return;
-    const finished = dailyRemainingDeliveryCount <= 0;
-    setSelectedDeliveryItemId(0);
-    setBubbleStarted(time.current);
-    setEntryStateStarted(time.current);
-    setNpc(previous => ({ ...previous, evelyn: {
-      animation: finished ? 'LAUGH' : 'IDLE', started: time.current, loop: true,
-    } }));
-    if (finished) openEntryScript(1, bundle.data.strings[String(source.entry.fields.m_GiveEnd)]);
-    else setEntryScript(null);
-  }, [bundle, source, dailyOrderDayKey, dailyRemainingDeliveryCount, phase, openEntryScript]);
+  const entryKey = phase === 'entry' && dailyOrderDayKey !== null
+    ? `${dailyOrderDayKey}:${dailyRemainingDeliveryCount}`
+    : null;
+  const [previousEntryKey, setPreviousEntryKey] = useState<string | null>(null);
+  if (entryKey !== previousEntryKey) {
+    setPreviousEntryKey(entryKey);
+    if (entryKey !== null && bundle && source && dailyRemainingDeliveryCount !== null) {
+      const finished = dailyRemainingDeliveryCount <= 0;
+      setSelectedDeliveryItemId(0);
+      setBubbleStarted(elapsed);
+      setEntryStateStarted(elapsed);
+      setNpc({ ...npc, evelyn: { animation: finished ? 'LAUGH' : 'IDLE', started: elapsed, loop: true } });
+      if (finished) openEntryScript(1, bundle.data.strings[String(source.entry.fields.m_GiveEnd)], elapsed);
+      else setEntryScript(null);
+    }
+  }
 
   useEffect(() => {
     if (!host.current) return;
@@ -438,7 +464,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     // make the prewarm race ahead of the source's own intro epoch.
     const waitForSourceIntro = () => {
       if (cancelled) return;
-      const remaining = Number(source.root.fields.m_introDuration) - time.current;
+      const remaining = Number(source.root.fields.m_introDuration) - gameTime();
       if (remaining <= 0) { scheduleIdle(); return; }
       delayHandle = globalThis.setTimeout(waitForSourceIntro, Math.max(1, remaining * 1000));
     };
@@ -449,7 +475,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       if (idleHandle !== null) window.cancelIdleCallback(idleHandle);
       if (fallbackHandle !== null) clearTimeout(fallbackHandle);
     };
-  }, [source, missionPrewarmMounted]);
+  }, [source, missionPrewarmMounted, gameTime]);
   useEffect(() => {
     if (!missionPrewarmMounted || missionPrewarmReady) return;
     let cancelled = false;
@@ -472,58 +498,15 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     frame = requestAnimationFrame(inspect);
     return () => { cancelled = true; cancelAnimationFrame(frame); };
   }, [missionPrewarmMounted, missionPrewarmReady, missionPrewarmKey]);
-  useEffect(() => {
-    if (!active || !bundle) return;
-    let frame = 0, previous: number | null = null;
-    const tick = (now: number) => {
-      // Unity has one Update per presented frame. React may still have the
-      // previous very large source-prefab render pending when another browser
-      // rAF arrives, so do not enqueue a second game frame before that commit.
-      if (frameCommitPending.current) { frame = requestAnimationFrame(tick); return; }
-      if (previous === null) { previous = now; frame = requestAnimationFrame(tick); return; }
-      const dt = Math.min((now - previous) / 1000, bundle.layout.evidence.playerSettings.timeManager['Maximum Allowed Timestep']);
-      time.current += dt;
-      if (hold.current && !latest.current.blocked) {
-        const current = hold.current, advanced = cafeAdvanceHold(current.state, current.config, dt, heldInput.current.pointers.size);
-        current.state = advanced.state;
-        if (advanced.invocations) setCreateState(previous => {
-          let next = previous;
-          for (let index = 0; index < advanced.invocations; index++) next = cafeChangeQuantity(bundle.data.recipes, next, latest.current.inventory, current.direction);
-          return next;
-        });
-      }
-      previous = now; frameCommitPending.current = true;
-      startTransition(() => setElapsed(time.current));
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
-  }, [active, bundle]);
-
-  useEffect(() => {
-    const release = (event: Event) => {
-      hold.current = null;
-      if (event instanceof PointerEvent) heldInput.current.pointers.delete(event.pointerId);
-      else { heldInput.current.pointers.clear(); heldInput.current.keys.clear(); }
-      if (!heldInput.current.pointers.size && !heldInput.current.keys.size) setTooltip(null);
-    };
-    const keyDown = (event: KeyboardEvent) => { if (active) { heldInput.current.keys.add(event.code); audio.current?.unlock(); } };
-    const keyUp = (event: KeyboardEvent) => { heldInput.current.keys.delete(event.code); hold.current = null;
-      if (!heldInput.current.pointers.size && !heldInput.current.keys.size) setTooltip(null); };
-    window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
-    window.addEventListener('keydown', keyDown, true); window.addEventListener('keyup', keyUp, true);
-    return () => { window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', release); window.removeEventListener('blur', release);
-      window.removeEventListener('keydown', keyDown, true); window.removeEventListener('keyup', keyUp, true); };
-  }, [active]);
-
-  useEffect(() => {
+  const finishResult = useEffectEvent((elapsed: number) => {
     if (!result || !source || elapsed - result.started < Number(source.result.fields.m_fRewardPopupTimer)) return;
     // Keep the Cafe-specific three-second result sequence, then return to the
     // Cafe entry screen without opening the account-oriented reward UI.
     setResult(null);
     enterEntryPhase();
-  }, [result, source, elapsed, enterEntryPhase]);
+  });
 
-  useEffect(() => {
+  const advanceGreeting = useEffectEvent((elapsed: number) => {
     if (!bundle || !source || phase !== 'create') return;
     if (pendingHello) {
       const clip = bundle.layout.animations.find(clip => clip.name === track.name)!;
@@ -532,7 +515,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       const input = bundle.data.strings[String(source.create.fields.m_BartenderHello)];
       const sequence = bundle.dialogue.nodes[source.create.path('m_lbScriptMsg')].find(sequence => sequence.input === input);
       if (!sequence) throw new Error('Original manufacture greeting sequence missing');
-      setScript({ sequence, index: 0, started: elapsed, outro: null }); setPendingHello(false);
+      setScript({ sequence, index: Math.min(1, sequence.pureTextCount), started: elapsed, outro: null }); setPendingHello(false);
     } else setScript(previous => {
       if (!previous) return previous;
       if (previous.index < previous.sequence.pureTextCount) return { ...previous, index: previous.index + 1 };
@@ -544,9 +527,9 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       }
       return previous;
     });
-  }, [bundle, source, elapsed, phase, pendingHello, track]);
+  });
 
-  useEffect(() => {
+  const advanceEntry = useEffectEvent((elapsed: number) => {
     if (!bundle || !source || phase !== 'entry') return;
     setEntryScript(previous => {
       if (!previous) return previous;
@@ -561,21 +544,9 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       }
       return previous;
     });
-  }, [bundle, source, elapsed, phase]);
+  });
 
-  useEffect(() => {
-    const element = host.current;
-    if (!element || !bundle || phase !== 'create' || createState.step !== 'amount') return;
-    const wheel = (event: WheelEvent) => {
-      if (latest.current.blocked || event.ctrlKey || event.metaKey || event.deltaY === 0) return;
-      event.preventDefault();
-      setCreateState(previous => cafeChangeQuantity(bundle.data.recipes, previous, latest.current.inventory, event.deltaY > 0 ? 'down' : 'up'));
-    };
-    element.addEventListener('wheel', wheel, { passive: false });
-    return () => element.removeEventListener('wheel', wheel);
-  }, [bundle, phase, createState.step]);
-
-  useEffect(() => {
+  const finishMission = useEffectEvent((elapsed: number) => {
     if (!bundle || !catalog || missionStarted === null) return;
     const clip = bundle.layout.animations.find(clip => clip.name === 'POPUP_SINGLE_CAFE_MISSION_RESULT_INTRO');
     if (!clip) throw new Error('Original Momo animation missing');
@@ -587,13 +558,184 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       commitLocalState(replaceCafeStregaLocalInventory(catalog, current, nextInventory, now), now);
       setMissionStarted(null);
     }
-  }, [bundle, catalog, elapsed, missionStarted, loadMutationState, commitLocalState]);
+  });
+
+  useEffect(() => {
+    if (!active || !bundle) return;
+    let frame = 0, previous: number | null = null;
+    const tick = (now: number) => {
+      // Unity has one Update per presented frame. React may still have the
+      // previous very large source-prefab render pending when another browser
+      // rAF arrives, so do not enqueue a second game frame before that commit.
+      if (frameCommitPending.current) { frame = requestAnimationFrame(tick); return; }
+      if (previous === null) { previous = now; frame = requestAnimationFrame(tick); return; }
+      const dt = Math.min((now - previous) / 1000, bundle.layout.evidence.playerSettings.timeManager['Maximum Allowed Timestep']);
+      const { inventory, blocked } = latest.current;
+      const { at, repeat } = advanceTime(dt, blocked, heldInput.current.pointers.size);
+      if (repeat?.count) setCreateState(previous => {
+        let next = previous;
+        for (let index = 0; index < repeat.count; index++) next = cafeChangeQuantity(bundle.data.recipes, next, inventory, repeat.direction);
+        return next;
+      });
+      previous = now; frameCommitPending.current = true;
+      finishMission(at);
+      startTransition(() => {
+        setElapsed(at);
+        finishResult(at);
+        advanceGreeting(at);
+        advanceEntry(at);
+      });
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
+  }, [active, bundle, advanceTime]);
+
+  useEffect(() => {
+    const release = (event: Event) => {
+      endHold();
+      if (event instanceof PointerEvent) heldInput.current.pointers.delete(event.pointerId);
+      else { heldInput.current.pointers.clear(); heldInput.current.keys.clear(); }
+      if (!heldInput.current.pointers.size && !heldInput.current.keys.size) setTooltip(null);
+    };
+    const keyDown = (event: KeyboardEvent) => { if (active) { heldInput.current.keys.add(event.code); unlockAudio(); } };
+    const keyUp = (event: KeyboardEvent) => { heldInput.current.keys.delete(event.code); endHold();
+      if (!heldInput.current.pointers.size && !heldInput.current.keys.size) setTooltip(null); };
+    window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
+    window.addEventListener('keydown', keyDown, true); window.addEventListener('keyup', keyUp, true);
+    return () => { window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', release); window.removeEventListener('blur', release);
+      window.removeEventListener('keydown', keyDown, true); window.removeEventListener('keyup', keyUp, true); };
+  }, [active, endHold, unlockAudio]);
+
+  useEffect(() => {
+    const element = host.current;
+    if (!element || !bundle || phase !== 'create' || createState.step !== 'amount') return;
+    const wheel = (event: WheelEvent) => {
+      if (latest.current.blocked || event.ctrlKey || event.metaKey || event.deltaY === 0) return;
+      event.preventDefault();
+      const { inventory } = latest.current;
+      const direction = event.deltaY > 0 ? 'down' : 'up';
+      setCreateState(previous => cafeChangeQuantity(bundle.data.recipes, previous, inventory, direction));
+    };
+    element.addEventListener('wheel', wheel, { passive: false });
+    return () => element.removeEventListener('wheel', wheel);
+  }, [bundle, phase, createState.step]);
 
   const closeMissionLayer = useCallback(() => {
     if (missionStarted !== null || missionOpened === null) return;
-    setMissionElapsedBase(previous => previous + Math.max(0, time.current - missionOpened));
+    const duration = Math.max(0, gameTime() - missionOpened);
+    setMissionElapsedBase(previous => previous + duration);
     setMissionOpened(null);
-  }, [missionOpened, missionStarted]);
+  }, [missionOpened, missionStarted, gameTime]);
+
+  const blocked = localState === null || result !== null || missionOpened !== null;
+  const showBubble = useCallback((hideTime: number) => setBubbleStarted(gameTime() - hideTime), [gameTime]);
+  const rewindBubble = useCallback((hideTime: number, duration: number, rewind: number) => {
+    const currentAt = Math.max(0, gameTime() - bubbleStarted) % (hideTime + duration);
+    if (currentAt >= hideTime && (currentAt - hideTime) / duration > rewind) {
+      setBubbleStarted(gameTime() - hideTime - rewind * duration);
+    }
+  }, [bubbleStarted, gameTime]);
+  const openMission = useCallback(() => {
+    if (blocked) return;
+    setMissionPrewarmMounted(true);
+    setMissionStarted(null);
+    setMissionOpened(gameTime());
+  }, [blocked, gameTime]);
+  const startMission = useCallback(() => {
+    if (missionStarted !== null) return;
+    setMissionStarted(gameTime());
+    activateAudio(MISSION_RESULT, true);
+  }, [missionStarted, gameTime, activateAudio]);
+  const animateNpc = useCallback((kind: 'evelyn' | 'yoo-na', animation: string) => {
+    const started = gameTime();
+    setNpc(previous => ({ ...previous, [kind]: { animation, started, loop: false } }));
+  }, [gameTime]);
+  const changePhase = useCallback((next: 'entry' | 'create') => {
+    if (!source || blocked || next === 'create' && gameTime() < Number(source.root.fields.m_introDuration)) return;
+    if (next === 'entry') {
+      enterEntryPhase();
+      return;
+    }
+    const started = gameTime();
+    setPhase('create');
+    setCreateState(createCafeCreateState());
+    setLastRecipe(null);
+    setMenuFx({ on: false, off: false, onKey: 0, offKey: 0 });
+    setScript(null);
+    setEntryScript(null);
+    setPendingHello(true);
+    setNpc(previous => ({ ...previous, 'yoo-na': { animation: 'IDLE', started, loop: true } }));
+    setTrack({ name: 'SINGLE_CAFE_STEP_01to02', started });
+  }, [source, blocked, enterEntryPhase, gameTime]);
+  const giveDrink = useCallback(() => {
+    if (!catalog || !bundle || !source) return;
+    const { data } = bundle, { entry } = source;
+    const now = Date.now();
+    const current = loadMutationState(now);
+    if (!current) return;
+    const currentOrder = getCafeStregaDailyOrder(catalog, current, now);
+    if (!dailyOrder || currentOrder.dayKey !== dailyOrder.dayKey || currentOrder.itemId !== dailyOrder.itemId) {
+      setSelectedDeliveryItemId(0);
+      setEntryScript(null);
+      commitLocalState(current, now);
+      return;
+    }
+    const status = cafeDeliveryStatus(data.recipes, current.inventory, currentOrder, selectedDeliveryItemId);
+    if (status === 'wrong') {
+      commitLocalState(current, now);
+      openEntryScript(2, data.strings[String(entry.fields.m_WrongCocktail)]);
+      return;
+    }
+    if (status === 'shortage') {
+      commitLocalState(current, now);
+      openEntryScript(2, format(data.strings[String(entry.fields.m_NeedMoreCocktail)], data.recipes[currentOrder.recipeIndex].delivery.count));
+      return;
+    }
+    if (status === 'finished') {
+      setSelectedDeliveryItemId(0);
+      setEntryScript(null);
+      commitLocalState(current, now);
+      return;
+    }
+    if (status !== 'ready') return;
+    const delivery = deliverCafeStregaDailyOrder(catalog, current, now);
+    if (delivery.status !== 'delivered') return;
+    setEntryScript(null);
+    commitLocalState(delivery.state, now);
+  }, [bundle, catalog, source, dailyOrder, selectedDeliveryItemId, loadMutationState, commitLocalState, openEntryScript]);
+  const makeDrink = useCallback(() => {
+    if (!bundle || !source) return;
+    const { data } = bundle, { create } = source;
+    const request = cafeCreateRequest(data.recipes, createState, inventory, blocked);
+    if (!request) {
+      if (!blocked && cafeRecipeForSelection(data.recipes, createState)) {
+        animateNpc('yoo-na', 'SERIOUS');
+        const input = data.strings[String(create.fields.m_BartenderReject)];
+        const sequence = bundle.dialogue.nodes[create.path('m_lbScriptMsg')].find(sequence => sequence.input === input);
+        if (!sequence) throw new Error('Original manufacture refusal sequence missing');
+        setScript({ sequence, index: 0, started: gameTime(), outro: null });
+      }
+      return;
+    }
+    if (!catalog) return;
+    const now = Date.now();
+    const current = loadMutationState(now);
+    if (!current) return;
+    const next = applyCafeLocalCreation(data.recipes, current.inventory, request);
+    if (!next) {
+      commitLocalState(current, now);
+      animateNpc('yoo-na', 'SERIOUS');
+      const input = data.strings[String(create.fields.m_BartenderReject)];
+      const sequence = bundle.dialogue.nodes[create.path('m_lbScriptMsg')].find(value => value.input === input);
+      if (!sequence) throw new Error('Original manufacture refusal sequence missing');
+      setScript({ sequence, index: 0, started: gameTime(), outro: null });
+      return;
+    }
+    animateNpc('yoo-na', 'TOUCH'); setCreateState(cafeRefreshCreateState);
+    commitLocalState(replaceCafeStregaLocalInventory(catalog, current, next, now), now);
+    setResult({ started: gameTime(), character: Math.floor(Math.random() * 6) });
+    activateAudio(source.result.node.path, true);
+  }, [bundle, source, catalog, createState, inventory, blocked, animateNpc, commitLocalState, loadMutationState, gameTime, activateAudio]);
 
   const baseView = useMemo(() => {
     if (!bundle || !source) return null;
@@ -623,7 +765,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       const binding = cafeSourceBinding(layout, path, 'NKCUIComStateButton');
       patch(path, { label, locked, onClick: () => {
         const key = String(binding.fields.m_SoundForPointClick ?? '');
-        if (key) audio.current?.play(key);
+        if (key) playClick(key);
         callback();
       } });
       active(binding.optionalPath('m_ButtonBG_Normal'), !locked && !selected);
@@ -631,7 +773,6 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       active(binding.optionalPath('m_ButtonBG_Locked'), locked);
     };
     active(root.path('m_eventBarResult'), result !== null);
-    const blocked = localState === null || result !== null || missionOpened !== null;
     const orderRecipe = dailyOrder ? data.recipes[dailyOrder.recipeIndex] : null;
     const orderActive = Boolean(dailyOrder && dailyOrder.remainingDeliveryCount > 0);
     const orderFinished = Boolean(dailyOrder && dailyOrder.remainingDeliveryCount <= 0);
@@ -647,14 +788,9 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       textAfterIntro(bubble.path('m_lbDeliveryCount'), `x${orderRecipe.delivery.count}`);
       const clip = runtimeIndex!.animations.get('SINGLE_CAFE_ORDER_IDLE')!;
       const hideTime = Number(bubble.fields.m_hideTime);
-      const cycle = hideTime + clip.stopTime;
       button(bubble.path('m_csbtnButton'), `오늘의 주문: ${item(dailyOrder.itemId).name} ${orderRecipe.delivery.count}잔`, () => {
         openEntryScript(1, format(data.strings[String(entry.fields.m_SelectCocktail)], item(dailyOrder.itemId).name, orderRecipe.delivery.count));
-        const currentAt = Math.max(0, time.current - bubbleStarted) % cycle;
-        const rewind = Number(bubble.fields.m_rewindAniTime);
-        if (currentAt >= hideTime && (currentAt - hideTime) / clip.stopTime > rewind) {
-          setBubbleStarted(time.current - hideTime - rewind * clip.stopTime);
-        }
+        rewindBubble(hideTime, clip.stopTime, Number(bubble.fields.m_rewindAniTime));
       }, blocked);
     }
     active(entry.path('m_objErrandRedDot'), false);
@@ -670,42 +806,16 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     const showTooltip = (path: string, itemId: number) => patch(path, { onPointerDown: point => {
       if (!blocked) setTooltip({ itemId, point: { x: point.x, y: point.y } });
     } });
-    const animateNpc = (kind: 'evelyn' | 'yoo-na', animation: string) => setNpc(previous => ({ ...previous, [kind]: { animation, started: time.current, loop: false } }));
-    const changePhase = (next: 'entry' | 'create') => {
-      if (blocked || next === 'create' && time.current < Number(root.fields.m_introDuration)) return;
-      if (next === 'entry') {
-        enterEntryPhase();
-        return;
-      }
-      setPhase('create');
-      setCreateState(createCafeCreateState());
-      lastRecipe.current = null;
-      setMenuFx({ on: false, off: false, onKey: 0, offKey: 0 });
-      setScript(null);
-      setEntryScript(null);
-      setPendingHello(true);
-      setNpc(previous => ({ ...previous, 'yoo-na': { animation: 'IDLE', started: time.current, loop: true } }));
-      setTrack({ name: 'SINGLE_CAFE_STEP_01to02', started: time.current });
-    };
     button(root.path('m_csbtnCreatePhase'), '음료 제조', () => changePhase('create'), blocked);
     button(root.path('m_csbtnInitialPhase'), '카페로 돌아가기', () => changePhase('entry'), blocked);
     button(home.path('m_csbtnClose'), '미니게임 목록', () => router.push('/minigames'), blocked);
-    button(entry.path('m_csbtnMomoErrand'), '모모의 심부름', () => {
-      if (blocked) return;
-      setMissionPrewarmMounted(true);
-      setMissionStarted(null);
-      setMissionOpened(time.current);
-    }, blocked);
+    button(entry.path('m_csbtnMomoErrand'), '모모의 심부름', openMission, blocked);
     button(mission.path('m_csbtnClose'), '돌아가기', closeMissionLayer, missionStarted !== null);
     active(mission.path('m_csbtnCompleteAll'), false);
     active(mission.path('m_csbtnEventShop'), false);
     active(mission.path('m_csbtnErrandRawardList'), false);
     active(`${MISSION}/Content/Mission/Top/Notice`, false);
-    button(missionGroup.path('m_csbtnRewardGet'), '심부름 가기', () => {
-      if (missionStarted !== null) return;
-      setMissionStarted(time.current);
-      audio.current?.activate(MISSION_RESULT, true);
-    }, missionStarted !== null);
+    button(missionGroup.path('m_csbtnRewardGet'), '심부름 가기', startMission, missionStarted !== null);
     active(missionGroup.path('m_csbtnRewardLocked'), false);
     patch(mission.path('m_LoopScrollRect'), { scrollResetKey: missionOpened ?? 0, scrollHotkeys: missionOpened !== null });
 
@@ -732,6 +842,11 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       if (repeatMission) text(slot.path('m_NKM_UI_MISSION_LIST_SLOT_REPEAT_BADGE_Text'), resetLabels[resetInterval]);
       text(slot.path('m_NKM_UI_MISSION_LIST_SLOT_MISSION_EXPLAIN'), cafeMissionString(row.m_MissionDesc, data.strings));
     }
+    // Hidden, previously opened panels keep their graphics mounted. Clear the
+    // dynamic labels so they never fall back to the prefab's sample dialogue.
+    if (!script) text(create.path('m_lbScriptMsg'), '');
+    if (entryScript?.type !== 1) text(entry.path('m_lbType1Msg'), '');
+    if (entryScript?.type !== 2) text(entry.path('m_lbType2Msg'), '');
     if (script) {
       text(create.path('m_lbScriptMsg'), script.index >= script.sequence.pureTextCount ? script.sequence.split : script.sequence.prefixes[script.index]);
       button(create.path('m_csbtnScriptPanel'), '대사', () => setScript(previous => !previous ? null : previous.index < previous.sequence.pureTextCount
@@ -753,41 +868,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
         button(entry.path('m_csbtnStay'), '다른 메뉴로', () => {
           openEntryScript(1, data.strings[String(entry.fields.m_GiveCancel)]);
         }, blocked);
-        button(entry.path('m_csbtnGive'), '부탁한다', () => {
-          if (!catalog) return;
-          const now = Date.now();
-          const current = loadMutationState(now);
-          if (!current) return;
-          const currentOrder = getCafeStregaDailyOrder(catalog, current, now);
-          if (!dailyOrder || currentOrder.dayKey !== dailyOrder.dayKey || currentOrder.itemId !== dailyOrder.itemId) {
-            setSelectedDeliveryItemId(0);
-            setEntryScript(null);
-            commitLocalState(current, now);
-            return;
-          }
-          const status = cafeDeliveryStatus(data.recipes, current.inventory, currentOrder, selectedDeliveryItemId);
-          if (status === 'wrong') {
-            commitLocalState(current, now);
-            openEntryScript(2, data.strings[String(entry.fields.m_WrongCocktail)]);
-            return;
-          }
-          if (status === 'shortage') {
-            commitLocalState(current, now);
-            openEntryScript(2, format(data.strings[String(entry.fields.m_NeedMoreCocktail)], data.recipes[currentOrder.recipeIndex].delivery.count));
-            return;
-          }
-          if (status === 'finished') {
-            setSelectedDeliveryItemId(0);
-            setEntryScript(null);
-            commitLocalState(current, now);
-            return;
-          }
-          if (status !== 'ready') return;
-          const delivery = deliverCafeStregaDailyOrder(catalog, current, now);
-          if (delivery.status !== 'delivered') return;
-          setEntryScript(null);
-          commitLocalState(delivery.state, now);
-        }, blocked);
+        button(entry.path('m_csbtnGive'), '부탁한다', giveDrink, blocked);
       }
     }
 
@@ -844,7 +925,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       button(menu.path(field), label, () => setCreateState(previous => cafeChangeQuantity(data.recipes, previous, inventory, direction)), blocked);
       if (direction !== 'max') {
         const config = cafeSourceBinding(layout, menu.path(field), 'NKCUIComStateButton').fields as unknown as CafeHoldConfig;
-        patch(menu.path(field), { onPointerDown: () => { hold.current = { direction, config, state: cafeBeginHold(config) }; }, onPointerLeave: () => { hold.current = null; } });
+        patch(menu.path(field), { onPointerDown: () => beginHold(direction, config), onPointerLeave: endHold });
       }
     }
     if (recipe) {
@@ -861,47 +942,21 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
         active(cost.path('m_REQUIRED'), required > available); active(cost.path('m_objEvent'), false); active(cost.path('m_BG'), true);
       });
     } else {
+      text(menu.path('m_lbScript'), '');
       const reference = create.reference('m_spriteCocktailNone');
       const sprite = runtimeIndex!.assets.get(reference.assetId!)!;
       layout = cafeBindSourceImage(layout, create.path('m_imgCocktailResult'), sprite) as Layout;
     }
-    button(menu.path('m_csbtnOK'), '제조 시작', () => {
-      const request = cafeCreateRequest(data.recipes, createState, inventory, blocked);
-      if (!request) {
-        if (!blocked && recipe) {
-          animateNpc('yoo-na', 'SERIOUS');
-          const input = data.strings[String(create.fields.m_BartenderReject)];
-          const sequence = bundle.dialogue.nodes[create.path('m_lbScriptMsg')].find(sequence => sequence.input === input);
-          if (!sequence) throw new Error('Original manufacture refusal sequence missing');
-          setScript({ sequence, index: 0, started: time.current, outro: null });
-        }
-        return;
-      }
-      if (!catalog) return;
-      const now = Date.now();
-      const current = loadMutationState(now);
-      if (!current) return;
-      const next = applyCafeLocalCreation(data.recipes, current.inventory, request);
-      if (!next) {
-        commitLocalState(current, now);
-        animateNpc('yoo-na', 'SERIOUS');
-        const input = data.strings[String(create.fields.m_BartenderReject)];
-        const sequence = bundle.dialogue.nodes[create.path('m_lbScriptMsg')].find(value => value.input === input);
-        if (!sequence) throw new Error('Original manufacture refusal sequence missing');
-        setScript({ sequence, index: 0, started: time.current, outro: null });
-        return;
-      }
-      animateNpc('yoo-na', 'TOUCH'); setCreateState(cafeRefreshCreateState);
-      commitLocalState(replaceCafeStregaLocalInventory(catalog, current, next, now), now);
-      setResult({ started: time.current, character: Math.floor(Math.random() * 6) });
-      audio.current?.activate(source.result.node.path, true);
-    }, blocked);
+    button(menu.path('m_csbtnOK'), '제조 시작', makeDrink, blocked);
     if (result) {
       const binding = source.result;
       const ref = binding.reference(`m_CafeCharacter[${result.character}]`);
       layout = cafeBindSourceImage(layout, binding.path('m_CharacterImage'), runtimeIndex!.assets.get(ref.assetId!)!) as Layout;
       text(binding.path('m_lbTitle'), data.strings[(binding.fields.m_TitleKey as string[])[result.character]]);
       text(binding.path('m_lbDesc'), data.strings[(binding.fields.m_DescKey as string[])[result.character]]);
+    } else {
+      text(source.result.path('m_lbTitle'), '');
+      text(source.result.path('m_lbDesc'), '');
     }
     patch(entry.path('m_npcSpineIllust'), { onPointerDown: () => {
       if (blocked || !dailyOrder || !orderRecipe) return;
@@ -910,14 +965,15 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
         return;
       }
       const bubble = cafeSourceBinding(layout, entry.path('m_eventBarBubble'), 'NKCUIEventBarBubble');
-      setBubbleStarted(time.current - Number(bubble.fields.m_hideTime));
+      showBubble(Number(bubble.fields.m_hideTime));
       openEntryScript(1, format(data.strings[String(entry.fields.m_Request)], item(dailyOrder.itemId).name));
     } });
     patch(create.path('m_npcSpineIllust'), { onPointerDown: () => { if (!blocked) animateNpc('yoo-na', 'TOUCH'); } });
     return { layout, overrides, hotkeys };
-  }, [bundle, source, inventory, localState, catalog, dailyOrder, selectedDeliveryItemId, entryScript, bubbleStarted,
+  }, [bundle, source, inventory, blocked, dailyOrder, selectedDeliveryItemId, entryScript, rewindBubble,
     createState, result, script, missionOpened, missionStarted, router, menuFx, introFinished,
-    openEntryScript, enterEntryPhase, closeMissionLayer, loadMutationState, commitLocalState, runtimeIndex]);
+    openEntryScript, changePhase, closeMissionLayer, openMission, startMission, playClick, giveDrink, makeDrink,
+    animateNpc, beginHold, endHold, showBubble, runtimeIndex]);
 
   const view = useMemo(() => {
     if (!baseView || !bundle || !source || !runtimeIndex) return baseView;
@@ -1000,14 +1056,16 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
     if (!source || !fxFrame) return;
     for (const [kind,binding] of [['evelyn',source.entry],['yoo-na',source.create]] as const) {
       const active = fxFrame.effectiveActive[binding.path('m_npcSpineIllust')];
-      if (active && !npcActive.current[kind]) setNpc(previous => ({ ...previous, [kind]: {
-        animation: kind === 'evelyn' && dailyRemainingDeliveryCount === 0 ? 'LAUGH' : 'IDLE',
-        started: time.current,
-        loop: true,
-      } }));
+      if (active && !npcActive.current[kind]) {
+        const started = gameTime();
+        setNpc(previous => ({ ...previous, [kind]: {
+          animation: kind === 'evelyn' && dailyRemainingDeliveryCount === 0 ? 'LAUGH' : 'IDLE',
+          started, loop: true,
+        } }));
+      }
       npcActive.current[kind] = active;
     }
-  }, [source, fxFrame, dailyRemainingDeliveryCount]);
+  }, [source, fxFrame, dailyRemainingDeliveryCount, gameTime]);
   const rendered = useMemo(() => {
     if (!view || !fxFrame) return view;
     const overrides = { ...view.overrides };
@@ -1034,7 +1092,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
         maximumParticleTimestep={bundle!.layout.evidence.playerSettings.timeManager['Maximum Particle Timestep']} onError={setError} /> };
     }
     return { layout: cafeFxmDrawLayoutV2(layout), overrides };
-  }, [view, fxFrame, bundle, canvas.width, canvas.height, elapsed, fxInput, fxRestartEntries, runtimeIndex, particleRenderIndex]);
+  }, [view, fxFrame, bundle, canvas.width, canvas.height, elapsed, fxRestartEntries, runtimeIndex, particleRenderIndex]);
 
   useEffect(() => {
     if (!source || !rendered || !fxFrame) return;
@@ -1067,7 +1125,7 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       event.preventDefault(); press(path);
       if (field === 'm_csbtnUp' || field === 'm_csbtnDown') {
         const config = cafeSourceBinding(bundle!.layout,path,'NKCUIComStateButton').fields as unknown as CafeHoldConfig;
-        hold.current = { direction: field === 'm_csbtnUp' ? 'up' : 'down', config, state: cafeBeginHold(config) };
+        beginHold(field === 'm_csbtnUp' ? 'up' : 'down', config);
       }
     };
     const mouseBack = (event: MouseEvent) => {
@@ -1083,11 +1141,11 @@ export default function CafeStregaClientGame({ active = true, onPrepared, onPrep
       window.removeEventListener('keydown', keyDown);
       for (const type of mouseEvents) window.removeEventListener(type, mouseBack, true);
     };
-  }, [source, rendered, view, fxFrame, result, missionOpened, missionStarted, phase, bundle, closeMissionLayer]);
+  }, [source, rendered, view, fxFrame, result, missionOpened, missionStarted, phase, bundle, closeMissionLayer, beginHold]);
 
   return <div ref={host} data-cafe-rebuild="v2" data-cafe-phase={phase} data-cafe-step={createState.step}
     data-cafe-elapsed={elapsed}
-    onPointerDownCapture={event => { heldInput.current.pointers.add(event.pointerId); audio.current?.unlock(); }}
+    onPointerDownCapture={event => { heldInput.current.pointers.add(event.pointerId); unlockAudio(); }}
     onPointerMove={event => { if (tooltip && cafeTooltipShouldClose(true, event.pointerType === 'mouse' && Boolean(event.buttons & 1), tooltip.point, { x: event.clientX, y: event.clientY })) setTooltip(null); }}
     data-cafe-inventory={JSON.stringify(Object.fromEntries(Object.entries(inventory).filter(([itemId, count]) =>
       count !== 0 || bundle?.data.ingredientIds.includes(Number(itemId)))))}

@@ -54,7 +54,7 @@ let nextContentIdentity = 1;
 type SourceClockLimits = { maximumDeltaTime: number; maximumParticleDeltaTime: number; dragThreshold: number };
 type SourceScrollbarContext = { path: string; handlePath: string; direction: number; value: number; size: number; setValue: (value: number) => void };
 type SourceScrollContext = { contentPath: string; viewportPath: string; offset: number; viewHeight: number; cullRows: boolean; firstRow: number; rowCount: number;
-  gesture: { blockedClick: boolean; cancelledPointer: number | null }; scrollbar?: SourceScrollbarContext };
+  blockedClick: MutableRefObject<boolean>; cancelledPointer: number | null; scrollbar?: SourceScrollbarContext };
 
 function objectIdentity(value: ReactNode) {
   if ((typeof value !== "object" && typeof value !== "function") || value === null) return String(value ?? "");
@@ -309,6 +309,20 @@ function buildLayout(layout: SwordClientLayout, rootPath: string, width: number,
   return place(root, width, height);
 }
 
+// Preview the same delta as the imperative client model without advancing it
+// when React retries a render. Only a committed frame consumes elapsed time.
+class PrefabFrameClock {
+  constructor(private time: number) {}
+
+  preview(now: number) { return Math.max(0, now - this.time); }
+
+  advance(now: number) {
+    const delta = this.preview(now);
+    this.time = now;
+    return delta;
+  }
+}
+
 function initialMotionPose(source: SwordClientNode, sourceWorldRotation: number) {
   return {
     "m_AnchoredPosition.x": source.rect.anchoredPosition?.[0] ?? 0,
@@ -340,7 +354,7 @@ function PrefabPmaImage({ node, assets, width, height, playback }: {
 }
 
 type PrefabNodeProps = {
-  value: PositionedNode; overridesRef: MutableRefObject<Overrides>; revisions: ReadonlyMap<string, number>; revision: number;
+  value: PositionedNode; overrides: Overrides; overridesRef: MutableRefObject<Overrides>; revisions: ReadonlyMap<string, number>; revision: number;
   strings: Record<string, string>; assets: Map<string, SwordClientAsset>;
   particles: ReadonlyMap<string, SwordParticleSystemSource>;
   elapsedSeconds: number; clockLimits: SourceClockLimits; parentRotation?: number; fxPlayback?: number | null;
@@ -353,13 +367,12 @@ type PrefabNodeProps = {
   memoizeSubtrees?: boolean;
 };
 
-function PrefabNode({ value, overridesRef, revisions, strings, assets, particles, elapsedSeconds, clockLimits, parentRotation = 0, fxPlayback = null, scrollContext, raycastEnabled = true, imageRenderer, deferInactiveGraphics = false, retainGraphicsAfterActivation = false, separateDynamicTransforms = false, memoizeSubtrees = false }: PrefabNodeProps) {
-  const overrides = overridesRef.current;
+function PrefabNode({ value, overrides, overridesRef, revisions, strings, assets, particles, elapsedSeconds, clockLimits, parentRotation = 0, fxPlayback = null, scrollContext, raycastEnabled = true, imageRenderer, deferInactiveGraphics = false, retainGraphicsAfterActivation = false, separateDynamicTransforms = false, memoizeSubtrees = false }: PrefabNodeProps) {
   const { node, source, children, active } = value;
-  const graphicsActivated = useRef(active);
-  if (active) graphicsActivated.current = true;
+  const [graphicsActivated, setGraphicsActivated] = useState(active);
+  if (active && !graphicsActivated) setGraphicsActivated(true);
   const renderGraphics = !deferInactiveGraphics || active
-    || (retainGraphicsAfterActivation && graphicsActivated.current);
+    || (retainGraphicsAfterActivation && graphicsActivated);
   let box = value.box;
   const handleState = scrollContext?.scrollbar?.handlePath === node.path ? scrollContext.scrollbar : undefined;
   if (handleState && node.rect.anchorMin && node.rect.anchorMax) {
@@ -395,7 +408,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
   const [tempRaycast, setTempRaycast] = useState(false);
   const buttonState = useRef<"normal" | "pressed" | "selected" | "locked">(button?.fields.m_bLock ? "locked" : button?.fields.m_bSelect ? "selected" : "normal");
   const pointer = useRef<number | null>(null);
-  const [buttonClock] = useState(() => ({ time: elapsedSeconds }));
+  const [buttonClock] = useState(() => new PrefabFrameClock(elapsedSeconds));
   const selected = Boolean(button?.fields.m_bSelect);
   const locked = override?.locked ?? Boolean(button?.fields.m_bLock);
   const interactive = Boolean(override?.onClick || override?.onPointerDown);
@@ -433,13 +446,14 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
       scrollModel.configureRows({ count: scrollContent.children.length, rowHeight: cell.y, spacing: spacing.y, viewHeight: scrollViewport.box.height });
     } else if (row) throw new Error("Missing original reward layout group");
   }
-  const [scrollClock] = useState(() => ({ time: elapsedSeconds }));
-  const scrollGesture = useRef({ blockedClick: false, cancelledPointer: null as number | null });
+  const [scrollClock] = useState(() => new PrefabFrameClock(elapsedSeconds));
+  const blockedClick = useRef(false);
+  const [cancelledPointer, setCancelledPointer] = useState<number | null>(null);
   const scrollKeys = useRef(new Set<string>());
   const scrollReset = useRef(override?.scrollResetKey);
   const [, invalidateScroll] = useState(0);
   const scrollPointer = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
-  const scrollDelta = Math.max(0, elapsedSeconds - scrollClock.time);
+  const scrollDelta = scrollClock.preview(elapsedSeconds);
   const scrollPosition = scrollModel && scrollViewport && scrollContent ? active ? scrollModel.preview(scrollDelta, scrollViewport.box.height, scrollContent.box.height) : scrollModel.position : 0;
   const scrollMaximum = scrollViewport && scrollContent ? Math.max(0,scrollContent.box.height - scrollViewport.box.height) : 0;
   const scrollbarPath = scrollSource?.references.find(reference => reference.field === "m_VerticalScrollbar")?.nodePath;
@@ -467,11 +481,12 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
     // reward lists still use their native-size pooled window.
     cullRows: scrollSource?.type === "LoopVerticalScrollRect",
     firstRow: scrollModel instanceof SwordTrainingClientRewardScroll ? scrollModel.firstRow : 0, rowCount: scrollModel instanceof SwordTrainingClientRewardScroll ? scrollModel.preparedRowCount : Infinity,
-    gesture: scrollGesture.current, scrollbar: scrollbarContext } : scrollContext;
+    blockedClick, cancelledPointer, scrollbar: scrollbarContext } : scrollContext;
+  const viewportHeight = scrollViewport?.box.height;
+  const contentHeight = scrollContent?.box.height;
   useLayoutEffect(() => {
-    const delta = Math.max(0, elapsedSeconds - scrollClock.time);
-    scrollClock.time = elapsedSeconds;
-    if (scrollModel && scrollViewport && scrollContent && active) {
+    const delta = scrollClock.advance(elapsedSeconds);
+    if (scrollModel && viewportHeight !== undefined && contentHeight !== undefined && active) {
       if (scrollModel instanceof SwordTrainingClientRewardScroll) {
         if (scrollReset.current !== override?.scrollResetKey) { scrollReset.current = override?.scrollResetKey; scrollModel.reset(); invalidateScroll(previous => previous + 1); }
         if (override?.scrollHotkeys) {
@@ -480,22 +495,23 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
           if (direction) scrollModel.move(Math.fround(Math.fround(direction * 4000) * Math.fround(Math.min(clockLimits.maximumDeltaTime, delta))));
         }
       }
-      scrollModel.update(delta, scrollViewport.box.height, scrollContent.box.height);
+      scrollModel.update(delta, viewportHeight, contentHeight);
     }
     if (scrollModel && !active) { scrollModel.disable(); scrollPointer.current = null; }
-  }, [scrollModel, scrollClock, elapsedSeconds, scrollViewport?.box.height, scrollContent?.box.height, active, override?.scrollResetKey, override?.scrollHotkeys, clockLimits.maximumDeltaTime]);
+  }, [scrollModel, scrollClock, elapsedSeconds, viewportHeight, contentHeight, active, override?.scrollResetKey, override?.scrollHotkeys, clockLimits.maximumDeltaTime]);
   useEffect(() => {
-    if (!rewardScroll || !active || !override?.scrollHotkeys) { scrollKeys.current.clear(); return; }
+    const keys = scrollKeys.current;
+    if (!rewardScroll || !active || !override?.scrollHotkeys) { keys.clear(); return; }
     const codes = new Set(["ArrowUp", "KeyW", "Numpad8", "ArrowDown", "KeyS", "Numpad2"]);
-    const down = (event: KeyboardEvent) => { if (codes.has(event.code)) { event.preventDefault(); scrollKeys.current.add(event.code); } };
-    const up = (event: KeyboardEvent) => { scrollKeys.current.delete(event.code); };
-    const blur = () => scrollKeys.current.clear();
+    const down = (event: KeyboardEvent) => { if (codes.has(event.code)) { event.preventDefault(); keys.add(event.code); } };
+    const up = (event: KeyboardEvent) => { keys.delete(event.code); };
+    const blur = () => keys.clear();
     window.addEventListener("keydown", down); window.addEventListener("keyup", up); window.addEventListener("blur", blur);
-    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); scrollKeys.current.clear(); };
+    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); keys.clear(); };
   }, [rewardScroll, active, override?.scrollHotkeys]);
   useEffect(() => {
     const element = elementRef.current;
-    if (!element || !scrollModel || !scrollViewport) return;
+    if (!element || !scrollModel || viewportHeight === undefined) return;
     const viewport = () => scrollViewportPath === node.path ? element
       : element.querySelector<HTMLElement>(`[data-source-node="${CSS.escape(scrollViewportPath)}"]`);
     const wheel = (event: WheelEvent) => {
@@ -503,16 +519,16 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
       const target = viewport();
       if (!target || !(event.target instanceof Node) || !target.contains(event.target)) return;
       event.preventDefault(); event.stopPropagation();
-      const scale = target.getBoundingClientRect().height / scrollViewport.box.height;
+      const scale = target.getBoundingClientRect().height / viewportHeight;
       // Browser wheel pixels are a different input unit from Unity's wheel
       // notches. Isolate that adapter; the source ScrollSensitivity stays 1.
-      const unit = event.deltaMode === 0 ? 1 / scale : event.deltaMode === 2 ? scrollViewport.box.height : 1;
+      const unit = event.deltaMode === 0 ? 1 / scale : event.deltaMode === 2 ? viewportHeight : 1;
       const amount = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
       if (scrollModel instanceof SwordTrainingClientRewardScroll) {
         // DOM pixel/line/page wheel units are normalized at this boundary;
         // the original LoopScrollRect still receives notches and multiplies 150.
         const notches = event.deltaMode === 1 ? amount : amount * unit / 150;
-        scrollModel.scroll(notches, scrollViewport.box.height, scrollContent!.box.height);
+        scrollModel.scroll(notches, viewportHeight, contentHeight!);
       } else scrollModel.scroll(amount * unit);
       invalidateScroll(previous => previous + 1);
     };
@@ -523,7 +539,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
     element.addEventListener("wheel", wheel, { passive: false });
     window.addEventListener("pointerup", release); window.addEventListener("pointercancel", release);
     return () => { element.removeEventListener("wheel", wheel); window.removeEventListener("pointerup", release); window.removeEventListener("pointercancel", release); };
-  }, [scrollModel, scrollViewport?.box.height, scrollContent?.box.height, scrollViewportPath]);
+  }, [scrollModel, viewportHeight, contentHeight, scrollViewportPath, node.path]);
   useEffect(() => {
     if (!scrollbarInteractive) { scrollbarPointer.current = null; return; }
     const release = (event: PointerEvent) => {
@@ -532,18 +548,17 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
     window.addEventListener("pointerup",release); window.addEventListener("pointercancel",release);
     return () => { window.removeEventListener("pointerup",release); window.removeEventListener("pointercancel",release); };
   }, [scrollbarInteractive]);
-  const buttonDelta = Math.min(clockLimits.maximumDeltaTime, Math.max(0, elapsedSeconds - buttonClock.time));
+  const buttonDelta = Math.min(clockLimits.maximumDeltaTime, buttonClock.preview(elapsedSeconds));
   const touchScale = active && buttonTracker ? buttonTracker.preview(buttonDelta) : 1;
   useLayoutEffect(() => {
     if (!buttonTracker) return;
-    const delta = Math.min(clockLimits.maximumDeltaTime, Math.max(0, elapsedSeconds - buttonClock.time));
-    buttonClock.time = elapsedSeconds;
+    const delta = Math.min(clockLimits.maximumDeltaTime, buttonClock.advance(elapsedSeconds));
     if (!active) { buttonTracker.disable(); if (pointer.current !== null) setTempRaycast(false); pointer.current = null; buttonState.current = locked ? "locked" : selected ? "selected" : "normal"; }
-    if (pointer.current !== null && scrollContext?.gesture.cancelledPointer === pointer.current) {
+    if (pointer.current !== null && scrollContext?.cancelledPointer === pointer.current) {
       pointer.current = null; buttonTracker.pointerUp(selected); setTempRaycast(false); buttonState.current = locked ? "locked" : selected ? "selected" : "normal";
     }
     buttonTracker.update(delta);
-  }, [buttonTracker, buttonClock, elapsedSeconds, active, clockLimits.maximumDeltaTime, locked, selected, scrollContext?.gesture.cancelledPointer]);
+  }, [buttonTracker, buttonClock, elapsedSeconds, active, clockLimits.maximumDeltaTime, locked, selected, scrollContext?.cancelledPointer]);
   useEffect(() => {
     if (!buttonTracker || !interactive) return;
     const release = (event: PointerEvent) => {
@@ -604,7 +619,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
   const imageLayer = node.images?.[0];
   const liveOverride = () => overridesRef.current[node.path];
   const invokePointerClick = () => {
-    if (scrollContext?.gesture.blockedClick) return;
+    if (scrollContext?.blockedClick.current) return;
     // NKCUIComStateButtonBase.OnPointerClick checks Pressed/Locked state, not
     // PointerEventData.button. StandaloneInputModule also dispatches middle
     // and right clicks, which browsers expose as auxclick instead of click.
@@ -660,10 +675,13 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
       if (material) return <SwordTrainingAdditiveImage key={image.componentPathId} image={image} width={box.width} height={box.height} pivot={[box.pivotX, box.pivotY]} color={color} material={material} />;
       return <SwordTrainingImage key={image.componentPathId} image={image} width={box.width} height={box.height} pivot={[box.pivotX, box.pivotY]} color={color} fillAmount={attrs.m_FillAmount ?? image.fillAmount} />;
     })}
-    {renderGraphics && node.texts?.map(text => <SwordTrainingText key={text.componentPathId} source={text}
-      value={override?.text ?? (text.stringKey ? strings[text.stringKey] : text.text)} width={box.width} height={box.height} />)}
+    {renderGraphics && node.texts?.map(text => {
+      if (!active && override?.text === "") return null;
+      return <SwordTrainingText key={text.componentPathId} source={text}
+        value={override?.text ?? (text.stringKey ? strings[text.stringKey] : text.text)} width={box.width} height={box.height} />;
+    })}
     {!override?.replaceChildren && children.filter((child, index) => !(scrollContext?.cullRows && scrollContext.contentPath === node.path) ||
-      (index >= scrollContext.firstRow && index < scrollContext.firstRow + scrollContext.rowCount && child.box.top + child.box.height >= scrollContext.offset && child.box.top <= scrollContext.offset + scrollContext.viewHeight)).map(child => <MemoPrefabNode key={child.node.path} value={child} overridesRef={overridesRef} revisions={revisions} revision={revisions.get(child.node.path) ?? 0} strings={strings}
+      (index >= scrollContext.firstRow && index < scrollContext.firstRow + scrollContext.rowCount && child.box.top + child.box.height >= scrollContext.offset && child.box.top <= scrollContext.offset + scrollContext.viewHeight)).map(child => <MemoPrefabNode key={child.node.path} value={child} overrides={overrides} overridesRef={overridesRef} revisions={revisions} revision={revisions.get(child.node.path) ?? 0} strings={strings}
       assets={assets} particles={particles} elapsedSeconds={elapsedSeconds} clockLimits={clockLimits} parentRotation={parentRotation + rotation} fxPlayback={nextFxPlayback} scrollContext={nextScrollContext} raycastEnabled={canRaycast} imageRenderer={imageRenderer} deferInactiveGraphics={deferInactiveGraphics} retainGraphicsAfterActivation={retainGraphicsAfterActivation} separateDynamicTransforms={separateDynamicTransforms} memoizeSubtrees={memoizeSubtrees} />)}
     {override?.content}
   </>;
@@ -684,7 +702,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
       if (event.button !== 0) return;
       if (scrollbarPath && event.target instanceof Element
         && event.target.closest(`[data-source-node="${CSS.escape(scrollbarPath)}"]`)) return;
-      scrollGesture.current.blockedClick = false; scrollGesture.current.cancelledPointer = null;
+      blockedClick.current = false; setCancelledPointer(null);
       scrollPointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
       scrollModel.initializePotentialDrag();
     } : scrollbarInteractive ? beginScrollbarPointer : undefined}
@@ -709,7 +727,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
       const localY = -event.clientY / scale;
       if (!current.dragging && Math.hypot(event.clientX - current.x, event.clientY - current.y) >= clockLimits.dragThreshold) {
         current.dragging = true; scrollModel.beginDrag(localY);
-        scrollGesture.current.blockedClick = true; scrollGesture.current.cancelledPointer = event.pointerId;
+        blockedClick.current = true; setCancelledPointer(event.pointerId);
         event.currentTarget.setPointerCapture(event.pointerId);
       }
       if (current.dragging) { event.preventDefault(); scrollModel.drag(localY, scrollViewport.box.height, scrollContent.box.height); invalidateScroll(previous => previous + 1); }
@@ -722,7 +740,7 @@ function PrefabNode({ value, overridesRef, revisions, strings, assets, particles
         if (!hit || !event.currentTarget.contains(hit)) buttonState.current = selected ? "selected" : "normal";
       }
     } : undefined}
-    onClickCapture={scrollModel ? event => { if (scrollGesture.current.blockedClick) { event.preventDefault(); event.stopPropagation(); } }
+    onClickCapture={scrollModel ? event => { if (blockedClick.current) { event.preventDefault(); event.stopPropagation(); } }
       : scrollbarInteractive ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
     onClick={override?.onClick ? event => {
       event.stopPropagation(); invokePointerClick();
@@ -770,7 +788,8 @@ export default function SwordTrainingPrefab({ layout, rootPath, width, height, s
   const [context, setContext] = useState<CanvasRenderingContext2D | null>(null);
   const [fontError, setFontError] = useState<string | null>(null);
   const overridesRef = useRef(overrides);
-  overridesRef.current = overrides;
+  // Revisions cover visual inputs. Memoized event handlers need the latest committed callbacks.
+  useLayoutEffect(() => { overridesRef.current = overrides; }, [overrides]);
   const fonts = useMemo(() => {
     type SourceFont = { cssFamily: string; webPath: string; fallbackFonts?: { cssFamily: string; webPath: string }[] };
     return [...new Map(layout.nodes.flatMap(node => node.texts ?? []).flatMap(text => {
@@ -820,30 +839,28 @@ export default function SwordTrainingPrefab({ layout, rootPath, width, height, s
     });
     return () => { disposed = true; };
   }, [fontSources]);
-  const structuralCache = useRef<{ signature: string; overrides: Overrides }>({ signature: "", overrides: {} });
-  let layoutOverrides = overrides;
-  if (separateDynamicTransforms) {
-    const entries = Object.entries(overrides).flatMap(([path, value]) => {
-      const activeAttribute = value.attributes?.m_IsActive;
-      if (value.active === undefined && value.text === undefined && activeAttribute === undefined) return [];
-      return [[path, value.active ?? null, value.text ?? null, activeAttribute ?? null] as const];
-    });
-    const signature = JSON.stringify(entries);
-    if (signature !== structuralCache.current.signature) {
-      structuralCache.current = {
-        signature,
-        overrides: Object.fromEntries(entries.map(([path, active, text, activeAttribute]) => [path, {
-          active: active === null ? undefined : active,
-          text: text === null ? undefined : text,
-          attributes: activeAttribute === null ? undefined : { m_IsActive: activeAttribute },
-        } satisfies SwordPrefabOverride])),
-      };
-    }
-    layoutOverrides = structuralCache.current.overrides;
-  }
+  // Keep the layout stable while only animation channels or handlers change.
+  type StructuralEntry = [string, boolean | null, string | null, number | null];
+  const structuralSignature = separateDynamicTransforms
+    ? JSON.stringify(Object.entries(overrides).flatMap<StructuralEntry>(([path, value]) => {
+        const activeAttribute = value.attributes?.m_IsActive;
+        if (value.active === undefined && value.text === undefined && activeAttribute === undefined) return [];
+        return [[path, value.active ?? null, value.text ?? null, activeAttribute ?? null]];
+      }))
+    : null;
+  const structuralOverrides = useMemo(() => {
+    if (structuralSignature === null) return null;
+    const entries = JSON.parse(structuralSignature) as StructuralEntry[];
+    return Object.fromEntries(entries.map(([path, active, text, activeAttribute]) => [path, {
+      active: active ?? undefined,
+      text: text ?? undefined,
+      attributes: activeAttribute === null ? undefined : { m_IsActive: activeAttribute },
+    } satisfies SwordPrefabOverride]));
+  }, [structuralSignature]);
+  const layoutOverrides = structuralOverrides ?? overrides;
   const positioned = useMemo(() => context ? buildLayout(layout, rootPath, width, height, strings, layoutOverrides, context) : null,
     [context, layout, rootPath, width, height, strings, layoutOverrides]);
   const revisions = useMemo(() => positioned ? prefabRevisionMap(positioned, overrides) : new Map<string, number>(), [positioned, overrides]);
   if (fontError) return <div role="alert" data-source-status="error">{fontError}</div>;
-  return positioned ? <MemoPrefabNode key={rootPath} value={positioned} overridesRef={overridesRef} revisions={revisions} revision={revisions.get(rootPath) ?? 0} strings={strings} assets={assets} particles={particleIndex} elapsedSeconds={elapsedSeconds} clockLimits={clockLimits} imageRenderer={imageRenderer} deferInactiveGraphics={deferInactiveGraphics} retainGraphicsAfterActivation={retainGraphicsAfterActivation} separateDynamicTransforms={separateDynamicTransforms} memoizeSubtrees={memoizeSubtrees} /> : null;
+  return positioned ? <MemoPrefabNode key={rootPath} value={positioned} overrides={overrides} overridesRef={overridesRef} revisions={revisions} revision={revisions.get(rootPath) ?? 0} strings={strings} assets={assets} particles={particleIndex} elapsedSeconds={elapsedSeconds} clockLimits={clockLimits} imageRenderer={imageRenderer} deferInactiveGraphics={deferInactiveGraphics} retainGraphicsAfterActivation={retainGraphicsAfterActivation} separateDynamicTransforms={separateDynamicTransforms} memoizeSubtrees={memoizeSubtrees} /> : null;
 }

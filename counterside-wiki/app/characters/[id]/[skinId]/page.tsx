@@ -84,10 +84,10 @@ export default async function CharacterSkinDetailPage({
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0d12] text-[#e5e7eb]">
       <SiteHeader />
-      <FloatingSectionNav sections={sections} />
 
       <main className="flex-1">
-        <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <article className="unit-detail mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <FloatingSectionNav sections={sections} />
           <PageBackLink href={`/characters/${encodeURIComponent(detail.unitId)}#skins`}>
             {detail.unitName} 상세
           </PageBackLink>
@@ -103,7 +103,7 @@ export default async function CharacterSkinDetailPage({
 
           <section className="mt-8 grid gap-6 rounded-md border border-[#343844] bg-[#171a21] p-4 sm:p-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
             <div className="mx-auto w-full max-w-[300px]">
-              <div className="relative aspect-[256/354] overflow-hidden bg-[#0b0d12]">
+              <div className="relative aspect-[256/354] overflow-hidden rounded-md bg-[#0b0d12]">
                 {detail.skin.backgroundPath ? (
                   <Image
                     src={detail.skin.backgroundPath}

@@ -35,7 +35,7 @@ export default function CharacterTeamup({
                   }`}
                 >
                   <div className="border-b border-[#343844] bg-[#111318] p-1.5">
-                    <div className="relative isolate aspect-[256/354] w-full overflow-hidden bg-[#0b0d12]">
+                    <div className="relative isolate aspect-[256/354] w-full overflow-hidden rounded-md bg-[#0b0d12]">
                       <CharacterAwakenCircuit grade={member.grade} isAwakened={member.isAwakened} />
                       {member.imagePath ? (
                         <Image

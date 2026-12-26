@@ -479,6 +479,11 @@ type StoryFxmImageCacheEntry = {
   loaded: Promise<void>;
 };
 
+type PreparedStoryMedia = {
+  imageUrls: ReadonlyMap<string, string>;
+  movies: ReadonlyMap<string, PreparedStoryMovie>;
+};
+
 const storyFxmImageCache = new Map<string, StoryFxmImageCacheEntry>();
 let storyFontLoadPromise: Promise<void> | null = null;
 let retryStoryFont = false;
@@ -5326,8 +5331,7 @@ export default function StoryReader() {
   const sceneDownloads = useRef<{ url: string; files: StoryDownloadCache } | null>(null);
   const characterDownloadSignal = useRef<AbortSignal | undefined>(undefined);
   const [failedScene, setFailedScene] = useState<StorySceneSummary | null>(null);
-  const preparedImagesRef = useRef(new Map<string, StoryFxmImageCacheEntry>());
-  const preparedMoviesRef = useRef(new Map<string, PreparedStoryMovie>());
+  const [preparedMedia, setPreparedMedia] = useState<PreparedStoryMedia | null>(null);
   const [isOmenIntro, setIsOmenIntro] = useState(false);
   const [scene, setScene] = useState<StoryScene | null>(null);
   const [sceneAudioPreloadReport, setSceneAudioPreloadReport] = useState({
@@ -5362,9 +5366,10 @@ export default function StoryReader() {
   const [finishedTitleTypingProcessId, setFinishedTitleTypingProcessId] =
     useState("");
   const [mode, setMode] = useState<ReaderMode>("episode");
+  const imageUrlFor = (asset: string) => preparedMedia?.imageUrls.get(asset) ?? asset;
   const theaterImageStyle = mode === "theater" ? Object.fromEntries(
     Object.entries(storyTheaterImages).map(([key, asset]) =>
-      [key, `url("${preparedImagesRef.current.get(asset)?.image.src ?? asset}")`]),
+      [key, `url("${imageUrlFor(asset)}")`]),
   ) : undefined;
   const [isAuto, setIsAuto] = useState(false);
   const [activeVoiceCount, setActiveVoiceCount] = useState(0);
@@ -6443,6 +6448,7 @@ export default function StoryReader() {
         });
         setSelectedEpisodeId(episode?.id ?? 0);
         if (omenIntro) {
+          setSceneLoadProgress(0);
           setSelectedScene(STORY_OMEN_INTRO_SCENE);
           const autoPreference = readStoryAutoPreference();
           writeStoryAutoPreference(autoPreference);
@@ -6592,7 +6598,6 @@ export default function StoryReader() {
     }
     const { files } = sceneDownloads.current;
     const download = createStoryAssetDownload(signal, files, undefined, "story");
-    setSceneLoadProgress(0);
 
     const scriptDownload = scriptPreview.current?.download ?? download;
     void fetchCloudflareStoryScene(selectedScene.url, selectedEpisode?.id, manifest, {
@@ -6633,8 +6638,11 @@ export default function StoryReader() {
           return;
         }
 
-        preparedImagesRef.current = images;
-        preparedMoviesRef.current = movies;
+        // Publish only fully prepared media. The FX cache keeps the decoded images.
+        const media: PreparedStoryMedia = {
+          imageUrls: new Map(Array.from(images, ([path, entry]) => [path, entry.image.src])),
+          movies,
+        };
         sceneDownloads.current = null;
         files.clear();
         for (const [path, entry] of images) storyFxmImageCache.set(path, entry);
@@ -6642,9 +6650,9 @@ export default function StoryReader() {
           for (const [path, entry] of images) {
             if (storyFxmImageCache.get(path) === entry) storyFxmImageCache.delete(path);
           }
-          if (preparedImagesRef.current === images) preparedImagesRef.current = new Map();
-          if (preparedMoviesRef.current === movies) preparedMoviesRef.current = new Map();
+          setPreparedMedia(current => current === media ? null : current);
         }, { once: true });
+        setPreparedMedia(media);
         setSceneAudioPreloadReport(audioPreloadReport);
         setScene(data);
         setCommandIndex(0);
@@ -12455,6 +12463,7 @@ export default function StoryReader() {
       ? "AB_UI_NKM_UI_CUTSCEN_FX_SCREEN_FILM"
       : "",
   );
+  const preparedMovie = preparedMedia?.movies.get(visualState.movieUrl);
   const currentBackgroundSpineTint = visualState.backgroundSpine
     ? {
         start: toStorySpineTint(visualState.backgroundTintStart),
@@ -12643,7 +12652,7 @@ export default function StoryReader() {
                 </div>
               ) : (
                 <Image
-                  src={preparedImagesRef.current.get(visualState.previousBackgroundUrl)?.image.src ?? visualState.previousBackgroundUrl}
+                  src={imageUrlFor(visualState.previousBackgroundUrl)}
                   alt=""
                   fill
                   priority
@@ -12783,7 +12792,7 @@ export default function StoryReader() {
                     </div>
                   ) : visualState.backgroundUrl ? (
                     <Image
-                      src={preparedImagesRef.current.get(visualState.backgroundUrl)?.image.src ?? visualState.backgroundUrl}
+                      src={imageUrlFor(visualState.backgroundUrl)}
                       alt=""
                       fill
                       priority
@@ -13274,7 +13283,7 @@ export default function StoryReader() {
           }
         >
           <Image
-            src={preparedImagesRef.current.get(visualState.imageUrl)?.image.src ?? visualState.imageUrl}
+            src={imageUrlFor(visualState.imageUrl)}
             alt=""
             fill
             unoptimized
@@ -13283,11 +13292,11 @@ export default function StoryReader() {
         </div>
       ) : null}
 
-      {preparedMoviesRef.current.has(visualState.movieUrl) ? (
+      {preparedMovie ? (
         <StoryHostedMovie
           key={`${currentProcessId}:${visualState.movieUrl}`}
           videoRef={movieRef}
-          movie={preparedMoviesRef.current.get(visualState.movieUrl)!}
+          movie={preparedMovie}
           className={styles.cutsceneMovie}
           autoPlay={audioUnlocked && !isUiHidden && !isSkipOpen}
           playsInline

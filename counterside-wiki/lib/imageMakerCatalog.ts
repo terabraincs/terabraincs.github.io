@@ -5,7 +5,6 @@ import { loadCharacters } from "@/lib/characters";
 import { getAwakenBackgroundPath } from "@/lib/characterCardAppearance";
 import { getCharacterSkinGradeBackgrounds, getCharacterSkinsForUnit } from "@/lib/characterSkins";
 import { loadEquipment } from "@/lib/equipment";
-import { hasMainImageAsset } from "@/lib/mainImageAssets";
 import { hasBuildPublicImage } from "@/lib/buildPublicImages";
 import { pagesRuntimeAssetUrl } from "@/lib/cloudflareAssets";
 import media from "@/lib/data/pages-media-metadata.json";

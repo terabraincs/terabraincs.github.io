@@ -5,7 +5,7 @@ import type { MinigamePreparationProps } from "@/lib/minigames";
 import { loadSwordTrainingImage } from "./SwordTrainingImage";
 
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { swordClientCanvas, swordClientGeometry, swordClientReference, swordClientWorldRect, type SwordClientLayout, type SwordClientNode } from "@/lib/swordTrainingClientLayout";
 import { sampleSwordTrainingClientAnimation, type SwordTrainingClientAnimationClip } from "@/lib/swordTrainingClientAnimation";
@@ -32,7 +32,10 @@ type Tables = Omit<SwordRewardTables, "games"> & { games: { m_Id: number; m_Bann
 type RewardPresentation = ReturnType<typeof buildSwordConditionsRewardLayout>;
 type Bundle = { layout: SwordClientLayout & { animations: SwordTrainingClientAnimationClip[] }; reward: RewardPresentation; tables: Tables; audio: SwordClientAudioManifest; particles: { systems: SwordParticleSystemSource[] } };
 type Flow = SwordClientFlowSnapshot;
-type View = { flow: Flow; totalTime: number; snapshot: SwordTrainingClientSnapshot | null };
+const INITIAL_FLOW: Flow = { phase: "intro", time: 0, animatorClip: "UI_SINGLE_SWORDTRAINING_INTRO", animatorTime: 0,
+  lobbyActive: true, gameActive: false, raycastActive: true, pendingStarts: 0, openCalls: 0 };
+type Hit = { id: string; side: "left" | "right"; startedAt: number; rotation: number };
+type View = { flow: Flow; hit: Hit | null; totalTime: number; snapshot: SwordTrainingClientSnapshot | null };
 
 function requiredNode(layout: SwordClientLayout, path: string): SwordClientNode {
   const node = layout.nodes.find(item => item.path === path);
@@ -41,8 +44,8 @@ function requiredNode(layout: SwordClientLayout, path: string): SwordClientNode 
 }
 
 function sourcePaths(layout: SwordClientLayout) {
-  const module = requiredNode(layout, MAIN);
-  const moduleField = (name: string) => swordClientReference(module, "NKCUIModuleSubUISwordTraining", name);
+  const moduleNode = requiredNode(layout, MAIN);
+  const moduleField = (name: string) => swordClientReference(moduleNode, "NKCUIModuleSubUISwordTraining", name);
   const game = requiredNode(layout, moduleField("m_SwordTraining"));
   const gameField = (name: string) => swordClientReference(game, "NKCPopupSwordTraining", name);
   const rule = requiredNode(layout, RULE), result = requiredNode(layout, RESULT);
@@ -70,11 +73,10 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
   const engineRef = useRef<SwordTrainingClientEngine | null>(null);
   const soundRef = useRef<ReturnType<typeof createSwordClientAudio> | null>(null);
   const flowModelRef = useRef<SwordTrainingClientFlow | null>(null);
-  const flowRef = useRef<Flow>({ phase: "intro", time: 0, animatorClip: "UI_SINGLE_SWORDTRAINING_INTRO", animatorTime: 0,
-    lobbyActive: true, gameActive: false, raycastActive: true, pendingStarts: 0, openCalls: 0 });
+  const flowRef = useRef<Flow>(INITIAL_FLOW);
   const timeRef = useRef(0);
   // NKCPopupSwordTraining owns one reused hit-FX object, not overlapping copies.
-  const hitRef = useRef<{ id: string; side: "left" | "right"; startedAt: number; rotation: number } | null>(null);
+  const hitRef = useRef<Hit | null>(null);
   const nextHitRef = useRef(0);
   const keyboardRef = useRef({ left: false, right: false });
   const recordRef = useRef(emptySwordTrainingRecord());
@@ -85,10 +87,10 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
   const [storageStatus, setStorageStatus] = useState<"loading" | "available" | "unavailable">("loading");
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [size, setSize] = useState({ width: 1920, height: 1080 });
-  const [view, setView] = useState<View>({ flow: flowRef.current, totalTime: 0, snapshot: null });
+  const [view, setView] = useState<View>({ flow: INITIAL_FLOW, hit: null, totalTime: 0, snapshot: null });
   const [popup, setPopup] = useState<"rule" | "reward" | null>(null);
   const popupRef = useRef<typeof popup>(null);
-  const visitedPopups = useRef({ rule: false, result: false, reward: false });
+  const [visitedPopups, setVisitedPopups] = useState({ rule: false, result: false, reward: false });
   const [popupStart, setPopupStart] = useState(0);
   const [actorReady, setActorReady] = useState(false);
   const [hitReady, setHitReady] = useState(false);
@@ -96,7 +98,7 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
   const [spriteReady, setSpriteReady] = useState(false);
   const ready = actorReady && hitReady && spriteReady && recordReady && !sourceError;
   const sourceReadyRef = useRef(false);
-  sourceReadyRef.current = active && ready;
+  useLayoutEffect(() => { sourceReadyRef.current = active && ready; }, [active, ready]);
   const onActorReady = useCallback(() => setActorReady(true), []);
   const onHitReady = useCallback(() => setHitReady(true), []);
   const onSourceError = useCallback((message: string) => setSourceError(message), []);
@@ -153,8 +155,8 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
         const nativeLayout = attachSwordNativeLegacyMetrics({ ...layout, nodes: attachSwordTrainingNativeText(layout, nativeText).nodes }, legacyMetrics);
         const conditions = swordRewardConditions(tables);
         const reward = buildSwordConditionsRewardLayout(nativeLayout, conditions);
-        const module = requiredNode(reward.layout, MAIN);
-        const redDotPath = swordClientReference(module, "NKCUIModuleSubUISwordTraining", "m_objReddot");
+        const moduleNode = requiredNode(reward.layout, MAIN);
+        const redDotPath = swordClientReference(moduleNode, "NKCUIModuleSubUISwordTraining", "m_objReddot");
         const runtimeLayout = { ...reward.layout, nodes: reward.layout.nodes.filter(node =>
           node.path !== redDotPath && !node.path.startsWith(`${redDotPath}/`),
         ) } as Bundle["layout"];
@@ -237,12 +239,13 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
         };
         if (event.type === "result") {
           saveCompletedResult(event.score ?? 0);
-          visitedPopups.current.result = true;
+          setVisitedPopups(previous => previous.result ? previous : { ...previous, result: true });
           flowModelRef.current!.showResult(); flowRef.current = flowModelRef.current!.snapshot();
         }
       }
       setView({
         flow: flowRef.current,
+        hit: hitRef.current,
         totalTime: timeRef.current,
         snapshot: snapshot ?? engine?.getSnapshot() ?? null,
       });
@@ -322,19 +325,13 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
     }
     const override = (path: string, values: SwordPrefabOverride) => { result[path] = { ...result[path], ...values }; };
     const openPopup = (kind: "rule" | "reward") => {
-      visitedPopups.current[kind] = true;
+      setVisitedPopups(previous => previous[kind] ? previous : { ...previous, [kind]: true });
       soundRef.current?.play("FX_UI_BUTTON_SELECT"); setPopup(kind); setPopupStart(timeRef.current);
     };
     override(paths.bestScore, { text: String(bestScore) });
     // Date interval and account data are absent from the preserved client tables.
     // Do not display the prefab's 2099 placeholder as a real event date.
     override(paths.eventTime, { text: "" });
-    override(paths.start, { label: "start", onClick: !popup && ready ? () => {
-      soundRef.current?.play("FX_UI_BUTTON_SELECT"); flowModelRef.current?.start();
-    } : undefined });
-    override(paths.rule, { label: "rules", onClick: !popup ? () => openPopup("rule") : undefined });
-    override(paths.reward, { label: "rewards", onClick: !popup ? () => openPopup("reward") : undefined });
-    override(paths.lobbyClose, { label: "lobby-close", onClick: !popup ? () => { soundRef.current?.play("FX_UI_BUTTON_SELECT"); router.push("/minigames"); } : undefined });
     const gameVisible = view.flow.gameActive;
     // Keep the real gameplay subtree mounted, but invisible, solely to preload
     // source assets before accepting Start; no input/game time runs while hidden.
@@ -347,8 +344,6 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
       // sound even when OnAttack subsequently rejects a concurrent attack.
       soundRef.current?.play("FX_UI_BUTTON_SELECT"); engineRef.current?.attack(side);
     };
-    override(paths.left, { label: "attack-left", onClick: !popup && view.flow.phase === "game" ? () => touchAttack("left") : undefined });
-    override(paths.right, { label: "attack-right", onClick: !popup && view.flow.phase === "game" ? () => touchAttack("right") : undefined });
     const mask = gameMask;
     const playing = view.flow.phase === "game" || view.flow.phase === "result";
     const actors = view.snapshot && playing
@@ -356,7 +351,7 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
         ...actor, x: mask.width / 2 + actor.x - mask.x, y: mask.height / 2 - actor.y + mask.y,
         scaleX: actor.scaleX * (actor.flipX ? -1 : 1), scaleY: actor.scaleY, alpha: 1,
       })) : EMPTY_ACTORS;
-    const hit = hitRef.current;
+    const hit = view.hit;
     const socket = hit ? geometry.weapon[hit.side] : null;
     const effects: SwordTrainingHitFx[] = hit && socket && playing ? [{
       id: hit.id, x: mask.width / 2 + socket.x - mask.x, y: mask.height / 2 - socket.y + mask.y,
@@ -367,7 +362,17 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
       <SwordTrainingActors width={mask.width} height={mask.height} actors={actors} onReady={onActorReady} onError={onSourceError} />
       <SwordTrainingSlash width={mask.width} height={mask.height} effects={effects} onReady={onHitReady} onError={onSourceError} />
     </> });
-    return result;
+    return {
+      ...result,
+      [paths.start]: { ...result[paths.start], label: "start", onClick: !popup && ready ? () => {
+        soundRef.current?.play("FX_UI_BUTTON_SELECT"); flowModelRef.current?.start();
+      } : undefined },
+      [paths.rule]: { ...result[paths.rule], label: "rules", onClick: !popup ? () => openPopup("rule") : undefined },
+      [paths.reward]: { ...result[paths.reward], label: "rewards", onClick: !popup ? () => openPopup("reward") : undefined },
+      [paths.lobbyClose]: { ...result[paths.lobbyClose], label: "lobby-close", onClick: !popup ? () => { soundRef.current?.play("FX_UI_BUTTON_SELECT"); router.push("/minigames"); } : undefined },
+      [paths.left]: { ...result[paths.left], label: "attack-left", onClick: !popup && view.flow.phase === "game" ? () => touchAttack("left") : undefined },
+      [paths.right]: { ...result[paths.right], label: "attack-right", onClick: !popup && view.flow.phase === "game" ? () => touchAttack("right") : undefined },
+    };
   }, [bundle, paths, geometry, gameMask, popup, ready, router, view, bestScore, onActorReady, onHitReady, onSourceError]);
 
   const popupOverrides = useMemo(() => {
@@ -375,7 +380,7 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
     if (!bundle || !paths) return result;
     const clip = bundle.layout.animations.find(item => item.name === "UI_SINGLE_SWORDTRAINING_POPUP_INTRO")!;
     for (const kind of ["rule", "result"] as const) {
-      if (!visitedPopups.current[kind]) continue;
+      if (!visitedPopups[kind]) continue;
       const root = kind === "rule" ? `${RULE}/CONTENT` : `${RESULT}/Contents`;
       const elapsed = kind === "rule" ? view.totalTime - popupStart : view.flow.time;
       for (const [path, attributes] of Object.entries(sampleSwordTrainingClientAnimation(clip, elapsed))) result[kind][`${root}/${path}`] = { attributes };
@@ -394,7 +399,7 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
     result.result[paths.resultClose] = { label: "result-close", onClick: () => { soundRef.current?.play("FX_UI_BUTTON_SELECT"); returnToLobby(); } };
     result.result[paths.resultRestart] = { label: "restart", onClick: () => { soundRef.current?.play("FX_UI_BUTTON_SELECT"); restart(); } };
     return result;
-  }, [bundle, paths, popup, popupStart, view, resultNewRecord, restart, returnToLobby]);
+  }, [bundle, paths, popup, popupStart, visitedPopups, view, resultNewRecord, restart, returnToLobby]);
 
   return <div ref={hostRef} data-testid="sword-client-game" data-source-rebuild="true" data-phase={view.flow.phase}
     data-engine-phase={view.snapshot?.phase ?? "idle"} data-source-ready={ready} data-score-storage="localStorage"
@@ -409,13 +414,13 @@ export default function SwordTrainingClientGame({ active = true, onPrepared, onP
         separateDynamicTransforms memoizeSubtrees />
       {/* Original popup instances are cached; CloseInternal only deactivates
           them. Preserve their ScrollRect position and global tween lifetime. */}
-      {visitedPopups.current.rule && <SwordTrainingPrefab layout={bundle.layout} particles={bundle.particles.systems} rootPath={RULE}
+      {visitedPopups.rule && <SwordTrainingPrefab layout={bundle.layout} particles={bundle.particles.systems} rootPath={RULE}
         width={canvas.width} height={canvas.height} elapsedSeconds={view.totalTime} strings={bundle.tables.strings} overrides={popupOverrides.rule}
         separateDynamicTransforms memoizeSubtrees />}
-      {visitedPopups.current.result && <SwordTrainingPrefab layout={bundle.layout} particles={bundle.particles.systems} rootPath={RESULT}
+      {visitedPopups.result && <SwordTrainingPrefab layout={bundle.layout} particles={bundle.particles.systems} rootPath={RESULT}
         width={canvas.width} height={canvas.height} elapsedSeconds={view.totalTime} strings={bundle.tables.strings} overrides={popupOverrides.result}
         separateDynamicTransforms memoizeSubtrees />}
-      {visitedPopups.current.reward && <SwordTrainingRewards source={bundle.reward} strings={bundle.tables.strings} particles={bundle.particles.systems}
+      {visitedPopups.reward && <SwordTrainingRewards source={bundle.reward} strings={bundle.tables.strings} particles={bundle.particles.systems}
         width={canvas.width} height={canvas.height} elapsedSeconds={view.totalTime} active={popup === "reward"}
         bestScore={bestScore} onClose={closeReward} onButtonSound={playButtonSound} />}
     </div>}

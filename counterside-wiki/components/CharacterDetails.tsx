@@ -189,7 +189,7 @@ function PersonaList({ personas }: { personas: PersonaLink[] }) {
         >
           <div className="flex items-center justify-center border-r border-[#343844] bg-[#111318] p-2">
             <div className="w-[104px] sm:w-[132px]">
-              <div className="relative aspect-[256/354] w-full overflow-hidden bg-[#0b0d12]">
+              <div className="relative aspect-[256/354] w-full overflow-hidden rounded-md bg-[#0b0d12]">
                 {persona.imagePath ? (
                   <Image
                     src={persona.imagePath}

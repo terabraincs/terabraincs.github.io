@@ -76,16 +76,16 @@ export default async function OperatorDetailPage({
   return (
     <div id="profile" className="flex min-h-screen flex-col bg-[#0b0d12] text-[#e5e7eb]">
       <SiteHeader />
-      <FloatingSectionNav
-        sections={[
-          { id: "profile", title: "프로필", number: null },
-          ...sections.map((section, index) => ({ ...section, number: index + 1 })),
-        ]}
-        contentWidth="wide"
-      />
 
       <main className="flex-1">
-        <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <article className="unit-detail mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <FloatingSectionNav
+            sections={[
+              { id: "profile", title: "프로필", number: null },
+              ...sections.map((section, index) => ({ ...section, number: index + 1 })),
+            ]}
+            contentWidth="wide"
+          />
           <PageBackLink href="/operators">오퍼레이터 목록</PageBackLink>
 
           <header className="mt-5 border-b border-[#343844] pb-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { swordClientComponent, type SwordClientLayout } from "@/lib/swordTrainingClientLayout";
 import { sampleSwordTrainingClientAnimation, type SwordTrainingClientAnimationClip } from "@/lib/swordTrainingClientAnimation";
 import { SWORD_REWARD_ROOT, SWORD_REWARD_SLOT, type buildSwordConditionsRewardLayout } from "@/lib/swordTrainingClientRewards";
@@ -17,18 +17,16 @@ export type SwordTrainingRewardsProps = {
 export default function SwordTrainingRewards({ source, strings, particles,
   width, height, elapsedSeconds, active, bestScore, onClose, onButtonSound }: SwordTrainingRewardsProps) {
   const { layout, rows } = source;
-  const [open, setOpen] = useState({ started: elapsedSeconds, serial: 0 });
-  const wasActive = useRef(active);
-  useLayoutEffect(() => {
-    if (active && !wasActive.current) setOpen(previous => ({ started: elapsedSeconds, serial: previous.serial + 1 }));
-    wasActive.current = active;
-  }, [active, elapsedSeconds]);
+  const [open, setOpen] = useState({ active, started: elapsedSeconds, serial: 0 });
+  if (active !== open.active) {
+    setOpen(active ? { active, started: elapsedSeconds, serial: open.serial + 1 } : { ...open, active });
+  }
   const resetKey = String(open.serial);
   const soundAction = (action: () => void) => () => { onButtonSound?.(); action(); };
   const overrides: Record<string, SwordPrefabOverride> = {};
   const intro = (layout as SwordClientLayout & { animations: SwordTrainingClientAnimationClip[] }).animations.find(clip => clip.name === "UI_SINGLE_SWORDTRAINING_POPUP_INTRO");
   if (!intro) throw new Error("Missing original reward popup intro");
-  const popupTime = active && !wasActive.current ? 0 : Math.max(0, elapsedSeconds - open.started);
+  const popupTime = Math.max(0, elapsedSeconds - open.started);
   for (const [path, attributes] of Object.entries(sampleSwordTrainingClientAnimation(intro, popupTime))) overrides[`${SWORD_REWARD_ROOT}/Content/${path}`] = { attributes };
   overrides[SWORD_REWARD_ROOT] = { active, label: "rewards-popup", data: { "data-reward-group": "1103", "data-reward-best-score": bestScore } };
   overrides[source.paths.totalScore] = { text: String(bestScore) };

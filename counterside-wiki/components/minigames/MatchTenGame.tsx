@@ -1894,8 +1894,6 @@ function RewardPopup({
 }
 
 export default function MatchTenGame({ config, active = true, onPrepared, onPreparationError }: { config: MatchTenConfig } & MinigamePreparationProps) {
-  const activeRef = useRef(active);
-  activeRef.current = active;
   const lobbyMusic = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
     let disposed = false;
@@ -2099,16 +2097,7 @@ export default function MatchTenGame({ config, active = true, onPrepared, onPrep
     introTada2AudioRef.current = introTada2Audio;
     introFireAudioRef.current = introFireAudio;
     introTadaAudioRef.current = introTadaAudio;
-    const playBgm = () => {
-      if (!activeRef.current || !bgm.paused) return;
-      void bgm.play().catch(() => undefined);
-    };
-    playBgm();
-    window.addEventListener("pointerdown", playBgm);
-    window.addEventListener("keydown", playBgm);
     return () => {
-      window.removeEventListener("pointerdown", playBgm);
-      window.removeEventListener("keydown", playBgm);
       lobbyMusic.current = null;
       bgm.pause();
       sfxPlayer.stopAll();
@@ -2121,8 +2110,19 @@ export default function MatchTenGame({ config, active = true, onPrepared, onPrep
   }, [sfxPlayer]);
 
   useEffect(() => {
-    const music = lobbyMusic.current;
-    if (active && music?.paused) void music.play().catch(() => undefined);
+    const bgm = lobbyMusic.current;
+    if (!active || !bgm) return;
+
+    const playBgm = () => {
+      if (bgm.paused) void bgm.play().catch(() => undefined);
+    };
+    playBgm();
+    window.addEventListener("pointerdown", playBgm);
+    window.addEventListener("keydown", playBgm);
+    return () => {
+      window.removeEventListener("pointerdown", playBgm);
+      window.removeEventListener("keydown", playBgm);
+    };
   }, [active]);
 
   const playAudio = useCallback(

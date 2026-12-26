@@ -7,7 +7,7 @@ import CharacterSkillIcon from "@/components/CharacterSkillIcon";
 
 export default function CharacterReactorPanel({ reactor, unitId }: { reactor: CharacterReactor; unitId?: number }) {
   return (
-    <div className="mt-5 border border-[#343844] bg-[#171a21]">
+    <div className="mt-5 overflow-hidden border border-[#343844] bg-[#171a21]">
       <article className="overflow-hidden">
         <div className="relative h-80 border-b border-[#343844] bg-[#111318] sm:h-[440px] lg:h-[520px]">
           <Image
@@ -34,6 +34,7 @@ export default function CharacterReactorPanel({ reactor, unitId }: { reactor: Ch
           {reactor.levels.map((level) => (
             <SkillCard
               key={level.id}
+              className="rounded-none"
               icon={level.skillIconPath ? (
                 <CharacterSkillIcon
                   unitId={unitId}

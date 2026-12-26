@@ -2,7 +2,7 @@
 import { loadSwordTrainingImage } from "./SwordTrainingImage";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { swordTrainingColor32 } from "@/lib/swordTrainingClientPma";
 
 export type SwordTrainingPmaMesh = {
@@ -87,7 +87,9 @@ export default function SwordTrainingPmaMeshes({ width, height, meshes, classNam
   const latest = useRef({ width, height, meshes, onReady, onError });
   const renderRef = useRef<(() => void) | null>(null);
   const [status, setStatus] = useState("loading");
-  latest.current = { width, height, meshes, onReady, onError };
+  useLayoutEffect(() => {
+    latest.current = { width, height, meshes, onReady, onError };
+  }, [width, height, meshes, onReady, onError]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
