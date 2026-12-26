@@ -681,7 +681,8 @@ export class CharacterSpineEffectFxm {
         && !player.dormant
         && !context.externalRestartPaths?.includes(player.nodePath)
         && !source.effectDelays?.some(delay => delay.source.sequence.some(cue =>
-          (cue.type === 3 || cue.type === 4 || cue.type === 8) && cue.target === player.nodePath))
+          (cue.type === 3 || cue.type === 4 || cue.type === 8)
+          && (cue.target === player.nodePath || cue.restartTargets?.includes(player.nodePath))))
         && !source.randomRestartEvents?.some(event => event.choices.some(choice => choice.targetPath === player.nodePath))
         && !source.restartEvents?.some(event => event.targetPath === player.nodePath
           && !event.onDisable && (event.operation === undefined || event.operation === 'play' || event.operation === 'restart-if-stopped')))

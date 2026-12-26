@@ -14,8 +14,10 @@ const EmbeddedSpineViewer = dynamic(loadViewer, {
 });
 
 type CharacterSpineViewerProps = {
+  subject?: "character" | "ship" | "operator";
+  name?: string;
   unitId?: number;
-  unitStrId: string;
+  unitStrId?: string;
   models: CharacterSpineModels;
 };
 
@@ -37,15 +39,20 @@ function ViewerPlaceholder({ loading = false }: { loading?: boolean }) {
   );
 }
 
-export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpineViewerProps) {
+export default function CharacterSpineViewer({ models, unitStrId, subject = "character", name }: CharacterSpineViewerProps) {
   const requestRef = useRef<AbortController | null>(null);
   const [assets, setAssets] = useState<DownloadState>({ phase: "idle" });
-  const [mode, setMode] = useState<CharacterSpineMode>(
-    models.combat.length ? "combat" : models.sd.length ? "sd" : models.illustration.length ? "illustration" : "cutin",
-  );
+  const [mode, setMode] = useState<CharacterSpineMode>(() => {
+    if (subject === "operator") return "illustration";
+    if (models.combat.length) return "combat";
+    if (models.sd.length) return "sd";
+    return models.illustration.length ? "illustration" : "cutin";
+  });
   const [variantIndex, setVariantIndex] = useState(0);
   const [costumeId, setCostumeId] = useState(0);
-  const skillRequest = useCharacterSkillPlayback()?.request ?? null;
+  const playback = useCharacterSkillPlayback();
+  const skillRequest = playback?.request ?? null;
+  const shipStage = subject === "ship" ? playback?.shipStage : undefined;
   const [lastSkillRequest, setLastSkillRequest] = useState<CharacterSkillPlaybackRequest | null>(null);
   const [pendingAction, setPendingAction] = useState<CharacterSkillPlaybackRequest | null>(null);
   const selectedCostume = models.costumes.find((costume) => costume.id === costumeId);
@@ -55,7 +62,12 @@ export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpi
 
   // Consume a new icon click before rendering the selected model. This keeps
   // the queued action and its combat model in the same render, even on cold load.
-  if (skillRequest && skillRequest !== lastSkillRequest) {
+  if (skillRequest?.actionId === "cutin" && skillRequest !== lastSkillRequest && models.cutin.length) {
+    setLastSkillRequest(skillRequest);
+    setMode("cutin");
+    setVariantIndex(0);
+    setPendingAction(skillRequest);
+  } else if (skillRequest && skillRequest !== lastSkillRequest) {
     setLastSkillRequest(skillRequest);
     setMode("combat");
     const requestedUnit = skillRequest.unitStrId ?? selectedModel?.combatUnitStrId ?? unitStrId;
@@ -122,37 +134,31 @@ export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpi
     }
   }
 
-  const modelControls = (
-    <div className="flex max-w-full flex-wrap items-end gap-4">
-      <div role="group" aria-label="스파인 종류" className="flex flex-wrap gap-2">
-        {([
-          ["combat", "인게임"],
-          ["sd", "SD"],
-          ["illustration", "스탠딩"],
-          ["cutin", "컷인"],
-        ] as const).map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={mode === value}
-            disabled={costumeModels[value].length === 0}
-            onClick={() => {
-              setPendingAction(null);
-              setMode(value);
-              setVariantIndex(0);
-            }}
-            className={`rounded-md border px-4 py-2 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#9ca3af] disabled:cursor-not-allowed disabled:opacity-40 ${
-              mode === value
-                ? "border-white bg-white text-[#111318] shadow-[0_0_14px_rgba(255,255,255,0.22)]"
-                : "border-[#4b5563] bg-black/35 text-[#9ca3af] enabled:hover:border-white enabled:hover:text-white"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  const modelControls = ([
+    ["combat", "인게임"],
+    ["sd", "SD"],
+    ["illustration", "스탠딩"],
+    ["cutin", "컷인"],
+  ] as const).filter(([value]) => subject === "character" || costumeModels[value].length > 0).map(([value, label]) => (
+    <button
+      key={value}
+      type="button"
+      aria-pressed={mode === value}
+      disabled={costumeModels[value].length === 0}
+      onClick={() => {
+        setPendingAction(null);
+        setMode(value);
+        setVariantIndex(0);
+      }}
+      className={`rounded-md border px-4 py-2 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#9ca3af] disabled:cursor-not-allowed disabled:opacity-40 ${
+        mode === value
+          ? "border-white bg-white text-[#111318] shadow-[0_0_14px_rgba(255,255,255,0.22)]"
+          : "border-[#4b5563] bg-black/35 text-[#9ca3af] enabled:hover:border-white enabled:hover:text-white"
+      }`}
+    >
+      {label}
+    </button>
+  ));
 
   const modelSelector = activeModels.length > 1 ? (
     <SpineNameSelect
@@ -186,17 +192,21 @@ export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpi
             <div className={preparing ? styles.preparingViewer : undefined} inert={preparing} aria-hidden={preparing || undefined}>
               <EmbeddedSpineViewer
                 embeddedModel={selectedModel}
+                ariaLabel={name ? `${name} 스파인 뷰어` : undefined}
                 download={download}
                 onPrepared={preparing ? finishPreparation : undefined}
                 onPreparationError={preparing ? failPreparation : undefined}
                 initialState={selectedModel.initialState}
+                fitAnimation={subject === "ship" && mode === "combat" ? selectedModel.initialState?.animation
+                  : subject === "operator" && mode === "cutin" ? models.illustration[0]?.initialState?.animation : undefined}
                 sdPlayback={mode === "sd" ? selectedModel.sdPlayback : undefined}
                 backgroundLayers={mode === "illustration" ? selectedModel.backgroundLayers : undefined}
                 modelControls={modelControls}
                 modelSelector={modelSelector}
                 characterUnitStrId={mode === "combat" ? selectedModel.combatUnitStrId ?? unitStrId : undefined}
                 characterSkinId={selectedModel.combatSkinId ?? costumeId}
-                actionRequest={assets.phase === "ready" ? pendingAction : null}
+                shipStage={mode === "combat" ? shipStage : undefined}
+                actionRequest={assets.phase === "ready" && pendingAction === skillRequest ? pendingAction : null}
                 onActionRequestHandled={finishSkillRequest}
                 costumeSelection={{
                   value: String(costumeId),
@@ -234,7 +244,7 @@ export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpi
                   </>
                 ) : preparing ? (
                   <>
-                    <p role="status">모델과 이펙트 재생을 준비하는 중입니다.</p>
+                    <p role="status">{unitStrId ? "모델과 이펙트" : "모델"} 재생을 준비하는 중입니다.</p>
                     <button className={styles.cancel} type="button" onClick={cancelDownload}>취소</button>
                   </>
                 ) : (
@@ -253,7 +263,7 @@ export default function CharacterSpineViewer({ models, unitStrId }: CharacterSpi
         </>
       ) : (
         <p className="rounded-md border border-[#343844] bg-[#10131a] px-4 py-8 text-center text-sm text-[#9ca3af]">
-          이 사원의 스파인 자료가 없습니다.
+          스파인 자료가 없습니다.
         </p>
       )}
     </div>

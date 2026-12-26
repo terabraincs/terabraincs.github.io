@@ -1268,7 +1268,6 @@
   );
   left: calc(21.110321 * var(--story-front-ui-unit));
   display: flex;
-  width: calc(450.570007 * var(--story-front-ui-unit));
   height: calc(55.237801 * var(--story-front-ui-unit));
   align-items: center;
   overflow: hidden;
@@ -1289,16 +1288,8 @@
   white-space: nowrap;
 }
 
-.stageCopy p {
-  position: absolute;
-  top: calc(
-    var(--operation-canvas-top) + calc(632.733307 * var(--story-front-ui-unit))
-  );
-  left: calc(44.710327 * var(--story-front-ui-unit));
-  box-sizing: border-box;
-  width: calc(440 * var(--story-front-ui-unit));
-  height: calc(163.270706 * var(--story-front-ui-unit));
-  overflow-y: auto;
+.stageDescriptionText {
+  display: flow-root;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1306,31 +1297,25 @@
   font-family: "CounterSide Story", "Noto Sans KR", "Malgun Gothic", sans-serif;
   font-size: calc(26 * var(--story-front-ui-unit));
   font-weight: 400;
-  line-height: calc(35 * var(--story-front-ui-unit));
+  line-height: calc(37.96 * var(--story-front-ui-unit));
   text-shadow:
     calc(4 * var(--story-front-ui-unit))
     calc(4 * var(--story-front-ui-unit))
     calc(6 * var(--story-front-ui-unit))
     #000;
-  white-space: pre-line;
-  scrollbar-width: none;
+  white-space: pre-wrap;
 }
 
-.stageCopy p::-webkit-scrollbar {
-  display: none;
+/* Both DESC_TEXT fields use MainFont 26 with a 37.96-unit baseline step.
+ * Remove the half-leading on the outside of the TMP preferred height. */
+.stageDescriptionText > [data-story-tmp-layout="description"] {
+  display: block;
+  margin-block: -0.23em;
+  white-space: pre;
 }
 
-/* STV-MAP-071: Story/DESC_ScrollRect의 460px rect 안에서 440px
- * Viewport는 왼쪽 정렬이다. TMP의 -4 lineSpacing은 px가 아니라
- * currentEmScale(26×.01)을 사용하므로 실제 line advance는 37.96px다. */
-.stageInformation[data-story-operation-stage-info-kind="story"] .stageCopy p {
-  left: calc(34.710327 * var(--story-front-ui-unit));
-  line-height: calc(37.96 * var(--story-front-ui-unit));
-}
-
-/* STV-MAP-074: Story/DESC_ScrollRect is a 460×163.270706 vertical
- * ScrollRect whose 440×163.270004 left-aligned Viewport owns input and
- * clipping. Battle remains on the separate STV-MAP-060 approximation. */
+/* STV-MAP-074: Both DESC_ScrollRect prefabs own vertical scrolling.
+ * The replay panel keeps its web placement, with each original viewport. */
 .stageDescriptionScrollRect {
   position: absolute;
   top: calc(
@@ -1369,16 +1354,13 @@
   will-change: transform;
 }
 
-.stageInformation[data-story-operation-stage-info-kind="story"]
-  .stageCopy
-  .stageDescriptionText {
-  position: relative;
-  top: auto;
-  left: auto;
+.stageInformation[data-story-operation-stage-info-kind="battle"] .stageDescriptionScrollRect {
+  height: calc(178.947098 * var(--story-front-ui-unit));
+}
+
+.stageInformation[data-story-operation-stage-info-kind="battle"] .stageDescriptionViewport {
   width: 100%;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
+  height: 100%;
 }
 
 .stageCharacter {
@@ -2903,6 +2885,8 @@
 
 .hideUiButton,
 .restoreUiButton {
+  /* HIDE is centered at y=80, one source unit above LOG, AUTO and SKIP. */
+  top: max(-0.0520833333vw, -0.0925925926vh);
   left: min(13.0052vw, 23.1204vh);
   width: min(7.2917vw, 12.963vh);
   height: min(8.4375vw, 15vh);
@@ -3159,6 +3143,14 @@
   overflow: hidden;
 }
 
+.dialogueText > [data-story-tmp-layout] {
+  /* TMP TopLeft starts at the font ascent, without CSS half-leading.
+   * (36 - 54.396) / 2 = -9.198 at the 1920x1080 reference size. */
+  display: block;
+  margin-top: -0.2555em;
+  white-space: pre;
+}
+
 .loadingText { color: #b8bec6; line-height: 1.1; text-align: center; }
 
 .nextIndicator {
@@ -3280,20 +3272,22 @@
 
 .confirmBackdrop {
   display: block;
+  overflow: clip;
   background: transparent;
   backdrop-filter: none;
 }
 
 .confirmBackdrop::before {
   position: absolute;
-  inset: 0;
+  inset: -1.5625%;
   background: rgb(0 0 0 / 62.745%);
   content: "";
-  mask-image: var(--story-popup-box);
-  mask-size: 100% 100%;
   pointer-events: none;
-  -webkit-mask-image: var(--story-popup-box);
-  -webkit-mask-size: 100% 100%;
+  /* STV-RDR-021: Simple Image UVs span the middle 64 texels. Include the
+     bilinear margin from the original 1024x2048 popup atlas at (626,1077). */
+  --story-backdrop-mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABCCAYAAADjVADoAAAAp0lEQVR42u3cMQoDIRQEUO9/TfsUm+0EJ/sTt0kXSOcbGLD1IWLzbfmkX31s2tp72lrsDtFbJPeJOFe3zJzzrBbEsborxFEFAQLEd977BwECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBIhfIMYYzyoIECBAuCxBgAABIobbQPwJwkj0GomWK/Wy7NX4NiEBkbwAhVaxSqADm54AAAAASUVORK5CYII=");
+  -webkit-mask: var(--story-backdrop-mask) center / 100% 100% no-repeat;
+  mask: var(--story-backdrop-mask) center / 100% 100% no-repeat;
 }
 
 .logBackdrop {
@@ -3581,11 +3575,12 @@
 .logContent > div {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   width: min(88.5417vw, 157.4074vh);
   min-height: min(2.8646vw, 5.0926vh);
-  align-items: flex-start;
-  gap: min(0.2604vw, 0.463vh);
+  align-items: center;
   padding-left: min(2.8646vw, 5.0926vh);
+  padding-right: calc(6 * var(--story-log-source-pixel));
   color: #fff;
   font-size: min(1.875vw, 3.3333vh);
   line-height: 1.35;
@@ -3595,7 +3590,14 @@
 .logContent > div > span {
   min-width: 0;
   flex: 1;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.logContent > div > span[data-story-tmp-layout] {
+  /* TMP preferred height is one em plus 1.35em for each additional line. */
+  margin-block: -0.175em;
+  white-space: pre;
 }
 
 .logVoiceButton {
@@ -3621,6 +3623,7 @@
   width: 100%;
   height: 100%;
   object-fit: fill;
+  filter: url("#story-log-voice-tint");
 }
 
 .logVoiceButton > span {

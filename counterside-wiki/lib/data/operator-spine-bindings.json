@@ -1,0 +1,1164 @@
+{
+  "OPR_LEE_SUYEON": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_lee_soo_yeon/UNIT_ILLUST_NPC_LEE_SOO_YEON/UNIT_ILLUST_NPC_LEE_SOO_YEON",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_lee_soo_yeon/UNIT_ILLUST_NPC_LEE_SOO_YEON/UNIT_ILLUST_NPC_LEE_SOO_YEON",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_OLIVIA_PARK": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_professor_olivia/UNIT_ILLUST_NPC_PROFESSOR_OLIVIA/UNIT_ILLUST_NPC_PROFESSOR_OLIVIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_professor_olivia/UNIT_ILLUST_NPC_PROFESSOR_OLIVIA/UNIT_ILLUST_NPC_PROFESSOR_OLIVIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_ANASTASIA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_blacksmith_anastasia/UNIT_ILLUST_NPC_BLACKSMITH_ANASTASIA/UNIT_ILLUST_NPC_BLACKSMITH_ANASTASIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_blacksmith_anastasia/UNIT_ILLUST_NPC_BLACKSMITH_ANASTASIA/UNIT_ILLUST_NPC_BLACKSMITH_ANASTASIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_CHLOE": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_operator_chloe/UNIT_ILLUST_NPC_OPERATOR_CHLOE/UNIT_ILLUST_NPC_OPERATOR_CHLOE",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_operator_chloe/UNIT_ILLUST_NPC_OPERATOR_CHLOE/UNIT_ILLUST_NPC_OPERATOR_CHLOE",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_LENA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_operator_lena/UNIT_ILLUST_NPC_OPERATOR_LENA/UNIT_ILLUST_NPC_OPERATOR_LENA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_operator_lena/UNIT_ILLUST_NPC_OPERATOR_LENA/UNIT_ILLUST_NPC_OPERATOR_LENA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_JANG_WEI": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_sof_zhang/UNIT_ILLUST_NPC_SOF_ZHANG/UNIT_ILLUST_NPC_SOF_ZHANG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_sof_zhang/UNIT_ILLUST_NPC_SOF_ZHANG/UNIT_ILLUST_NPC_SOF_ZHANG",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_MARK_FINRI": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_mib_finley/UNIT_ILLUST_NKM_NPC_MIB_FINLEY/UNIT_ILLUST_NKM_NPC_MIB_FINLEY",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_mib_finley/UNIT_ILLUST_NKM_NPC_MIB_FINLEY/UNIT_ILLUST_NKM_NPC_MIB_FINLEY",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_LEE_YOONJUNG": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_assistant_lee_yoon_jung/UNIT_ILLUST_NPC_ASSISTANT_LEE_YOON_JUNG/UNIT_ILLUST_NPC_ASSISTANT_LEE_YOON_JUNG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_assistant_lee_yoon_jung/UNIT_ILLUST_NPC_ASSISTANT_LEE_YOON_JUNG/UNIT_ILLUST_NPC_ASSISTANT_LEE_YOON_JUNG",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_NAHIRIN": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_na_hee_rin/UNIT_ILLUST_NPC_NA_HEE_RIN/UNIT_ILLUST_NPC_NA_HEE_RIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_na_hee_rin/UNIT_ILLUST_NPC_NA_HEE_RIN/UNIT_ILLUST_NPC_NA_HEE_RIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "OPR_REPLACER_COMMANDAR": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_replacer_commandar/UNIT_ILLUST_OPR_REPLACER_COMMANDAR/UNIT_ILLUST_OPR_REPLACER_COMMANDAR",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_replacer_commandar/UNIT_ILLUST_OPR_REPLACER_COMMANDAR/UNIT_ILLUST_OPR_REPLACER_COMMANDAR",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_ALICIA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_alicia/UNIT_ILLUST_OPR_ALICIA/UNIT_ILLUST_OPR_ALICIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_alicia/UNIT_ILLUST_OPR_ALICIA/UNIT_ILLUST_OPR_ALICIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_ACADEMY_FRESHMAN": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_academy_freshman/UNIT_ILLUST_OPR_ACADEMY_FRESHMAN/UNIT_ILLUST_OPR_ACADEMY_FRESHMAN",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_academy_freshman/UNIT_ILLUST_OPR_ACADEMY_FRESHMAN/UNIT_ILLUST_OPR_ACADEMY_FRESHMAN",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_AUTOMATA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_automata/UNIT_ILLUST_OPR_NORMAL_AUTOMATA/UNIT_ILLUST_OPR_NORMAL_AUTOMATA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_automata/UNIT_ILLUST_OPR_NORMAL_AUTOMATA/UNIT_ILLUST_OPR_NORMAL_AUTOMATA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_KIMHANA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_kim_hana/UNIT_ILLUST_NPC_KIM_HANA/UNIT_ILLUST_NPC_KIM_HANA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.1
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_npc_kim_hana/UNIT_ILLUST_NPC_KIM_HANA/UNIT_ILLUST_NPC_KIM_HANA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.1
+        }
+      }
+    ]
+  },
+  "OPR_OLD_ALICIA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_old_alicia/UNIT_ILLUST_OPR_OLD_ALICIA/UNIT_ILLUST_OPR_OLD_ALICIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_old_alicia/UNIT_ILLUST_OPR_OLD_ALICIA/UNIT_ILLUST_OPR_OLD_ALICIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_REPLACER_KING": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_monster_boss_basic_king/UNIT_ILLUST_MONSTER_BOSS_BASIC_KING/UNIT_ILLUST_MONSTER_BOSS_BASIC_KING",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_monster_boss_basic_king/UNIT_ILLUST_MONSTER_BOSS_BASIC_KING/UNIT_ILLUST_MONSTER_BOSS_BASIC_KING",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_RAS_TOWER": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_ras_tower/UNIT_ILLUST_OPR_RAS_TOWER/UNIT_ILLUST_OPR_RAS_TOWER",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_ras_tower/UNIT_ILLUST_OPR_RAS_TOWER/UNIT_ILLUST_OPR_RAS_TOWER",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_MASTER": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_master/UNIT_ILLUST_OPR_MASTER/UNIT_ILLUST_OPR_MASTER",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_master/UNIT_ILLUST_OPR_MASTER/UNIT_ILLUST_OPR_MASTER",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_SERINA_SUMMER": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_serina_summer/UNIT_ILLUST_OPR_SERINA_SUMMER/UNIT_ILLUST_OPR_SERINA_SUMMER",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "기본"
+      },
+      {
+        "modelId": "illustration/ab_unit_illust_opr_serina_summer_nobg/UNIT_ILLUST_OPR_SERINA_SUMMER_NOBG/UNIT_ILLUST_OPR_SERINA_SUMMER_NOBG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "배경 없음"
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_serina_summer/UNIT_ILLUST_OPR_SERINA_SUMMER/UNIT_ILLUST_OPR_SERINA_SUMMER",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_GRAFFITI": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_graffiti/UNIT_ILLUST_OPR_GRAFFITI/UNIT_ILLUST_OPR_GRAFFITI",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_graffiti/UNIT_ILLUST_OPR_GRAFFITI/UNIT_ILLUST_OPR_GRAFFITI",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_MOMO": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_momo/UNIT_ILLUST_OPR_MOMO/UNIT_ILLUST_OPR_MOMO",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_momo/UNIT_ILLUST_OPR_MOMO/UNIT_ILLUST_OPR_MOMO",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_MOTHER": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_mother/UNIT_ILLUST_OPR_MOTHER/UNIT_ILLUST_OPR_MOTHER",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_mother/UNIT_ILLUST_OPR_MOTHER/UNIT_ILLUST_OPR_MOTHER",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_REPLACER_LOOK": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_monster_boss_basic_look/UNIT_ILLUST_MONSTER_BOSS_BASIC_LOOK/UNIT_ILLUST_MONSTER_BOSS_BASIC_LOOK",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_nkm_monster_boss_basic_look/UNIT_ILLUST_MONSTER_BOSS_BASIC_LOOK/UNIT_ILLUST_MONSTER_BOSS_BASIC_LOOK",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_VILLETTA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_villetta/UNIT_ILLUST_OPR_VILLETTA/UNIT_ILLUST_OPR_VILLETTA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_villetta/UNIT_ILLUST_OPR_VILLETTA/UNIT_ILLUST_OPR_VILLETTA",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_DAIN": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dain/UNIT_ILLUST_OPR_DAIN/UNIT_ILLUST_OPR_DAIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "backgroundLayers": [
+          {
+            "modelId": "illustration/ab_unit_illust_opr_dain/UNIT_ILLUST_OPR_DAIN_BG/UNIT_ILLUST_OPR_DAIN_BG",
+            "skin": "default",
+            "animation": "IDLE",
+            "loop": true,
+            "transform": {
+              "a": 1.0038164508250886,
+              "b": -0.0,
+              "c": -0.0,
+              "d": 1.0038164508250886,
+              "tx": 0.0,
+              "ty": -0.0
+            }
+          }
+        ],
+        "label": "기본"
+      },
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dain/UNIT_ILLUST_OPR_DAIN_BG/UNIT_ILLUST_OPR_DAIN_BG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "배경"
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dain/UNIT_ILLUST_OPR_DAIN/UNIT_ILLUST_OPR_DAIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_VIVIEN": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_vivien/UNIT_ILLUST_OPR_VIVIEN/UNIT_ILLUST_OPR_VIVIEN",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_vivien/UNIT_ILLUST_OPR_VIVIEN/UNIT_ILLUST_OPR_VIVIEN",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_SYSOP": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_sysop/UNIT_ILLUST_OPR_SYSOP/UNIT_ILLUST_OPR_SYSOP",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_sysop/UNIT_ILLUST_OPR_SYSOP/UNIT_ILLUST_OPR_SYSOP",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_MITCH": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_mitch/UNIT_ILLUST_OPR_MITCH/UNIT_ILLUST_OPR_MITCH",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_mitch/UNIT_ILLUST_OPR_MITCH/UNIT_ILLUST_OPR_MITCH",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_CANARY_STAFF": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_canary_staff/UNIT_ILLUST_OPR_CANARY_STAFF/UNIT_ILLUST_OPR_CANARY_STAFF",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_canary_staff/UNIT_ILLUST_OPR_CANARY_STAFF/UNIT_ILLUST_OPR_CANARY_STAFF",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_SHASHA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_shasha/UNIT_ILLUST_OPR_SHASHA/UNIT_ILLUST_OPR_SHASHA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_shasha/UNIT_ILLUST_OPR_SHASHA/UNIT_ILLUST_OPR_SHASHA",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_ROOT_DRUID": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID/UNIT_ILLUST_OPR_ROOT_DRUID",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "backgroundLayers": [
+          {
+            "modelId": "illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG",
+            "skin": "default",
+            "animation": "IDLE",
+            "loop": true,
+            "transform": {
+              "a": 1.0046574818605274,
+              "b": -0.0,
+              "c": -0.0,
+              "d": 1.0046574818605274,
+              "tx": 0.0,
+              "ty": -0.0
+            }
+          }
+        ],
+        "label": "기본"
+      },
+      {
+        "modelId": "illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID_BG/UNIT_ILLUST_OPR_ROOT_DRUID_BG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "배경"
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_root_druid/UNIT_ILLUST_OPR_ROOT_DRUID/UNIT_ILLUST_OPR_ROOT_DRUID",
+        "initialState": {
+          "skin": "default",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_SPEAKER": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_speaker/UNIT_ILLUST_OPR_SPEAKER/UNIT_ILLUST_OPR_SPEAKER",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_speaker/UNIT_ILLUST_OPR_SPEAKER/UNIT_ILLUST_OPR_SPEAKER",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_ASHA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_asha/UNIT_ILLUST_OPR_ASHA/UNIT_ILLUST_OPR_ASHA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_asha/UNIT_ILLUST_OPR_ASHA/UNIT_ILLUST_OPR_ASHA",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_HESTIA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_hestia/UNIT_ILLUST_OPR_HESTIA/UNIT_ILLUST_OPR_HESTIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_hestia/UNIT_ILLUST_OPR_HESTIA/UNIT_ILLUST_OPR_HESTIA",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_opr_hestia/UNIT_SD_SPINE_OPR_HESTIA/UNIT_SD_SPINE_OPR_HESTIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "OPR_DAIN_PR": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dain_pr/UNIT_ILLUST_OPR_DAIN_PR/UNIT_ILLUST_OPR_DAIN_PR",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dain_pr/UNIT_ILLUST_OPR_DAIN_PR/UNIT_ILLUST_OPR_DAIN_PR",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_BOOK": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_book/UNIT_ILLUST_OPR_BOOK/UNIT_ILLUST_OPR_BOOK",
+        "initialState": {
+          "skin": "",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "backgroundLayers": [
+          {
+            "modelId": "illustration/ab_unit_illust_opr_book/UNIT_ILLUST_OPR_BOOK_BG/UNIT_ILLUST_OPR_BOOK_BG",
+            "skin": "default",
+            "animation": "IDLE",
+            "loop": true,
+            "transform": {
+              "a": 1.0030812928032027,
+              "b": -0.0,
+              "c": -0.0,
+              "d": 1.0030812928032027,
+              "tx": 0.0,
+              "ty": -0.0
+            }
+          }
+        ],
+        "label": "기본"
+      },
+      {
+        "modelId": "illustration/ab_unit_illust_opr_book/UNIT_ILLUST_OPR_BOOK_BG/UNIT_ILLUST_OPR_BOOK_BG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "배경"
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_book/UNIT_ILLUST_OPR_BOOK/UNIT_ILLUST_OPR_BOOK",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_AGNES": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_agnes/UNIT_ILLUST_OPR_AGNES/UNIT_ILLUST_OPR_AGNES",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "backgroundLayers": [
+          {
+            "modelId": "illustration/ab_unit_illust_opr_agnes/UNIT_ILLUST_OPR_AGNES_BG/UNIT_ILLUST_OPR_AGNES_BG",
+            "skin": "default",
+            "animation": "IDLE",
+            "loop": true,
+            "transform": {
+              "a": 1.0020610166306132,
+              "b": -0.0,
+              "c": -0.0,
+              "d": 1.0020610166306132,
+              "tx": 0.0,
+              "ty": -0.0
+            }
+          }
+        ],
+        "label": "기본"
+      },
+      {
+        "modelId": "illustration/ab_unit_illust_opr_agnes/UNIT_ILLUST_OPR_AGNES_BG/UNIT_ILLUST_OPR_AGNES_BG",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        },
+        "label": "배경"
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_agnes/UNIT_ILLUST_OPR_AGNES/UNIT_ILLUST_OPR_AGNES",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_RAT": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_rat/UNIT_ILLUST_OPR_RAT/UNIT_ILLUST_OPR_RAT",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_rat/UNIT_ILLUST_OPR_RAT/UNIT_ILLUST_OPR_RAT",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_GRACE": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_grace/UNIT_ILLUST_OPR_GRACE/UNIT_ILLUST_OPR_GRACE",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_grace/UNIT_ILLUST_OPR_GRACE/UNIT_ILLUST_OPR_GRACE",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_LEEJISOO": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_leejisoo/UNIT_ILLUST_OPR_LEEJISOO/UNIT_ILLUST_OPR_LEEJISOO",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_leejisoo/UNIT_ILLUST_OPR_LEEJISOO/UNIT_ILLUST_OPR_LEEJISOO",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_NATALIA": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_natalia/UNIT_ILLUST_OPR_NATALIA/UNIT_ILLUST_OPR_NATALIA",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_natalia/UNIT_ILLUST_OPR_NATALIA/UNIT_ILLUST_OPR_NATALIA",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_DOGABI": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dogabi/UNIT_ILLUST_OPR_DOGABI/UNIT_ILLUST_OPR_DOGABI",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_dogabi/UNIT_ILLUST_OPR_DOGABI/UNIT_ILLUST_OPR_DOGABI",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  },
+  "OPR_CREW": {
+    "illustration": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_crew/UNIT_ILLUST_OPR_CREW/UNIT_ILLUST_OPR_CREW",
+        "initialState": {
+          "skin": "default",
+          "animation": "IDLE",
+          "animationLoop": true,
+          "defaultMix": 0.2
+        }
+      }
+    ],
+    "cutin": [
+      {
+        "modelId": "illustration/ab_unit_illust_opr_crew/UNIT_ILLUST_OPR_CREW/UNIT_ILLUST_OPR_CREW",
+        "initialState": {
+          "skin": "",
+          "animation": "BASE",
+          "animationLoop": false,
+          "defaultMix": 0.2
+        }
+      }
+    ]
+  }
+}

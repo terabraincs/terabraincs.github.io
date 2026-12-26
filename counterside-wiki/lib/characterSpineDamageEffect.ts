@@ -162,6 +162,7 @@ export function resolveNativeDamageEffectSpawn(event: NativeStateEvent, context:
   readonly mapMinZ: number;
   readonly mapRateZeroX?: number;
   readonly displayMapX?: number;
+  readonly shipSkill?: { readonly posX: number; readonly mapMaxZ: number };
 }): NativeDamageEffectSpawn | { readonly kind: "suppressed"; readonly reason: "requires-target" } {
   const master = position(context.master.calculated);
   const target = targetCopy(context.target);
@@ -177,6 +178,14 @@ export function resolveNativeDamageEffectSpawn(event: NativeStateEvent, context:
   else if (moveBase === "TARGET_UNIT" || moveBase === 1) base = target ?? lastTarget;
   else if (moveBase === "SUB_TARGET_UNIT" || moveBase === 2) base = subTarget ?? master;
   else if (moveBase === "MAP_RATE" || moveBase === 5) base = mapRateBase(fields, context.mapRateZeroX, master, context.displayMapX);
+  else if ((moveBase === "SHIP_SKILL_POS" || moveBase === 10) && context.shipSkill) {
+    // NKMEventDamageEffect.LoadFromLUA IL009C sets MoveBase 10. NKMUnit.UseShipSkill
+    // IL001F stores only X. GetBasePosX/Y/Z IL012E/00C1/00C1 supply the rest.
+    const min = number(context.mapMinZ, "mapMinZ");
+    const max = number(context.shipSkill.mapMaxZ, "mapMaxZ");
+    base = { posX: number(context.shipSkill.posX, "shipSkillPosX"), jumpYPos: 0,
+      posZ: add(min, mul(sub(max, min), .5)) };
+  }
   else unsupported(`MoveBase ${String(moveBase)}`);
   const right = flag(context.master.right, "master.right") !== b(fields, "m_bFlipRight");
   // ApplyEventDamageEffect always scales XY offsets using MASTER sync depth, even UseZScale=false.

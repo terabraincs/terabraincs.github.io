@@ -15,6 +15,7 @@ import { resolveNativeEffectSpawn, resolveNativeDeathEffectSpawn, type NativeEff
 import { createCharacterSpineAfterimage } from "@/lib/characterSpineAfterimage";
 import { nativeHitDepthScale } from "@/lib/characterSpineEffectHit";
 import { characterSpineEffectAssetSize } from "@/lib/characterSpineEffectAssets";
+import { selectShipSpineStage } from "@/lib/shipSpineStage";
 import type { CharacterSpineVisualLink } from "@/lib/characterSpineVisualLink";
 import { CharacterSpineEventEffects, type CharacterSpineEventEffectCatalog } from "@/lib/characterSpineEventEffects";
 import { loadSpineBodyEmission } from "@/lib/characterSpineEmission";
@@ -28,6 +29,7 @@ const HIT_PREVIEW_HORIZONTAL_LIMIT = 0.8;
 type Input = {
   unitStrId?: string;
   skinId?: number;
+  shipStage?: number;
   modelBundle?: string;
   modelId: string;
   actionId: string;
@@ -104,7 +106,8 @@ export function useCharacterSpineEffects(input: Input) {
   useEffect(() => { latest.current = { ...input, enabled, visibility }; });
   const skinId = input.skinId ?? 0;
   const dataKey = JSON.stringify([input.unitStrId, input.modelId, skinId, input.modelBundle]);
-  const data = loaded?.key === dataKey ? loaded.data : null;
+  const data = useMemo(() => loaded?.key === dataKey ? selectShipSpineStage(loaded.data, input.shipStage) : null,
+    [loaded, dataKey, input.shipStage]);
   const { loadImage, normalizeTimelines, download } = input;
   const needsScene = download
     ? Boolean(input.visualLinkRole === "companion" ? input.prepareLinkedEffects : data?.actions?.length)

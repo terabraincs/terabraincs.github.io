@@ -150,10 +150,12 @@ export function selectCharacterSpineEffectPrefab(catalog: CharacterSpineEffectPr
         const targetId = ref?.resolved ? `${ref.cab.toLowerCase()}:${ref.pathId}` : undefined;
         const externalTarget = type === 3 && targetId ? externalDelayTargets.get(component.id)?.get(targetId) : undefined;
         const targetPath = targetId && (externalTarget ?? gameObjects.get(targetId)
-          ?? (activatesObject ? selected.find(node => node.sourceId === targetId)?.path : undefined));
+          ?? (activatesObject || type === 8 ? selected.find(node => node.sourceId === targetId)?.path : undefined));
         const restartMode = entry.m_RestartMode === 'activate' || entry.m_RestartMode === 'if-stopped'
           ? entry.m_RestartMode : undefined;
-        const eventRestart = type === 8 && delayedActivation && restartMode !== undefined;
+        const restartTargets = type === 8 && Array.isArray(entry.m_RestartTargets)
+          ? entry.m_RestartTargets as string[] : undefined;
+        const eventRestart = type === 8 && delayedActivation && (restartMode !== undefined || restartTargets !== undefined);
         const worldParentComponent = worldParentComponents.find(row => row.nodePath === node.path);
         const world = worldParentComponent?.fields.World as { m_FileID: number; m_PathID: string } | undefined;
         const worldParentAction = worldParent && worldSpriteEvent && targetPath === node.path && node.path !== name
@@ -163,7 +165,7 @@ export function selectCharacterSpineEffectPrefab(catalog: CharacterSpineEffectPr
           || !Number.isFinite(entry.m_StartTime) || entry.m_StartTime < 0 || !targetPath || (!paths.has(targetPath) && !externalTarget))
           throw new Error('Unsupported FXM delay cue');
         return [{ type, enabled: true, start: entry.m_StartTime, target: targetPath,
-          ...(eventRestart ? { restartMode } : {}) }];
+          ...(eventRestart ? { restartMode, restartTargets } : {}) }];
       });
       delays.push({ id, nodePath: node.path, source: { enabled: true, autoStart: AutoStart === 1, autoDisable: AutoDisable === 1, loop: Loop === 1,
         duration: Duration, timeScale: TimeScale, gameTimeScale: GameTimeScale, sequence } });
@@ -228,7 +230,14 @@ export function selectCharacterSpineEffectPrefab(catalog: CharacterSpineEffectPr
     if (!player && !delays.some(delay => delay.nodePath === targetPath))
       throw new Error('FXM restart event requires a local player or executer');
   }
-  for (const delay of delays) for (const { target: targetPath, type } of delay.source.sequence) {
+  for (const delay of delays) for (const { target: targetPath, type, restartTargets } of delay.source.sequence) {
+    if (type === 8 && restartTargets) {
+      if (!targetPath.startsWith(delay.nodePath + '/') || !restartTargets.length || restartTargets.some(path =>
+        typeof path !== 'string' || !path.startsWith(targetPath + '/')
+        || !(players.some(player => player.nodePath === path) || delays.some(child => child.nodePath === path))))
+        throw new Error('FXM event requires original child players or delay executers');
+      continue;
+    }
     const targetPlayer = players.find(player => player.nodePath === targetPath);
     if (type === 8 && targetPlayer || (type === 6 || type === 7) && worldParentDelays.has(targetPath)) continue;
     const delayParent = allNodes.get(delay.nodePath)?.parentPath;

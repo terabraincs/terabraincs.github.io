@@ -18,6 +18,16 @@ import {
 } from "@/lib/storyOmenIntro";
 import { createStoryFxmTintCache } from "@/lib/storyFxmTint";
 import { getStoryUnityTextRuns } from "@/lib/storyUnityText";
+import {
+  getStoryDialogueWidth,
+  layoutStoryDialogue,
+  layoutStoryStageTitle,
+  STORY_LOG_TEXT_WIDTH,
+  STORY_SPEAKER_TEXT_WIDTH,
+  STORY_STAGE_TITLE_SPACING,
+  STORY_STAGE_TITLE_WIDTH,
+  type StoryDialogueTarget,
+} from "@/lib/storyDialogueLayout";
 import { pickStoryFxmShakers, pickStoryFxmTransformEvaluator } from "@/lib/storyFxmSelection";
 import { getStoryCurveUpperKey, sampleStoryLongFxmCurve } from "@/lib/storyCurveLookup";
 
@@ -53,12 +63,14 @@ import {
   type CounterCaseNormalGeometryChange,
 } from "@/lib/storyCounterCaseNormalScrollDom";
 import {
+  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { createSoundAssetUrl } from "@/lib/staticAssets";
 import {
@@ -179,6 +191,7 @@ import StorySpineActor, {
   type StorySpineTintTransition,
 } from "./StorySpineActor";
 import StoryStageDescriptionScroll from "./StoryStageDescriptionScroll";
+import StoryTmpText from "./StoryTmpText";
 import StorySlicedImage from "./StorySlicedImage";
 import StorySlicedSurface from "./StorySlicedSurface";
 import StoryCounterCaseRecordLabel from "./StoryCounterCaseRecordLabel";
@@ -4625,6 +4638,44 @@ function renderUnityText(value: string, visibleCharacters = Number.POSITIVE_INFI
   return output;
 }
 
+function subscribeDialogueWidth(update: () => void) {
+  window.addEventListener("resize", update);
+  return () => window.removeEventListener("resize", update);
+}
+
+function StoryDialogueText({ value, visible }: { value: string; visible: number }) {
+  const width = useSyncExternalStore(
+    subscribeDialogueWidth,
+    () => getStoryDialogueWidth(window.innerWidth, window.innerHeight),
+    () => 1320,
+  );
+  return (
+    <p className={styles.dialogueText}>
+      <CutsceneText value={value} width={width} visible={visible} target="dialogue" />
+    </p>
+  );
+}
+
+const CutsceneText = memo(function CutsceneText({
+  value, width, visible = Infinity, target,
+}: {
+  value: string;
+  width: number;
+  visible?: number;
+  target: StoryDialogueTarget;
+}) {
+  const parts = useMemo(
+    () => layoutStoryDialogue(resolveStoryTextVariables(value), width, target),
+    [value, width, target],
+  );
+  if (!parts) return <span>{renderUnityText(value, visible)}</span>;
+  return (
+    <span data-story-tmp-layout={target}>
+      <StoryTmpText parts={parts} visible={visible} />
+    </span>
+  );
+});
+
 function createFxEvent(
   name: string | undefined,
   path: string | undefined,
@@ -4898,68 +4949,23 @@ function CounterCaseBestFitText({
   );
 }
 
-function StageInfoBestFitTitle({ text }: { text: string }) {
-  const titleRef = useRef<HTMLHeadingElement | null>(null);
-
-  useLayoutEffect(() => {
-    const element = titleRef.current;
-    if (!element) {
-      return;
-    }
-
-    let animationFrame = 0;
-    let disposed = false;
-    const fitText = () => {
-      if (disposed || element.clientWidth <= 0) {
-        return;
-      }
-
-      element.style.removeProperty("font-size");
-      const responsiveMaxSize = Number.parseFloat(
-        getComputedStyle(element).fontSize,
-      );
-      if (!Number.isFinite(responsiveMaxSize) || responsiveMaxSize <= 0) {
-        return;
-      }
-
-      const viewportScale = responsiveMaxSize / 40;
-      let fittedDesignSize = 18;
-      for (let candidate = 40; candidate >= 18; candidate -= 1) {
-        element.style.fontSize = `${candidate * viewportScale}px`;
-        if (element.scrollWidth <= element.clientWidth + 0.5) {
-          fittedDesignSize = candidate;
-          break;
-        }
-      }
-      element.dataset.storyStageInfoBestFitSize = String(fittedDesignSize);
-    };
-    const scheduleFit = () => {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = requestAnimationFrame(fitText);
-    };
-
-    // STV-MAP-039: 원본 ACT_TITLE TMP의 18~40 integer autosize 범위다.
-    fitText();
-    const resizeObserver = new ResizeObserver(scheduleFit);
-    resizeObserver.observe(element);
-    window.addEventListener("resize", scheduleFit);
-    void document.fonts.ready.then(scheduleFit);
-
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(animationFrame);
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", scheduleFit);
-    };
-  }, [text]);
-
+function StageInfoBestFitTitle({ text, kind }: { text: string; kind: "story" | "battle" }) {
+  const layout = useMemo(() => layoutStoryStageTitle(text, kind), [text, kind]);
   return (
     <h3
-      ref={titleRef}
       data-story-stage-info-best-fit="18-40"
+      data-story-stage-info-best-fit-size={layout?.fontSize}
       data-story-operation-stage-info-spacing="STV-MAP-069"
+      style={{
+        width: `calc(${STORY_STAGE_TITLE_WIDTH[kind]} * var(--story-front-ui-unit))`,
+        fontSize: layout ? `calc(${layout.fontSize} * var(--story-front-ui-unit))` : undefined,
+      }}
     >
-      {text}
+      {layout ? (
+        <span>
+          <StoryTmpText parts={layout.parts} letterSpacing={STORY_STAGE_TITLE_SPACING} />
+        </span>
+      ) : text}
     </h3>
   );
 }
@@ -6542,6 +6548,11 @@ export default function StoryReader() {
         throw new Error("스토리 에피소드 데이터 버전이 일치하지 않습니다.");
       }
 
+      // The distributed index falls back to the internal key for an empty
+      // dungeon name. Normalize the fresh response once for StageInfo and LOG.
+      for (const stage of data.episode.stages) {
+        if (stage.title === stage.strId) stage.title = "";
+      }
       episodeCacheRef.current.set(selectedEpisodeId, data.episode);
       applyEpisode(data.episode);
     };
@@ -12225,7 +12236,7 @@ export default function StoryReader() {
           <aside
             className={styles.stageInformation}
             aria-live="polite"
-            aria-label={`${selectedStage.title} 스테이지 정보`}
+            aria-label={`${selectedStage.title || getStageDisplayNumber(selectedStage)} 스테이지 정보`}
             data-story-operation-stage-info-scale="STV-MAP-034"
             data-story-operation-stage-info-background="STV-MAP-037"
             data-story-operation-stage-info-intro="STV-MAP-072"
@@ -12339,19 +12350,13 @@ export default function StoryReader() {
               {getStageDisplayNumber(selectedStage) ? (
                 <span>{getStageDisplayNumber(selectedStage)}</span>
               ) : null}
-              <StageInfoBestFitTitle text={selectedStage.title} />
-              {selectedStage.description &&
-              selectedStage.nodeKind === "story" ? (
+              <StageInfoBestFitTitle text={selectedStage.title} kind={selectedStage.nodeKind} />
+              {selectedStage.description ? (
                 <StoryStageDescriptionScroll
                   description={selectedStage.description}
+                  kind={selectedStage.nodeKind}
                   resetKey={selectedStage.id}
                 />
-              ) : selectedStage.description ? (
-                <p
-                  data-story-operation-stage-description-layout="battle-approximation-STV-MAP-060"
-                >
-                  {selectedStage.description}
-                </p>
               ) : null}
             </div>
 
@@ -12546,6 +12551,9 @@ export default function StoryReader() {
               type="matrix"
               values={STORY_SEPIA_COLOR_MATRIX}
             />
+          </filter>
+          <filter id="story-log-voice-tint" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values={`1 0 0 0 0  0 ${210 / 255} 0 0 0  0 0 ${41 / 255} 0 0  0 0 0 1 0`} />
           </filter>
         </defs>
       </svg>
@@ -13572,18 +13580,18 @@ export default function StoryReader() {
                         visualState.speakerNameHasTempSpace
                       }
                     >
-                      {renderUnityText(currentSpeaker.nameMarkup || currentSpeaker.name)}
+                      <CutsceneText
+                        value={currentSpeaker.nameMarkup || currentSpeaker.name}
+                        width={STORY_SPEAKER_TEXT_WIDTH}
+                        target="speaker"
+                      />
                       {visualState.speakerNameHasTempSpace ? " " : null}
                     </strong>
                   ) : null}
-                  <p className={styles.dialogueText}>
-                    {renderUnityText(
-                      visualState.dialogueText,
-                      restoredClosedTalkActive
-                        ? visibleDialogueLength
-                        : displayedCharacters,
-                    )}
-                  </p>
+                  <StoryDialogueText
+                    value={visualState.dialogueText}
+                    visible={restoredClosedTalkActive ? visibleDialogueLength : displayedCharacters}
+                  />
                   {showNextIndicator ? (
                     <Image
                       src={
@@ -13744,14 +13752,14 @@ export default function StoryReader() {
                 <span>←</span>
               )}
             </button>
-            <div className={styles.logStageTitle}>
-              <span>{selectedEpisode?.title ?? ""}</span>
-              <strong>
-                {selectedStage
-                  ? `${selectedStage.act}-${selectedStage.uiNumber} ${selectedStage.title}`
-                  : ""}
-              </strong>
-            </div>
+            {selectedStage?.title && (
+              <div className={styles.logStageTitle}>
+                <span>{selectedEpisode.title}</span>
+                <strong>
+                  {`${selectedStage.act}-${selectedStage.uiNumber} ${selectedStage.title}`}
+                </strong>
+              </div>
+            )}
             <div
               ref={logListRef}
               data-story-cutscene-hotkey-display-target="log-scroll"
@@ -13826,7 +13834,7 @@ export default function StoryReader() {
                           )}
                         </button>
                       ) : null}
-                      <span>{renderUnityText(entry.text)}</span>
+                      <CutsceneText value={entry.text} width={STORY_LOG_TEXT_WIDTH} target="log" />
                     </div>
                   );
                 })}

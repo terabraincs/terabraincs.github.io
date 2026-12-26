@@ -1,0 +1,520 @@
+{
+  "NKM_SHIP_A_COFFIN": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_coffin/SHIP_A_COFFIN/SHIP_A_COFFIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_a_coffin/UNIT_SD_SPINE_NKM_SHIP_A_COFFIN/UNIT_SD_SPINE_NKM_SHIP_A_COFFIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_GAMECHANGER": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_gamechanger/SHIP_A_GAMECHANGER/SHIP_A_GAMECHANGER",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_a_gamechanger/UNIT_SD_SPINE_NKM_SHIP_A_GAMECHANGER/UNIT_SD_SPINE_NKM_SHIP_A_GAMECHANGER",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_C_BALISADA": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_c_balisada/SHIP_C_BALISADA/SHIP_C_BALISADA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_c_balisada/UNIT_SD_SPINE_NKM_SHIP_C_BALISADA/UNIT_SD_SPINE_NKM_SHIP_C_BALISADA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_C_ARONDIGHT": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_c_arondight/SHIP_C_ARONDIGHT/SHIP_C_ARONDIGHT",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_c_arondight/UNIT_SD_SPINE_NKM_SHIP_C_ARONDIGHT/UNIT_SD_SPINE_NKM_SHIP_C_ARONDIGHT",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_NORMANDIE": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_normandie/SHIP_H_NORMANDIE/SHIP_H_NORMANDIE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_h_normandie/UNIT_SD_SPINE_NKM_SHIP_H_NORMANDIE/UNIT_SD_SPINE_NKM_SHIP_H_NORMANDIE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_ENTERPRISE": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_enterprise/NKM_SHIP_H_ENTERPRISE/NKM_SHIP_H_ENTERPRISE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_h_enterprise/UNIT_SD_SPINE_NKM_SHIP_H_ENTERPRISE/UNIT_SD_SPINE_NKM_SHIP_H_ENTERPRISE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_STELLA": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_stella/SHIP_X_STELLA/SHIP_X_STELLA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "sd": [
+      {
+        "modelId": "sd/ab_unit_sd_spine_nkm_ship_x_stella/UNIT_SD_SPINE_NKM_SHIP_X_STELLA/UNIT_SD_SPINE_NKM_SHIP_X_STELLA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_ABRAHAM": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_abraham/SHIP_X_ABRAHAM/SHIP_X_ABRAHAM",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_RAZANGRIFF": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_razangriff/SHIP_A_RAZANGRIFF/SHIP_A_RAZANGRIFF",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_BAYREN": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_bayren/SHIP_H_BAYREN/SHIP_H_BAYREN",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_GRAYSTATION": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_graystation/SHIP_A_GRAYSTATION/SHIP_A_GRAYSTATION",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_GLEIPNIR": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_gleipnir/SHIP_A_GLEIPNIR/SHIP_A_GLEIPNIR",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_GLEIPNIR_ARMOR": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_gleipnir_armor/SHIP_H_GLEIPNIR_ARMOR/SHIP_H_GLEIPNIR_ARMOR",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_GLEIPNIR_MISSILE": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_gleipnir_missile/SHIP_X_GLEIPNIR_MISSILE/SHIP_X_GLEIPNIR_MISSILE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_PATROL_VEHCLE_ALT": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_patrol_vehcle_alt/SHIP_PATROL_VEHCLE_ALT/SHIP_PATROL_VEHCLE_ALT",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_DOMINION": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_dominion/SHIP_A_DOMINION/SHIP_A_DOMINION",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_DOMINION_AIRCRAFT": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_dominion_aircraft/SHIP_X_DOMINION_AIRCRAFT/SHIP_X_DOMINION_AIRCRAFT",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_NEW_OHIO": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_new_ohio/SHIP_A_NEW_OHIO/SHIP_A_NEW_OHIO",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_C_NEW_OHIO_THERMAL": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_c_new_ohio_thermal/SHIP_C_NEW_OHIO_THERMAL/SHIP_C_NEW_OHIO_THERMAL",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_RAZANGRIFF_BIO": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_razangriff_bio/SHIP_X_RAZANGRIFF_BIO/SHIP_X_RAZANGRIFF_BIO",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_C_KAMI_ISUMI": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_c_kami_isumi/SHIP_C_KAMI_ISUMI/SHIP_C_KAMI_ISUMI",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_ETC_RUBBER_DUCK": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_etc_barricade_3/SHIP_ETC_BARRICADE_3/SHIP_ETC_BARRICADE_3",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_COFFIN_SIX": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_coffin_six/SHIP_X_COFFIN_SIX/SHIP_X_COFFIN_SIX",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_PATROL_VEHCLE_ESPR": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_patrol_vehcle_espr/SHIP_PATROL_VEHICLE_ESPR/SHIP_PATROL_VEHICLE_ESPR",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_C_ALBION": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_c_albion/NKM_SHIP_C_ALBION/NKM_SHIP_C_ALBION",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_BRIDGE": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_bridge/SHIP_A_BRIDGE/SHIP_A_BRIDGE",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_SCAVENGER": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_scavenger/SHIP_A_SCAVENGER/SHIP_A_SCAVENGER",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_ETC_PANDA": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_etc_panda/SHIP_ETC_PANDA/SHIP_ETC_PANDA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ],
+    "illustration": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_etc_panda/SHIP_ETC_PANDA/SHIP_ETC_PANDA",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0,
+          "flipX": true
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_ETC_DRAGON": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_etc_dragon/SHIP_ETC_DRAGON/SHIP_ETC_DRAGON",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_X_AHAB": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_x_ahab/NKM_SHIP_X_AHAB/NKM_SHIP_X_AHAB",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_LEVATEIN": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_levatein/SHIP_H_LEVATEIN/SHIP_H_LEVATEIN",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_A_DOMINION_QUAD": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_a_dominion_quad/SHIP_A_DOMINION_QUAD/SHIP_A_DOMINION_QUAD",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.20000000298023224
+        }
+      }
+    ]
+  },
+  "NKM_SHIP_H_TEMPEST": {
+    "combat": [
+      {
+        "modelId": "combat/ab_unit_game_spine_nkm_ship_h_tempest/SHIP_H_TEMPEST/SHIP_H_TEMPEST",
+        "initialState": {
+          "skin": "default",
+          "animation": "ASTAND",
+          "animationLoop": true,
+          "defaultMix": 0.0
+        }
+      }
+    ]
+  }
+}

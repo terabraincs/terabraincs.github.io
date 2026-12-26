@@ -13,7 +13,9 @@ import NextImage from "next/image";
 import AssetImage from "@/components/AssetImage";
 import { getSpineAnimationLabel, getSpineSkinLabel } from "@/lib/spineDisplayNames";
 import SpineNameSelect from "./SpineNameSelect";
+import SpinePartSettings from "./SpinePartSettings";
 import SpineZoomControl from "./SpineZoomControl";
+import { createSpinePartLayer, type SpinePartLayer } from "@/lib/spineParts";
 import SearchInput, { useSearchMatcher } from "./SearchInput";
 import { useCharacterSpineEffects } from "./useCharacterSpineEffects";
 import { characterSpineBodyDissolveTexture, createCharacterSpineDissolveBody } from "@/lib/characterSpineEffectRig";
@@ -150,7 +152,7 @@ function findDefaultAnimation(animationNames: string[]) {
   );
 }
 
-function getSpineBodyBounds(spine: SpineDisplay, runtime: RuntimeModules, animation: string): BodyBounds | null {
+function getSpineBodyBounds(spine: SpineDisplay, runtime: RuntimeModules, animation: string, visibleOnly = false): BodyBounds | null {
   const { Skeleton, AnimationState, AnimationStateData } = runtime.spineRuntime;
   const skeleton = new Skeleton(spine.skeleton.data);
   skeleton.scaleX = spine.skeleton.scaleX;
@@ -163,6 +165,9 @@ function getSpineBodyBounds(spine: SpineDisplay, runtime: RuntimeModules, animat
     state.apply(skeleton);
   }
   skeleton.updateWorldTransform();
+  // A ship can have transparent projectiles far above its idle hull.
+  // This is only the measuring skeleton. The playback skeleton keeps every slot.
+  if (visibleOnly) skeleton.drawOrder = skeleton.drawOrder.filter(slot => slot.color.a > 0);
   // The 3.7 JSON loader leaves sprite offsets zeroed. Pixi renders the
   // sprites at their authored size, so include their actual corners in fit.
   for (const slot of skeleton.drawOrder) {
@@ -253,6 +258,8 @@ export default function SpineViewer({
   modelSelector,
   characterUnitStrId,
   characterSkinId = 0,
+  shipStage,
+  fitAnimation,
   costumeSelection,
   initialState,
   sdPlayback,
@@ -271,6 +278,8 @@ export default function SpineViewer({
   modelSelector?: ReactNode;
   characterUnitStrId?: string;
   characterSkinId?: number;
+  shipStage?: number;
+  fitAnimation?: string;
   costumeSelection?: {
     value: string;
     options: { value: string; label: string; originalName?: string | null; disabled?: boolean }[];
@@ -289,7 +298,9 @@ export default function SpineViewer({
 } = {}) {
   const isEmbedded = embeddedModel !== undefined;
   const canvasHostRef = useRef<HTMLDivElement>(null);
+  const stageFrameRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const manualViewRef = useRef(false);
   const runtimeRef = useRef<RuntimeModules | null>(null);
   const appRef = useRef<PixiApplication | null>(null);
   const spineRef = useRef<SpineDisplay | null>(null);
@@ -315,7 +326,8 @@ export default function SpineViewer({
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedModelId, setSelectedModelId] = useState("");
-  const [loadedModelId, setLoadedModelId] = useState("");
+  const [loadedModel, setLoadedModel] = useState<{ id: string; parts?: SpinePartLayer }>();
+  const loadedModelId = loadedModel?.id ?? "";
   const [fittedModelId, setFittedModelId] = useState("");
   const [cardImage, setCardImage] = useState<{ modelId: string; url: string }>();
   const [rendererReady, setRendererReady] = useState(false);
@@ -329,6 +341,7 @@ export default function SpineViewer({
   const [skins, setSkins] = useState<string[]>([]);
   const [selectedAnimation, setSelectedAnimation] = useState("");
   const [repeatAnimation, setRepeatAnimation] = useState(true);
+  const [clipFinished, setClipFinished] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
   const [actionRevision, setActionRevision] = useState(0);
   const [selectedSkin, setSelectedSkin] = useState("");
@@ -337,11 +350,12 @@ export default function SpineViewer({
   const [zoom, setZoom] = useState(1);
   const [background, setBackground] = useState<BackgroundId>(initialState?.background ?? "grid");
   const [backgroundEnabled, setBackgroundEnabled] = useState(true);
-  const [backgroundLoadState, setBackgroundLoadState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [backgroundResult, setBackgroundResult] = useState<"idle" | "loading" | "error" | SpinePartLayer[]>("idle");
+  const backgroundLoadState = Array.isArray(backgroundResult) ? "ready" : backgroundResult;
   const loadImage = useCallback((url: string, signal: AbortSignal) => loadSpinePreviewImage(url, signal, download), [download]);
   const visualLinkRef = useRef(new CharacterSpineVisualLink());
   const primaryEffects = useCharacterSpineEffects({ unitStrId: characterUnitStrId,
-    skinId: characterSkinId, modelBundle: embeddedModel?.bundle,
+    skinId: characterSkinId, shipStage, modelBundle: embeddedModel?.bundle,
     modelId: embeddedModel && embeddedModel.id !== loadedModelId ? "" : loadedModelId,
     actionId: selectedAction, actionRevision, appRef, spineRef,
     playing: isPlaying, speed, background, visualLinkRef, visualLinkRole: "primary",
@@ -464,7 +478,7 @@ export default function SpineViewer({
 
     // The current combat pose can contain Spine attachments for beams and
     // flashes. Fit combat models to their initial body pose.
-    let bounds = characterUnitStrId ? bodyBoundsRef.current : null;
+    let bounds = bodyBoundsRef.current;
     if (!bounds) {
       spine.scale.set(1);
       spine.position.set(0, 0);
@@ -489,6 +503,7 @@ export default function SpineViewer({
     const centerX = (left + right) / 2;
     const centerY = (top + bottom) / 2;
 
+    manualViewRef.current = false;
     spine.scale.set(nextZoom);
     spine.position.set(
       app.screen.width / 2 - centerX * nextZoom,
@@ -511,6 +526,7 @@ export default function SpineViewer({
         return;
       }
 
+      manualViewRef.current = true;
       const clampedZoom = Math.min(Math.max(nextZoom, MIN_ZOOM), MAX_ZOOM);
       const rect = stage.getBoundingClientRect();
       const pointX = clientX === undefined ? rect.width / 2 : clientX - rect.left;
@@ -559,12 +575,13 @@ export default function SpineViewer({
     fitModel();
 
     if (playingRef.current && !sdPlaybackRef.current) {
-      const animationName = spine.state.getCurrent(0)?.animation.name;
+      const track = spine.state.getCurrent(0);
+      const animationName = track?.animation.name;
 
       if (animationName) {
         spine.state.clearTrack(0);
         spine.skeleton.setToSetupPose();
-        spine.state.setAnimation(0, animationName, true);
+        spine.state.setAnimation(0, animationName, track.loop);
         spine.update(0);
       }
     }
@@ -590,7 +607,7 @@ export default function SpineViewer({
       window.clearTimeout(fitTimer);
       cancelAnimationFrame(fitFrame);
     };
-  }, [finishInitialFit, loadedModelId]);
+  }, [finishInitialFit, loadedModelId, initialState]);
 
   useEffect(() => {
     if (isEmbedded) {
@@ -707,15 +724,31 @@ export default function SpineViewer({
     }
 
     const renderer = app.renderer;
+    let { width, height } = app.screen;
     const handleResize = () => {
-      if (spineRef.current) {
+      const spine = spineRef.current;
+      if (spine && manualViewRef.current) {
+        // Keep the user's point of interest centred when the panel opens.
+        spine.x += (app.screen.width - width) / 2;
+        spine.y += (app.screen.height - height) / 2;
+      } else if (spine) {
         fitModel();
       }
+      ({ width, height } = app.screen);
     };
 
     renderer.on("resize", handleResize);
+    // Pixi's resizeTo listens for window resizes only. The panel can resize
+    // the canvas independently, including inside the fullscreen frame.
+    const host = canvasHostRef.current;
+    const observer = new ResizeObserver(() => {
+      if (host?.clientWidth && host.clientHeight &&
+          (host.clientWidth !== app.screen.width || host.clientHeight !== app.screen.height)) app.resize();
+    });
+    if (host) observer.observe(host);
 
     return () => {
+      observer.disconnect();
       renderer.off("resize", handleResize);
     };
   }, [fitModel, rendererReady]);
@@ -737,13 +770,14 @@ export default function SpineViewer({
     const sequence = loadSequenceRef.current + 1;
     loadSequenceRef.current = sequence;
     disposeCurrentModel();
-    setLoadedModelId("");
+    setLoadedModel(undefined);
     setFittedModelId("");
     setCardImage(undefined);
     setAnimations([]);
     setSkins([]);
     setSelectedAnimation("");
     setSelectedAction("");
+    setClipFinished(false);
     setSelectedSkin("");
     setLoadState("loading");
     const modelDisplayName = isEmbedded
@@ -771,7 +805,7 @@ export default function SpineViewer({
 
           setZoom(1);
           setCardImage({ modelId: selectedModel.id, url });
-          setLoadedModelId(selectedModel.id);
+          setLoadedModel({ id: selectedModel.id });
           setLoadState("ready");
           setLoadMessage(
             isEmbedded
@@ -854,12 +888,22 @@ export default function SpineViewer({
           });
           sdPlaybackRef.current.initialize();
         } else if (defaultAnimation) {
+          if (initialState?.animationLoop === false) {
+            setIsPlaying(true);
+            spine.state.addListener({
+              complete(entry) {
+                if (!entry.loop && spine === spineRef.current && spine.alpha && entry === spine.state.getCurrent(0)) {
+                  setClipFinished(true);
+                }
+              },
+            });
+          }
           spine.state.setAnimation(0, defaultAnimation, initialState?.animationLoop ?? true);
         }
 
-        if (characterUnitStrId) {
-          bodyPoseAnimationRef.current = defaultAnimation;
-          bodyBoundsRef.current = getSpineBodyBounds(spine, runtime, defaultAnimation);
+        if (characterUnitStrId || fitAnimation) {
+          bodyPoseAnimationRef.current = fitAnimation ?? defaultAnimation;
+          bodyBoundsRef.current = getSpineBodyBounds(spine, runtime, bodyPoseAnimationRef.current, Boolean(fitAnimation));
         }
 
         app.stage.addChild(spine);
@@ -872,7 +916,7 @@ export default function SpineViewer({
         setSelectedAnimation(defaultAnimation);
         setRepeatAnimation(initialState?.animationLoop ?? true);
         setSelectedSkin(defaultSkin);
-        setLoadedModelId(selectedModel.id);
+        setLoadedModel({ id: selectedModel.id, parts: createSpinePartLayer(spine, selectedModel.id) });
         setLoadState("ready");
         setLoadMessage(
           `${modelDisplayName} · 애니메이션 ${animationNames.length}개 · 스킨 ${skinNames.length}개`,
@@ -904,7 +948,7 @@ export default function SpineViewer({
       controller.abort();
       if (cardObjectUrl) URL.revokeObjectURL(cardObjectUrl);
     };
-  }, [characterUnitStrId, disposeCurrentModel, download, fitModel, initialState, isEmbedded, rendererReady, selectedModel, sdPlayback]);
+  }, [characterUnitStrId, disposeCurrentModel, download, fitAnimation, fitModel, initialState, isEmbedded, rendererReady, selectedModel, sdPlayback]);
 
   useEffect(() => {
     const app = appRef.current, spine = spineRef.current;
@@ -935,7 +979,7 @@ export default function SpineViewer({
     const primary = spineRef.current;
     if (!backgroundLayers?.length || loadState !== "ready"
       || loadedModelId !== selectedModel?.id || !runtime || !app || !primary) {
-      setBackgroundLoadState("idle");
+      setBackgroundResult("idle");
       return;
     }
 
@@ -946,7 +990,7 @@ export default function SpineViewer({
     primary.autoUpdate = false;
     backgroundClockSpineRef.current = primary;
     let disposed = false;
-    setBackgroundLoadState("loading");
+    setBackgroundResult("loading");
     layerRoot.visible = false;
     app.stage.addChildAt(layerRoot, app.stage.getChildIndex(primary));
 
@@ -1053,12 +1097,14 @@ export default function SpineViewer({
         if (controller.signal.aborted) return;
       }
       syncBackground();
-      setBackgroundLoadState("ready");
+      setBackgroundResult(resources.map(({ spine }, index) => createSpinePartLayer(
+        spine, backgroundLayers[index].model.id, resources.length === 1 ? "배경" : "배경 " + (index + 1),
+      )));
     })().catch((error: unknown) => {
       if (controller.signal.aborted) return;
       console.info("[Standing background]", error);
       cleanup();
-      setBackgroundLoadState("error");
+      setBackgroundResult("error");
     });
 
     return cleanup;
@@ -1081,6 +1127,7 @@ export default function SpineViewer({
 
   function changeAnimation(animationName: string, repeat = repeatAnimation) {
     cancelPendingActionRequest();
+    setClipFinished(false);
     setSelectedAction("");
     setSelectedAnimation(animationName);
 
@@ -1089,7 +1136,7 @@ export default function SpineViewer({
       spineRef.current.autoUpdate = !sdPlaybackRef.current && backgroundClockSpineRef.current !== spineRef.current;
       spineRef.current.state.timeScale = sdPlaybackRef.current ? 1 : speed;
       if (sdPlaybackRef.current) sdPlaybackRef.current.playString(animationName, repeat);
-      else spineRef.current.state.setAnimation(0, animationName, true);
+      else spineRef.current.state.setAnimation(0, animationName, repeat);
       setIsPlaying(true);
     }
   }
@@ -1104,6 +1151,31 @@ export default function SpineViewer({
     setActionRevision(revision => revision + 1);
     setIsPlaying(true);
   }, []);
+
+  useEffect(() => {
+    if (!actionRequest || actionRequest.actionId !== "cutin" || actionRequest === lastActionRequestRef.current
+      || !initialState?.animation || !spineRef.current || !loadedModelId
+      || fittedModelId !== loadedModelId || loadState !== "ready") return;
+    lastActionRequestRef.current = actionRequest;
+    spineRef.current.state.setAnimation(0, initialState.animation, initialState.animationLoop ?? true);
+    setSelectedAnimation(initialState.animation);
+    setClipFinished(false);
+    setIsPlaying(true);
+    onActionRequestHandled?.(actionRequest.revision);
+  }, [actionRequest, initialState, fittedModelId, loadedModelId, loadState, onActionRequestHandled]);
+
+  useEffect(() => {
+    if (shipStage === undefined || !selectedAction || !effects.actions.length
+      || effects.actions.some(action => action.id === selectedAction)) return;
+    // An upgrade may replace the selected skill with another source state.
+    // Drop the stale action without re-downloading the model.
+    const idle = initialState?.animation;
+    if (!spineRef.current || !idle) return;
+    spineRef.current.autoUpdate = true;
+    spineRef.current.state.setAnimation(0, idle, true);
+    setSelectedAnimation(idle);
+    setSelectedAction("");
+  }, [shipStage, selectedAction, effects.actions, initialState]);
 
   useEffect(() => {
     if (!actionRequest || actionRequest === lastActionRequestRef.current
@@ -1136,11 +1208,12 @@ export default function SpineViewer({
     if (spineRef.current && skinName) {
       spineRef.current.skeleton.setSkinByName(skinName);
       spineRef.current.skeleton.setSlotsToSetupPose();
+      setLoadedModel({ id: loadedModelId, parts: createSpinePartLayer(spineRef.current, loadedModelId) });
       if (sdPlaybackRef.current) {
         spineRef.current.state.apply(spineRef.current.skeleton);
         sdPlaybackRef.current.refreshMesh();
-      } else if (characterUnitStrId && runtimeRef.current) {
-        bodyBoundsRef.current = getSpineBodyBounds(spineRef.current, runtimeRef.current, bodyPoseAnimationRef.current);
+      } else if ((characterUnitStrId || fitAnimation) && runtimeRef.current) {
+        bodyBoundsRef.current = getSpineBodyBounds(spineRef.current, runtimeRef.current, bodyPoseAnimationRef.current, Boolean(fitAnimation));
       }
     }
   }
@@ -1160,6 +1233,7 @@ export default function SpineViewer({
 
   function showSetupPose() {
     cancelPendingActionRequest();
+    setClipFinished(false);
     setSelectedAnimation("");
     setSelectedAction("");
     const spine = spineRef.current;
@@ -1193,6 +1267,7 @@ export default function SpineViewer({
 
     const deltaX = event.clientX - dragRef.current.x;
     const deltaY = event.clientY - dragRef.current.y;
+    manualViewRef.current = true;
     dragRef.current = { active: true, x: event.clientX, y: event.clientY };
     spine.position.set(spine.position.x + deltaX, spine.position.y + deltaY);
   }
@@ -1202,7 +1277,7 @@ export default function SpineViewer({
   }
 
   async function toggleFullscreen() {
-    const stage = stageRef.current;
+    const stage = stageFrameRef.current;
 
     if (!stage) {
       return;
@@ -1216,6 +1291,9 @@ export default function SpineViewer({
     await stage.requestFullscreen();
   }
 
+  // A completed cut-in can be replayed, but it should not leave the next
+  // standing pose paused. Only the pause button changes that preference.
+  const playingClip = isPlaying && !clipFinished;
   const controlsDisabled =
     loadState !== "ready" || selectedModel?.kind === "image";
   const baseSkeletonSkin = initialState?.skin && skins.includes(initialState.skin)
@@ -1505,24 +1583,15 @@ export default function SpineViewer({
         aria-label={ariaLabel ?? (isEmbedded ? "사원 모델 미리보기 화면" : "게임 자산 미리보기 화면")}
       >
         <div className={styles.stageToolbar}>
-          <div className={styles.modelSelection}>
-            {modelControls}
-            <div className={styles.modelTitle}>
-              {!isEmbedded ? (
-                <span>{selectedCategoryLabel ?? "MODEL PREVIEW"}</span>
-              ) : null}
-              <strong>
-                {isEmbedded
-                  ? selectedModel?.displayName?.replace(/ · (?:인게임|SD|스탠딩|컷인)(?: \([^)]+\))?$/u, "") ?? "모델 미리보기"
-                  : selectedModel
-                    ? getModelDisplayName(selectedModel)
-                    : "모델을 선택하세요"}
-              </strong>
+          {modelControls && (
+            <div className={styles.modelSelection} role="group" aria-label="스파인 종류">
+              {modelControls}
             </div>
-          </div>
+          )}
+          {!isEmbedded && <span className={styles.modelCategory}>{selectedCategoryLabel ?? "MODEL PREVIEW"}</span>}
           <div className={styles.toolbarButtons}>
             {characterUnitStrId ? (
-              <>
+              <div className={styles.toolbarGroup} role="group" aria-label="이펙트">
                 <button type="button" aria-pressed={effects.enabled}
                   data-active={effects.enabled} data-testid="spine-effects-toggle"
                   disabled={controlsDisabled || !selectedAction} onClick={() => effects.setEnabled(!effects.enabled)}>
@@ -1533,7 +1602,7 @@ export default function SpineViewer({
                   disabled={controlsDisabled || !selectedAction} onClick={() => effects.setHitEnabled(!effects.hitEnabled)}>
                   피격 이펙트 {effects.hitEnabled ? "ON" : "OFF"}
                 </button>
-              </>
+              </div>
             ) : null}
             {backgroundLayers?.length ? (
               <button type="button" aria-pressed={backgroundEnabled}
@@ -1543,82 +1612,93 @@ export default function SpineViewer({
                 배경 {backgroundEnabled ? "ON" : "OFF"}
               </button>
             ) : null}
-            <button
-              type="button"
-              disabled={controlsDisabled}
-              onClick={() => zoomAroundPoint(zoom / 1.15)}
-              aria-label="축소"
-            >
-              −
-            </button>
-            <SpineZoomControl
-              key={loadedModelId}
-              zoom={zoom}
-              disabled={controlsDisabled}
-              minZoom={MIN_ZOOM}
-              maxZoom={MAX_ZOOM}
-              onChange={zoomAroundPoint}
-            />
-            <button
-              type="button"
-              disabled={controlsDisabled}
-              onClick={() => zoomAroundPoint(zoom * 1.15)}
-              aria-label="확대"
-            >
-              +
-            </button>
-            <button type="button" disabled={controlsDisabled} onClick={fitModel}>
-              화면 맞춤
-            </button>
-            <button type="button" onClick={toggleFullscreen}>
-              전체 화면
-            </button>
+            <div className={`${styles.toolbarGroup} ${styles.zoomGroup}`} role="group" aria-label="확대 배율">
+              <button type="button" disabled={controlsDisabled}
+                onClick={() => zoomAroundPoint(zoom / 1.15)} aria-label="축소">
+                −
+              </button>
+              <SpineZoomControl
+                key={loadedModelId}
+                zoom={zoom}
+                disabled={controlsDisabled}
+                minZoom={MIN_ZOOM}
+                maxZoom={MAX_ZOOM}
+                onChange={zoomAroundPoint}
+              />
+              <button type="button" disabled={controlsDisabled}
+                onClick={() => zoomAroundPoint(zoom * 1.15)} aria-label="확대">
+                +
+              </button>
+            </div>
+            <div className={styles.toolbarGroup} role="group" aria-label="화면 표시">
+              <button type="button" disabled={controlsDisabled} onClick={fitModel}>
+                화면 맞춤
+              </button>
+              <button type="button" onClick={toggleFullscreen}>
+                전체 화면
+              </button>
+            </div>
           </div>
         </div>
 
-        <div
-          ref={stageRef}
-          className={styles.stage}
-          data-background={background}
-          data-testid="spine-stage"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={stopDragging}
-          onPointerCancel={stopDragging}
-          onPointerLeave={stopDragging}
-        >
-          <div ref={canvasHostRef} className={styles.canvasHost} />
+        <div className={styles.stageFrame} ref={stageFrameRef}>
+          <div
+            ref={stageRef}
+            className={styles.stage}
+            data-background={background}
+            data-testid="spine-stage"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={stopDragging}
+            onPointerCancel={stopDragging}
+            onPointerLeave={stopDragging}
+          >
+            <div ref={canvasHostRef} className={styles.canvasHost} />
 
-          {selectedModel?.kind === "image" && loadState === "ready" && cardImage?.modelId === selectedModel.id ? (
-            <NextImage
-              src={cardImage.url}
-              alt={`${getModelDisplayName(selectedModel)} 카드 일러스트`}
-              fill
-              sizes="(max-width: 820px) 100vw, 70vw"
-              className={styles.staticImagePreview}
-              loading="eager"
-            />
-          ) : null}
+            {clipFinished && (
+              <button type="button" className={styles.replayClip}
+                onPointerDown={event => event.stopPropagation()}
+                onClick={() => changeAnimation(selectedAnimation)}>
+                다시 재생
+              </button>
+            )}
 
-          {loadState !== "ready" ? (
-            <div className={styles.stageMessage} data-state={loadState}>
-              {loadState === "loading" ? <span className={styles.spinner} /> : null}
-              <strong>
-                {loadState === "error"
-                  ? "모델 로딩 실패"
-                  : isEmbedded
-                    ? "모델 미리보기"
-                    : "SPINE VIEWER"}
-              </strong>
-              <p>{loadMessage}</p>
+            {selectedModel?.kind === "image" && loadState === "ready" && cardImage?.modelId === selectedModel.id ? (
+              <NextImage
+                src={cardImage.url}
+                alt={`${getModelDisplayName(selectedModel)} 카드 일러스트`}
+                fill
+                sizes="(max-width: 820px) 100vw, 70vw"
+                className={styles.staticImagePreview}
+                loading="eager"
+              />
+            ) : null}
+
+            {loadState !== "ready" ? (
+              <div className={styles.stageMessage} data-state={loadState}>
+                {loadState === "loading" ? <span className={styles.spinner} /> : null}
+                <strong>
+                  {loadState === "error"
+                    ? "모델 로딩 실패"
+                    : isEmbedded
+                      ? "모델 미리보기"
+                      : "SPINE VIEWER"}
+                </strong>
+                <p>{loadMessage}</p>
+              </div>
+            ) : null}
+
+            <div className={styles.stageHint}>
+              {selectedModel?.kind === "image"
+                ? "정적 PNG 미리보기"
+                : "드래그 이동 · 휠 확대/축소"}
             </div>
-          ) : null}
-
-          <div className={styles.stageHint}>
-            {selectedModel?.kind === "image"
-              ? "정적 PNG 미리보기"
-              : "드래그 이동 · 휠 확대/축소"}
           </div>
+          <SpinePartSettings
+            primary={controlsDisabled || loadedModelId !== selectedModel?.id ? undefined : loadedModel?.parts}
+            companion={companion.parts}
+            backgrounds={Array.isArray(backgroundResult) ? backgroundResult : undefined}
+          />
         </div>
 
         {!isEmbedded ? (
@@ -1639,16 +1719,16 @@ export default function SpineViewer({
             <button
               type="button"
               className={styles.playbackToggle}
-              aria-label={isPlaying ? "일시정지" : "재생"}
-              title={isPlaying ? "일시정지" : "재생"}
+              aria-label={playingClip ? "일시정지" : "재생"}
+              title={playingClip ? "일시정지" : "재생"}
               disabled={controlsDisabled}
-              onClick={() => setIsPlaying((current) => !current)}
+              onClick={() => clipFinished ? changeAnimation(selectedAnimation) : setIsPlaying((current) => !current)}
               data-testid="spine-play-toggle"
             >
               <AssetImage
-                src={isPlaying ? "/ui/AB_UI_COLLECTION_ICON_PAUSE.png" : "/ui/AB_UI_COLLECTION_ICON_PLAY.png"}
+                src={playingClip ? "/ui/AB_UI_COLLECTION_ICON_PAUSE.png" : "/ui/AB_UI_COLLECTION_ICON_PLAY.png"}
                 alt=""
-                width={isPlaying ? 22 : 20}
+                width={playingClip ? 22 : 20}
                 height={22}
               />
             </button>
@@ -1669,6 +1749,7 @@ export default function SpineViewer({
           <SpineNameSelect
             key={`${loadedModelId}:animations`}
             label="애니메이션"
+            className={styles.animationSelector}
             fitContent
             value={selectedAnimation}
             onChange={changeAnimation}
@@ -1690,18 +1771,6 @@ export default function SpineViewer({
               emptyLabel={effects.loading ? "불러오는 중" : effects.actions.length ? "선택 안 함" : "없음"}
               testId="spine-action-select" />
           ) : null}
-
-          <SpineNameSelect
-            key={`${loadedModelId}:skins`}
-            label="스킨"
-            className={styles.skinSelector}
-            fitContent={Boolean(costumeSelection && costumeSelection.options.length > 1)}
-            value={skinValue}
-            onChange={changeSkinSelection}
-            disabled={!costumeSelection && controlsDisabled}
-            testId="spine-skin-select"
-            options={skinOptions}
-          />
 
           {modelSelector}
 
@@ -1733,6 +1802,18 @@ export default function SpineViewer({
               ))}
             </select>
           </label>
+
+          <SpineNameSelect
+            key={`${loadedModelId}:skins`}
+            label="스킨"
+            className={styles.skinSelector}
+            fitContent={Boolean(costumeSelection && costumeSelection.options.length > 1)}
+            value={skinValue}
+            onChange={changeSkinSelection}
+            disabled={!costumeSelection && controlsDisabled}
+            testId="spine-skin-select"
+            options={skinOptions}
+          />
         </div>
 
         {characterUnitStrId && effects.status && (selectedAction || effects.loading || effects.loadError) ? (

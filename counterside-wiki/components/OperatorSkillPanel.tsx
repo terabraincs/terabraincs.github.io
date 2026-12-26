@@ -1,5 +1,7 @@
 "use client";
 
+import { CharacterSkillMotionButton } from "./CharacterSkillPlayback";
+
 import { useState } from "react";
 import Image from "@/components/AssetImage";
 import DetailSection from "@/components/DetailSection";
@@ -66,13 +68,15 @@ export default function OperatorSkillPanel({
           className="mt-5"
           icon={
             skill.iconPath ? (
-              <Image
-                src={skill.iconPath}
-                alt=""
-                width={88}
-                height={88}
-                className="h-[88px] w-[88px] object-contain"
-              />
+              <CharacterSkillMotionButton actionId="cutin" skillName={skill.name}>
+                <Image
+                  src={skill.iconPath}
+                  alt=""
+                  width={88}
+                  height={88}
+                  className="h-[88px] w-[88px] object-contain"
+                />
+              </CharacterSkillMotionButton>
             ) : null
           }
         >

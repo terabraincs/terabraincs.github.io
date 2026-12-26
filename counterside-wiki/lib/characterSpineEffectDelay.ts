@@ -5,6 +5,8 @@ export interface CharacterFxDelaySequence {
   readonly target: string;
   /** The single player call bound to the source NKC_FX_EVENT for type 8. */
   readonly restartMode?: "activate" | "if-stopped";
+  /** Ordered Restart() listeners on a single NKC_FX_EVENT. */
+  readonly restartTargets?: readonly string[];
 }
 export interface CharacterFxDelaySource {
   readonly duration: number;
@@ -57,7 +59,11 @@ export class CharacterSpineEffectDelay {
       if (typeof entry.enabled !== 'boolean' || ![0, 1, 3, 4, 5, 6, 7, 8].includes(entry.type)
         || ((entry.type === 6 || entry.type === 7) && !targets.worldParent)
         || ((entry.type === 3 || entry.type === 8) && !targets.restart) || (entry.type === 4 && !targets.play)
-        || (entry.type === 8 && entry.restartMode !== 'activate' && entry.restartMode !== 'if-stopped')
+        || (entry.restartTargets !== undefined
+          ? entry.type !== 8 || entry.restartMode !== undefined || !Array.isArray(entry.restartTargets)
+            || !entry.restartTargets.length || entry.restartTargets.some((path: unknown) =>
+              typeof path !== 'string' || !path.startsWith(entry.target + '/') || typeof targets.isActive(path) !== 'boolean')
+          : entry.type === 8 && entry.restartMode !== 'activate' && entry.restartMode !== 'if-stopped')
         || (entry.type === 5 && !targets.stop) || !Number.isFinite(entry.start)
         || typeof entry.target !== 'string' || !entry.target || typeof targets.isActive(entry.target) !== 'boolean')
         throw new Error('Unaudited delay action or unresolved original GameObject binding');
@@ -193,7 +199,10 @@ export class CharacterSpineEffectDelay {
     for (let index = 0; index < this.pending.length; index++) {
       const entry = this.source.sequence[this.pending[index]];
       if (!entry.enabled || entry.start > this.playbackTime) return;
-      if (entry.type === 8) {
+      if (entry.type === 8 && entry.restartTargets) {
+        // One UnityEvent invokes all listeners before the queue advances.
+        for (const path of entry.restartTargets) this.targets.restart!(path);
+      } else if (entry.type === 8) {
         if (entry.restartMode === 'activate') this.targets.setActive(entry.target, true);
         this.targets.restart!(entry.target, entry.restartMode === 'if-stopped');
       } else if (entry.type === 3) this.targets.restart!(entry.target);

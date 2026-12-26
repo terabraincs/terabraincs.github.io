@@ -17,19 +17,8 @@
   min-height: 400px;
 }
 
-.embeddedLayout .toolbarButtons {
-  flex-wrap: wrap;
-  overflow-x: visible;
-}
-
 .embeddedLayout .stageMessage {
   width: min(100%, 440px);
-}
-
-.embeddedLayout .stage:fullscreen {
-  width: 100vw;
-  height: 100dvh;
-  min-height: 0;
 }
 
 .compactLayout .viewerPanel {
@@ -39,10 +28,6 @@
 .compactLayout .stage {
   height: clamp(400px, 60dvh, 720px);
   min-height: 400px;
-}
-
-.compactLayout .modelSelection {
-  display: none;
 }
 
 .compactLayout .stageToolbar {
@@ -440,15 +425,13 @@
 .viewerPanel {
   min-width: 0;
   padding: 12px;
-}
-
-.embeddedLayout .viewerPanel {
   container: spine-controls / inline-size;
 }
 
 .stageToolbar {
   display: flex;
   min-height: 56px;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -457,20 +440,11 @@
 
 .modelSelection {
   display: flex;
-  min-width: 0;
-  max-width: 100%;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.modelTitle {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-}
-
-.modelTitle span {
+.modelCategory {
   color: #ff6b76;
   font-size: 0.65rem;
   font-weight: 800;
@@ -478,18 +452,15 @@
   text-transform: uppercase;
 }
 
-.modelTitle strong {
-  overflow: hidden;
-  color: #fff;
-  font-size: 0.9rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.toolbarButtons {
+.toolbarButtons,
+.toolbarGroup {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.toolbarGroup {
+  flex: none;
 }
 
 .toolbarButtons button,
@@ -555,7 +526,41 @@
   appearance: none;
 }
 
+.stageFrame {
+  --parts-height: clamp(286px, 43dvh, 386px);
+  --parts-clearance: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  container: spine-frame / inline-size;
+}
+
+/* Keep the active settings list above the floating contents button. */
+.embeddedLayout:not(.compactLayout) .stageFrame {
+  --parts-clearance: max(76px, calc(env(safe-area-inset-bottom) + 56px));
+}
+
+@container spine-frame (width < 660px) {
+  .stageFrame:not(:fullscreen):has([data-spine-parts-panel]) .stage {
+    height: clamp(196px, 100dvh - var(--parts-height) - var(--parts-clearance) - 16px, 520px);
+    min-height: 0;
+  }
+}
+
+.stageFrame:fullscreen {
+  width: 100vw;
+  height: 100dvh;
+}
+
+.stageFrame:fullscreen .stage {
+  height: auto;
+  min-height: 0;
+}
+
 .stage {
+  grid-area: 1 / 1;
+  min-width: 0;
   position: relative;
   height: clamp(500px, 68vh, 820px);
   overflow: hidden;
@@ -623,6 +628,26 @@
 
 .canvasHost canvas {
   display: block;
+}
+
+.replayClip {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+  background: #10131aeb;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.replayClip:is(:hover, :focus-visible) {
+  border-color: white;
+  background: #343844;
 }
 
 .staticImagePreview {
@@ -705,7 +730,7 @@
 
 .controlGrid {
   display: grid;
-  grid-template-columns: max-content minmax(0, max-content) var(--action-track,) var(--skin-track, 110px) var(--model-track,) 120px max-content;
+  grid-template-columns: max-content minmax(0, max-content) var(--action-track,) var(--model-track,) 120px max-content var(--skin-track, 110px);
   gap: 12px;
   padding-top: 12px;
 }
@@ -825,14 +850,6 @@
   .viewerLayout {
     grid-template-columns: 300px minmax(0, 1fr);
   }
-
-  .controlGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .controlGrid .skinSelector {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 820px) {
@@ -845,16 +862,6 @@
     max-height: 360px;
   }
 
-  .stageToolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .toolbarButtons {
-    width: 100%;
-    overflow-x: auto;
-  }
-
   .stage {
     height: min(64vh, 620px);
     min-height: 460px;
@@ -864,14 +871,6 @@
 @media (max-width: 560px) {
   .viewerPanel {
     padding: 8px;
-  }
-
-  .controlGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .viewerLayout:not(.embeddedLayout) .playbackButtons button {
-    flex: 1;
   }
 
   .statusBar {
@@ -894,8 +893,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .controlGrid > div {
+    width: 100%;
+  }
+
+  /* Keep speed and background paired after the optional action/model selectors. */
   .playbackButtons,
-  .skinSelector {
+  .skinSelector,
+  .controlGrid[data-has-action="false"][data-has-model="false"] .animationSelector,
+  .controlGrid[data-has-action="true"][data-has-model="true"] .animationSelector {
     grid-column: 1 / -1;
   }
 
@@ -908,6 +914,44 @@
   .playbackButtons > label {
     display: flex;
     grid-column: 1 / -1;
+  }
+}
+
+@container spine-controls (max-width: 780px) {
+  .stageToolbar,
+  .toolbarButtons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .stageToolbar {
+    padding-inline: 0;
+  }
+
+  .modelSelection,
+  .toolbarGroup {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .modelSelection button,
+  .toolbarButtons button {
+    min-height: 38px;
+    padding-inline: 3px;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, 4.2cqw, 0.875rem);
+  }
+
+  .zoomGroup {
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+  }
+
+  .zoomInput {
+    justify-content: center;
+    height: 38px;
   }
 }
 

@@ -27,6 +27,13 @@ export async function loadCharacterSpineEffectTexture(url: URL, signal: AbortSig
   const effectPath = path.startsWith("/spine/effects/");
   if (!effectPath && !path.startsWith("/spine/fx/")) return;
   signal.throwIfAborted();
+  // Additional ship-only textures are content addressed. The shared employee
+  // archive index can stay unchanged and still serve all reused textures.
+  if (/^\/spine\/effects\/prefabs\/unit-prefabs\/ship\/textures\/[a-f0-9]{64}\.png$/u.test(path)) {
+    const response = await (download ?? fetch)(cloudflareAssetUrl(path), { signal });
+    if (!response.ok) throw new Error(`Ship texture HTTP ${response.status}: ${path}`);
+    return response.blob();
+  }
   const index = await loadCloudflareIndex<EffectAssetIndex>(effectsIndexPath, download);
   signal.throwIfAborted();
   if (index.format !== "zip-store-and-json") throw new Error("Unsupported character effect asset index");

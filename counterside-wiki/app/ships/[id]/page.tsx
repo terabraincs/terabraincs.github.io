@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import Image from "@/components/AssetImage";
 import PageBackLink from "@/components/PageBackLink";
 import { notFound } from "next/navigation";
+import CharacterSpineViewer from "@/components/CharacterSpineViewer";
+import { CharacterSkillPlaybackProvider } from "@/components/CharacterSkillPlayback";
 import ShipSkillPanel from "@/components/ShipSkillPanel";
 import ShipStatsPanel from "@/components/ShipStatsPanel";
 import RarityIcon from "@/components/RarityIcon";
 import SitePage from "@/components/SitePage";
+import { getShipSpineModels } from "@/lib/characterSpine";
 import { getShipDetail, loadShips } from "@/lib/ships";
 
 type ShipDetailPageProps = {
@@ -124,10 +127,17 @@ export default async function ShipDetailPage({ params }: ShipDetailPageProps) {
           />
         </div>
 
-        <section className="mt-8 rounded-md border border-[#343844] bg-[#171a21] p-5">
-          <SectionTitle title="함선 스킬" />
-          <ShipSkillPanel shipId={ship.id} skillStages={ship.skillStages} />
-        </section>
+        <CharacterSkillPlaybackProvider key={ship.id} initialShipStage={ship.skillStages.at(-1)?.stage}>
+          <section className="mt-8 rounded-md border border-[#343844] bg-[#171a21] p-5">
+            <SectionTitle title="함선 스킬" />
+            <ShipSkillPanel shipId={ship.id} skillStages={ship.skillStages} />
+          </section>
+
+          <section id="spine" className="mt-8 min-w-0 scroll-mt-24 rounded-md border border-[#343844] bg-[#171a21] p-5">
+            <SectionTitle title="스파인 뷰어" />
+            <CharacterSpineViewer subject="ship" name={ship.name} unitStrId={ship.id} models={getShipSpineModels(ship.id)} />
+          </section>
+        </CharacterSkillPlaybackProvider>
       </article>
     </SitePage>
   );

@@ -18,6 +18,8 @@ export type CharacterSkillPlaybackRequest = {
 type CharacterSkillPlaybackContextValue = {
   request: CharacterSkillPlaybackRequest | null;
   playSkill: (actionId: string, unitStrId?: string) => void;
+  shipStage?: number;
+  selectShipStage: (stage: number) => void;
 };
 
 const CharacterSkillPlaybackContext =
@@ -25,10 +27,17 @@ const CharacterSkillPlaybackContext =
 
 export function CharacterSkillPlaybackProvider({
   children,
+  initialShipStage,
 }: {
   children: ReactNode;
+  initialShipStage?: number;
 }) {
   const [request, setRequest] = useState<CharacterSkillPlaybackRequest | null>(null);
+  const [shipStage, setShipStage] = useState(initialShipStage);
+  const selectShipStage = useCallback((stage: number) => {
+    setShipStage(stage);
+    setRequest(null);
+  }, []);
   const playSkill = useCallback((actionId: string, unitStrId?: string) => {
     setRequest((previous) => ({
       actionId,
@@ -36,7 +45,8 @@ export function CharacterSkillPlaybackProvider({
       revision: (previous?.revision ?? 0) + 1,
     }));
   }, []);
-  const value = useMemo(() => ({ request, playSkill }), [request, playSkill]);
+  const value = useMemo(() => ({ request, playSkill, shipStage, selectShipStage }),
+    [request, playSkill, shipStage, selectShipStage]);
 
   return (
     <CharacterSkillPlaybackContext.Provider value={value}>
@@ -53,11 +63,13 @@ export function CharacterSkillMotionButton({
   actionId,
   unitStrId,
   skillName,
+  compact = false,
   children,
 }: {
   actionId?: string;
   unitStrId?: string;
   skillName: string;
+  compact?: boolean;
   children: ReactNode;
 }) {
   const playback = useCharacterSkillPlayback();
@@ -86,7 +98,7 @@ export function CharacterSkillMotionButton({
       data-testid="skill-spine-play"
       data-skill-action-id={actionId}
       onClick={playSkill}
-      className="flex h-[88px] w-[88px] items-center justify-center overflow-hidden border border-[#343844] bg-[#0b0d12] transition enabled:cursor-pointer enabled:hover:border-white enabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed"
+      className={`relative flex ${compact ? "h-14 w-14 bg-black" : "h-[88px] w-[88px] bg-[#0b0d12]"} items-center justify-center overflow-hidden border border-[#343844] transition enabled:cursor-pointer enabled:hover:border-white enabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed`}
     >
       {children}
     </button>

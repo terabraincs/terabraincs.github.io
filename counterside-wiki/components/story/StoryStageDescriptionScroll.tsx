@@ -2,13 +2,14 @@
 
 import {
   Fragment,
+  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
 } from "react";
 import { parseStoryStageDescription } from "@/lib/storyStageDescription";
+import { layoutStoryTextRuns } from "@/lib/storyDialogueLayout";
 import {
   getStoryUnityScrollRectDragFrame,
   getStoryUnityScrollRectReleaseFrame,
@@ -17,34 +18,66 @@ import {
   STORY_UNITY_SCROLL_RECT_ELASTICITY,
 } from "@/lib/storyUnityScrollRect";
 import { useStoryUnityScrollRectPointer } from "./useStoryUnityScrollRectPointer";
+import StoryTmpText from "./StoryTmpText";
 import styles from "./StoryReader.module.css";
 
 const STORY_DESCRIPTION_SCROLL_DECELERATION_RATE = 0.135;
 const STORY_DESCRIPTION_SCROLL_SENSITIVITY = 1;
 const STORY_DESCRIPTION_SCROLL_LINE_SIZE = 32;
-const STORY_DESCRIPTION_VIEWPORT_REFERENCE_WIDTH = 440;
+const DESCRIPTION_WIDTH = { story: 440, battle: 460 };
+
+// NKCUIStageInfoSubBase assigns the same TMP description to both prefabs.
+// Only the Story viewport has the extra 20-unit inset on the right.
+const StageDescriptionText = memo(function StageDescriptionText({
+  description, kind,
+}: {
+  description: string;
+  kind: "story" | "battle";
+}) {
+  const segments = parseStoryStageDescription(description);
+  const parts = layoutStoryTextRuns(
+    segments.map(({ text, color }, index) => ({
+      index, characters: Array.from(text), style: { color },
+    })),
+    DESCRIPTION_WIDTH[kind],
+    "description",
+  );
+  if (parts) {
+    return (
+      <span data-story-tmp-layout="description">
+        <StoryTmpText parts={parts} />
+      </span>
+    );
+  }
+  return segments.map((segment, index) =>
+    segment.color ? (
+      <span key={index} style={{ color: segment.color }}>{segment.text}</span>
+    ) : (
+      <Fragment key={index}>{segment.text}</Fragment>
+    ),
+  );
+});
 
 type StoryStageDescriptionScrollProps = {
   description: string;
+  kind: "story" | "battle";
   resetKey: string | number;
 };
 
 export default function StoryStageDescriptionScroll({
   description,
+  kind,
   resetKey,
 }: StoryStageDescriptionScrollProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
   const motionFrameRef = useRef<number | null>(null);
   const rubberRef = useRef(0);
   const velocityRef = useRef(0);
-  const segments = useMemo(
-    () => parseStoryStageDescription(description),
-    [description],
-  );
 
   const getMaximum = useCallback(
     (viewport: HTMLDivElement) =>
-      Math.max(0, viewport.scrollHeight - viewport.clientHeight),
+      Math.max(0, (contentRef.current?.offsetHeight ?? 0) - viewport.clientHeight),
     [],
   );
 
@@ -117,8 +150,7 @@ export default function StoryStageDescriptionScroll({
       velocityRef.current = initialVelocity;
       let lastTime = performance.now();
       const minimumVelocity = Math.max(
-        viewport.getBoundingClientRect().width /
-          STORY_DESCRIPTION_VIEWPORT_REFERENCE_WIDTH,
+        viewport.getBoundingClientRect().width / DESCRIPTION_WIDTH[kind],
         Number.EPSILON,
       );
       let pendingFirstElasticity = firstElasticity;
@@ -176,6 +208,7 @@ export default function StoryStageDescriptionScroll({
       cancelMotion,
       getMaximum,
       getVisualPosition,
+      kind,
       setRubber,
       stopMotion,
     ],
@@ -281,34 +314,23 @@ export default function StoryStageDescriptionScroll({
     <div
       className={styles.stageDescriptionScrollRect}
       data-story-operation-stage-description-scroll="STV-MAP-074"
-      data-story-operation-stage-description-scroll-rect="460x163.270706"
+      data-story-operation-stage-description-scroll-rect={kind === "story" ? "460x163.270706" : "460x178.947098"}
     >
       <div
         ref={viewportRef}
         className={styles.stageDescriptionViewport}
-        data-story-operation-stage-description-viewport="440x163.270004"
+        data-story-operation-stage-description-viewport={kind === "story" ? "440x163.270004" : "460x178.947098"}
         data-story-operation-stage-description-physics="vertical-elastic-0.1-inertia-0.135-sensitivity-1"
         {...pointer.markerProps}
         {...pointer.pointerProps}
       >
-        <div className={styles.stageDescriptionContent}>
+        <div ref={contentRef} className={styles.stageDescriptionContent}>
           <p
             className={styles.stageDescriptionText}
             data-story-operation-stage-description-layout="STV-MAP-071"
             data-story-operation-stage-description-rich-text="STV-MAP-073"
           >
-            {segments.map((segment, index) =>
-              segment.color ? (
-                <span
-                  key={`${index}-${segment.color}`}
-                  style={{ color: segment.color }}
-                >
-                  {segment.text}
-                </span>
-              ) : (
-                <Fragment key={index}>{segment.text}</Fragment>
-              ),
-            )}
+            <StageDescriptionText description={description} kind={kind} />
           </p>
         </div>
       </div>

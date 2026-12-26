@@ -1,4 +1,4 @@
-import metrics from "./collectionProfileTextMetrics.json";
+import metrics from "./collectionProfileTextMetrics.json" with { type: "json" };
 
 export type CollectionProfileTextSettings = {
   fontSize: number;
@@ -18,6 +18,8 @@ const leading = new Set(metrics.leadingCharacters);
 const following = new Set(metrics.followingCharacters);
 const noBreak = new Set([160, 8199, 8209, 8239, 8288]);
 
+export class MissingFontGlyphError extends Error {}
+
 function advance(code: number, font: "main" | "id") {
   if (code === 10 || code === 13 || code === 8203 || code === 173 || code === 8288) return 0;
   const face = metrics.fonts[font];
@@ -30,7 +32,7 @@ function advance(code: number, font: "main" | "id") {
     else if (code > last) lo = mid + 1;
     else return width / face.unitsPerEm;
   }
-  throw new Error(`Original profile font has no glyph: U+${code.toString(16).toUpperCase()}`);
+  throw new MissingFontGlyphError(`Original profile font has no glyph: U+${code.toString(16).toUpperCase()}`);
 }
 
 function canBreakAfter(character: string, next: string | undefined) {
@@ -56,7 +58,13 @@ export function measureCollectionProfileText(value: string, fontSize: number, le
   return visibleWidth;
 }
 
-function wrapAtSize(value: string, size: number, settings: CollectionProfileTextSettings) {
+/** Shared by the profile and story TMP prefabs. Per-character spacing is in em. */
+export function wrapTmpLines(
+  value: string,
+  size: number,
+  settings: Pick<CollectionProfileTextSettings, "width" | "font" | "wrap" | "letterSpacingEm">,
+  characterSpacingEm?: readonly number[],
+) {
   const characters = [...value.replace(/\r\n?/g, "\n")];
   const lines: string[] = [];
   const available = f(settings.width + 0.0001);
@@ -76,13 +84,20 @@ function wrapAtSize(value: string, size: number, settings: CollectionProfileText
       lines.push(characters.slice(start, end).join(""));
       index = end; start = end; lastBreak = -1; x = 0; continue;
     }
-    x = f(f(x + glyphWidth) + f(settings.letterSpacingEm * size));
+    const spacing = characterSpacingEm?.[index] ?? settings.letterSpacingEm;
+    x = f(f(x + glyphWidth) + f(spacing * size));
     if (canBreakAfter(character, characters[index + 1])) lastBreak = index;
     index++;
   }
   if (start < characters.length || characters.at(-1) === "\n" || !lines.length) {
     lines.push(characters.slice(start).join(""));
   }
+  return { lines, splitWord };
+}
+
+function wrapAtSize(value: string, size: number, settings: CollectionProfileTextSettings) {
+  const { lines, splitWord } = wrapTmpLines(value, size, settings);
+  const available = f(settings.width + 0.0001);
   const face = metrics.fonts[settings.font];
   const lineHeight = f(f(face.lineHeight * size) + f(settings.lineSpacing * f(size * 0.01)));
   const textHeight = f(f((face.ascent - face.descent) * size) + f((lines.length - 1) * lineHeight));

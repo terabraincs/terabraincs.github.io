@@ -21,6 +21,7 @@ type SourceRig = {
     readonly glowColor: readonly [number, number, number, number]; readonly strength: number;
     readonly objectSpaceSize?: readonly [x: number, y: number]; readonly damageEvent?: true };
   readonly skeletonScale: number;
+  readonly defaultMix?: number;
   readonly objectScale: number | readonly [x: number, y: number];
   readonly clips: readonly string[];
   readonly clipAliases?: Readonly<Record<string, string>>;
@@ -36,6 +37,8 @@ type SourceRig = {
   readonly child?: {
     readonly phase: string;
     readonly clip: string;
+    /** NKCComSpineActiveReset owns the track for the entire enabled lifetime. */
+    readonly playOnEnable?: true;
     readonly queuedClip?: string;
     readonly timeScale: number;
     readonly offset: readonly [number, number];
@@ -108,6 +111,60 @@ const missileStartRig: SourceRig = {
 };
 
 export function characterSpineEffectRigsForUnit(unit: string, skinId?: number): Readonly<Record<string, SourceRig>> {
+  // Ship damage effects use the original parent skeleton. Companion FXM
+  // sprites and particles are not part of the rig's Spine animations.
+  if (unit === "NKM_SHIP_A_DOMINION" || unit === "NKM_SHIP_C_ALBION") return {
+    AB_FX_DE_NKM_COMMON_MISSILE_HELL_DARK: {
+      asset: "ab_fx_de_nkm_common_missile_hell_dark/FX_DE_NKM_COMMON_MISSILE_HELL_DARK",
+      skeletonScale: .01, objectScale: 25, clips: ["BASE", "BASE_END"],
+    },
+  };
+  if (unit === "NKM_SHIP_C_ARONDIGHT" || unit === "NKM_SHIP_H_NORMANDIE" || unit === "NKM_SHIP_A_GRAYSTATION") {
+    const rigs: Record<string, SourceRig> = {
+      AB_FX_DE_NKM_UNIT_M_SL_AIR_HELI_MISSILE: {
+        asset: "ab_fx_de_nkm_unit_m_sl_air_heli_missile/FX_DE_NKM_UNIT_M_SL_AIR_HELI_MISSILE",
+        skeletonScale: .01, objectScale: 25, clips: ["BASE", "BASE_END"],
+      },
+    };
+    if (unit === "NKM_SHIP_C_ARONDIGHT") rigs.AB_FX_DE_SHIP_COMMON_UAV_SKILL1 = {
+      asset: "ab_fx_de_ship_common_uav_skill1/FX_DE_SHIP_COMMON_UAV_SKILL1",
+      skeletonScale: .01, objectScale: 30, behindActor: true, clips: ["BASE", "LOOP", "BASE_END"],
+    };
+    if (unit === "NKM_SHIP_A_GRAYSTATION") rigs.AB_FX_DE_SHIP_COMMON_WIRE_SKILL1 = {
+      asset: "ab_fx_de_ship_common_wire_skill1/FX_DE_SHIP_COMMON_WIRE_SKILL1",
+      skeletonScale: .01, objectScale: 120, behindActor: true, clips: ["BASE"],
+      child: { phase: "BASE", clip: "BASE", playOnEnable: true, timeScale: 1, offset: [0, 0] },
+    };
+    return rigs;
+  }
+  if (unit === "NKM_SHIP_A_GLEIPNIR") return {
+    AB_FX_DE_SHIP_A_GLEIPNIR_SKILL1: {
+      asset: "ab_fx_de_ship_a_gleipnir_skill1/FX_DE_SHIP_A_GLEIPNIR_SKILL1",
+      skeletonScale: .01, objectScale: 80, offset: [0, 622], behindActor: true, clips: ["BASE", "LOOP", "END"],
+    },
+  };
+  if (unit === "NKM_SHIP_X_GLEIPNIR_MISSILE") return {
+    AB_FX_DE_SHIP_X_GLEIPNIR_MISSILE_SKILL1: {
+      asset: "ab_fx_de_ship_x_gleipnir_missile_skill1/DE_SHIP_X_GLEIPNIR_MISSILE_SKILL1",
+      skeletonScale: .01, objectScale: 100, defaultMix: Math.fround(.2), clips: ["BASE", "BASE_LOOP", "BASE_END"],
+    },
+  };
+  if (unit === "NKM_SHIP_H_BAYREN") return {
+    AB_FX_DE_SHIP_H_BAYREN_SKILL1: {
+      asset: "ab_fx_de_ship_h_bayren_skill1/FX_DE_SHIP_H_BAYREN_SKILL1",
+      skeletonScale: .01, objectScale: 138.3188018798828, offset: [0, -66], behindActor: true, clips: ["BASE", "BASE_END"],
+    },
+  };
+  if (unit === "NKM_SHIP_X_DOMINION_AIRCRAFT") return {
+    AB_FX_DE_SHIP_X_DOMINION_AIRCRAFT_ATTACK1: {
+      asset: "ab_fx_de_ship_x_dominion_aircraft_attack1/FX_DE_SHIP_X_DOMINION_AIRCRAFT_ATTACK1",
+      skeletonScale: .01, objectScale: 90, offset: [0, 400], behindActor: true, clips: ["BASE", "BASE_LOOP", "BASE_END"],
+    },
+    AB_FX_DE_SHIP_X_DOMINION_AIRCRAFT_SKILL1: {
+      asset: "ab_fx_de_ship_x_dominion_aircraft_skill1/FX_DE_SHIP_X_DOMINION_AIRCRAFT_SKILL1",
+      skeletonScale: .01, objectScale: 90, offset: [0, 400], behindActor: true, clips: ["BASE", "BASE_LOOP", "BASE_END"],
+    },
+  };
   if (unit === "NKM_UNIT_ADMIN_CA_BIRDCAGE") return {
     "AB_FX_UNIT_ADMIN_CA_BIRDCAGE_PASSIVE1/ANIMATOR_FIRST": {"asset":"ab_fx_unit_admin_ca_birdcage_passive1/FX_UNIT_ADMIN_CA_BIRDCAGE_PASSIVE1","skeletonScale":0.009999999776482582,"objectScale":60,"clips":["BASE"],"behindActor":true},
     "AB_FX_DE_UNIT_ADMIN_CA_BIRDCAGE_HYPER1/ANIMATOR_FIRST": {"asset":"ab_fx_de_unit_admin_ca_birdcage_hyper1/FX_DE_UNIT_ADMIN_CA_BIRDCAGE_HYPER1","skeletonScale":0.009999999776482582,"objectScale":80,"clips":["BASE"],"behindActor":true,"dissolve":{"texture":"/spine/effects/prefabs/textures/45778a3eb782807393242186c4b03ba650da64599b02abaad37a744d4b4b09f7.png","borderWidth":3.5999999046325684,"glowColor":[0.3543306589126587,1,0,1],"strength":5}},
@@ -1396,7 +1453,12 @@ export async function loadCharacterSpineEffectRig(
     const animatedTextures = animatedEmission && await loadSpineEmissionTextures(pixi, animatedEmission.assets,
       animatedEmission.baseUrl, signal, loadImage);
     return {
-      create: () => new EffectSpine(skeleton), source,
+      create: () => {
+        const instance = new EffectSpine(skeleton);
+        if (source.defaultMix !== undefined) instance.state.data.defaultMix = source.defaultMix;
+        return instance;
+      },
+      source,
       createEmission: animatedTextures && ((spine: Spine) => createSpineEmissionRenderer(pixi, spine, animatedTextures)),
       dispose: () => { effectAtlas.dispose(); emission?.destroy(true); dissolveTexture?.destroy(true); animatedTextures?.dispose(); },
     };
@@ -1484,6 +1546,9 @@ export function createCharacterSpineEffectMain(
     } }),
     followsPreviewLoop: source.followsPreviewLoop,
     play(animation, loop) {
+      // WIRE's root Animator changes phase without disabling the nested
+      // SPINE_SkeletonAnimation. Only OnEnable starts its non-looping BASE.
+      if (child?.playOnEnable && spine.parent) return;
       const clip = child ? child.clip : animation;
       if (!source.clips.includes(clip)) throw new Error(`Unsupported original Spine effect clip: ${clip}`);
       if (child && child.phase !== animation) { spine.removeFromParent(); return; }
@@ -1495,7 +1560,7 @@ export function createCharacterSpineEffectMain(
         if (child?.queuedClip) queueClip(part.spine, child.queuedClip);
         if (!loop && source.automaticTransition?.[0] === clip)
           queueClip(part.spine, source.automaticTransition[1]);
-        updatePart(part, .001);
+        updatePart(part, child?.playOnEnable ? 0 : .001);
         if (!part.spine.parent) part.layer.addChild(part.spine);
       }
       setParts();
@@ -1507,7 +1572,8 @@ export function createCharacterSpineEffectMain(
     advance(delta, frameDelta = delta) {
       if (!spine.parent) return;
       effects?.advance(source.syncEventsToAnimation ? delta : frameDelta, placement, effectBonePosition);
-      for (const part of parts) updatePart(part, delta * (child?.timeScale ?? 1));
+      const elapsed = child?.playOnEnable ? frameDelta : delta;
+      for (const part of parts) updatePart(part, elapsed * (child?.timeScale ?? 1));
       setParts();
     },
     setTint(color) {

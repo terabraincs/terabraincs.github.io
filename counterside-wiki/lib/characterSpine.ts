@@ -100,7 +100,19 @@ export type CharacterSpineModels = {
 
 export type CharacterSpineMode = "combat" | "sd" | "illustration" | "cutin";
 
+type BoundSpineModel = {
+  modelId: string;
+  label?: string;
+  initialState: SpineInitialState;
+  backgroundLayers?: (Omit<SpineBackgroundLayer, "model"> & { modelId: string })[];
+};
+type SpineBindings = Record<string, Partial<Record<CharacterSpineMode, BoundSpineModel[]>>>;
+
 let cachedModels: Map<string, CharacterSpineModels> | null = null;
+let catalog: Map<string, SpineModel> | undefined;
+let sdRules: SpineSdPlaybackRules | undefined;
+let shipBindings: SpineBindings | undefined;
+let operatorBindings: SpineBindings | undefined;
 
 function readJson<T>(filePath: string): T | null {
   try {
@@ -184,6 +196,64 @@ function sourceVariantLabel(model: SpineModel, index: number) {
   return String(index + 1);
 }
 
+function getModelCatalog() {
+  if (catalog) return catalog;
+  const projectRoot = process.cwd();
+  const models = process.env.NEXT_PUBLIC_SPINE_EFFECTS_LOCAL === "1"
+    ? readJson<{ models: SpineModel[] }>(path.join(projectRoot, "public", "spine", "manifest.json"))?.models
+    : readJson<SpineModel[]>(path.join(projectRoot, "lib", "data", "hosted-spine-models.json"));
+  if (!models) throw new Error("Missing Spine model metadata");
+  catalog = new Map(models.map((model) => [model.id, model]));
+  return catalog;
+}
+
+function getSdPlaybackRules(): SpineSdPlaybackRules {
+  if (sdRules) return sdRules;
+  const rules = readJson<SpineSdPlaybackRules>(path.join(process.cwd(), "lib", "data", "character-spine-sd-playback.json"));
+  if (rules?.schemaVersion !== 1) throw new Error("Original SD playback rules are unavailable");
+  sdRules = {
+    schemaVersion: 1, defaultAnimationEnum: rules.defaultAnimationEnum,
+    animations: rules.animations, stringUsesHalfUpdate: rules.stringUsesHalfUpdate,
+    fullUpdateAnimationEnum: rules.fullUpdateAnimationEnum, returnDefault: rules.returnDefault,
+  };
+  return sdRules;
+}
+
+// Prefabs can reference another unit's bundle. Resolve their exact model IDs
+// against the same archive catalog the character viewer uses.
+function resolveSpineBindings(bindings: SpineBindings, id: string): CharacterSpineModels {
+  const modes = bindings[id];
+  if (!modes) throw new Error(`Missing Spine bindings for ${id}`);
+  const models = getModelCatalog();
+  function lookup(modelId: string) {
+    const model = models.get(modelId);
+    if (model?.kind !== "spine") throw new Error(`Unknown Spine model for ${id}: ${modelId}`);
+    return model;
+  }
+  function select(mode: CharacterSpineMode): CharacterSpineModel[] {
+    return (modes[mode] ?? []).map(({ modelId, label, initialState, backgroundLayers }) => ({
+      ...lookup(modelId),
+      ...(label && { displayName: label }),
+      initialState,
+      ...(mode === "sd" && id.startsWith("NKM_SHIP_") && { sdPlayback: getSdPlaybackRules() }),
+      ...(backgroundLayers && {
+        backgroundLayers: backgroundLayers.map(({ modelId, ...layer }) => ({ ...layer, model: lookup(modelId) })),
+      }),
+    }));
+  }
+  return { combat: select("combat"), sd: select("sd"), illustration: select("illustration"), cutin: select("cutin"), costumes: [] };
+}
+
+export function getShipSpineModels(id: string) {
+  shipBindings ??= readJson<SpineBindings>(path.join(process.cwd(), "lib", "data", "ship-spine-bindings.json")) ?? {};
+  return resolveSpineBindings(shipBindings, id);
+}
+
+export function getOperatorSpineModels(id: string) {
+  operatorBindings ??= readJson<SpineBindings>(path.join(process.cwd(), "lib", "data", "operator-spine-bindings.json")) ?? {};
+  return resolveSpineBindings(operatorBindings, id);
+}
+
 function loadCharacterSpineModels() {
   const projectRoot = process.cwd();
   const units =
@@ -210,10 +280,7 @@ function loadCharacterSpineModels() {
       "064_LUA_SKIN_TEMPLET_m.json",
     )?.data ?? [];
   const localPreview = process.env.NEXT_PUBLIC_SPINE_EFFECTS_LOCAL === "1";
-  const models = localPreview
-    ? readJson<{ models: SpineModel[] }>(path.join(projectRoot, "public", "spine", "manifest.json"))?.models ?? []
-    : readJson<SpineModel[]>(path.join(projectRoot, "lib", "data", "hosted-spine-models.json"));
-  if (!models) throw new Error("Missing archive-backed Spine model metadata");
+  const modelsById = getModelCatalog();
   const illustrationBindings = readLocalJson<IllustrationBindings>(
     projectRoot, "spine-illustration-bindings.json",
   );
@@ -224,18 +291,9 @@ function loadCharacterSpineModels() {
     projectRoot, "spine-sd-bindings.json",
   );
   const combatFormBindings = readLocalJson<CombatFormBindings>(projectRoot, "spine-combat-form-bindings.json");
-  const sdSourceRules = readJson<SpineSdPlaybackRules>(path.join(projectRoot, "lib", "data", "character-spine-sd-playback.json"));
-  if (sdBindings && sdSourceRules?.schemaVersion !== 1) throw new Error("Original SD playback rules are unavailable");
-  const sdPlayback: SpineSdPlaybackRules | undefined = sdSourceRules?.schemaVersion === 1 ? {
-    schemaVersion: 1, defaultAnimationEnum: sdSourceRules.defaultAnimationEnum,
-    animations: sdSourceRules.animations, stringUsesHalfUpdate: sdSourceRules.stringUsesHalfUpdate,
-    fullUpdateAnimationEnum: sdSourceRules.fullUpdateAnimationEnum, returnDefault: sdSourceRules.returnDefault,
-  } : undefined;
-  const modelsById = new Map(
-    models.map((model) => [model.id, model]),
-  );
+  const sdPlayback = sdBindings ? getSdPlaybackRules() : undefined;
   const modelsByBundle = new Map<string, SpineModel[]>();
-  for (const model of models) {
+  for (const model of modelsById.values()) {
     if (model.kind !== "spine") {
       continue;
     }

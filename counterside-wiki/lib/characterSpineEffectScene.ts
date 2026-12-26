@@ -2,7 +2,7 @@ import { CharacterSpineEffectPrefab, type CharacterSpineEffectPrefabCatalog, typ
 import { CharacterSpineEffectRandom } from './characterSpineEffectRandom';
 import { CharacterSpineTrackingFloat, nativeTrackingTypes } from './characterSpineTracking';
 import { characterEffectSpriteFrame, characterEffectTrs, characterEffectWorldMatrix, type CharacterEffectRigBone, type CharacterEffectRigBoneGetter, type CharacterEffectSpriteScene } from './characterSpineEffectPose';
-import { characterEffectEulerQuaternion } from './characterSpineEffectRotation';
+import { characterEffectEulerQuaternion, characterEffectQuaternionEuler } from './characterSpineEffectRotation';
 import { inverseTransformPoint, type CharacterEffectFrame, type CharacterEffectSpriteMask } from './characterSpineEffectMesh';
 import { characterEffectWorldQuaternion } from './characterSpineEffectTransform';
 import type { NativeHitSpawn } from './characterSpineEffectHit';
@@ -88,7 +88,8 @@ type VisualTagPlayback = { readonly source: DamageEffectVisualTag; readonly getP
 export type CharacterSpineUnitEffectPrefabs = Pick<CharacterSpineEffectSceneCatalog,
   'nodes' | 'players' | 'evaluators' | 'animators' | 'otherComponents' | 'prefabs'
   | 'geometries' | 'materials' | 'textures' | 'spriteCenters' | 'slicedSpriteSources' | 'nativeAnimationContracts'
-  | 'phaseRestartEvents' | 'localParticleEvents' | 'worldParticleContracts' | 'directSpineCues' | 'damageEffectVisualTags'>;
+  | 'phaseRestartEvents' | 'localParticleEvents' | 'worldParticleContracts' | 'directSpineCues' | 'damageEffectVisualTags'
+  | 'damageEffectPhases'>;
 
 export function mergeCharacterSpineEffectPrefabs(shared: CharacterSpineEffectSceneCatalog,
   unit: CharacterSpineUnitEffectPrefabs): CharacterSpineEffectSceneCatalog {
@@ -103,6 +104,7 @@ export function mergeCharacterSpineEffectPrefabs(shared: CharacterSpineEffectSce
     phaseRestartEvents: [...(shared.phaseRestartEvents ?? []), ...(unit.phaseRestartEvents ?? [])],
     localParticleEvents: [...(shared.localParticleEvents ?? []), ...(unit.localParticleEvents ?? [])],
     worldParticleContracts: { ...shared.worldParticleContracts, ...unit.worldParticleContracts },
+    damageEffectPhases: { ...shared.damageEffectPhases, ...unit.damageEffectPhases },
     directSpineCues: { ...shared.directSpineCues, ...unit.directSpineCues },
     damageEffectVisualTags: { ...shared.damageEffectVisualTags, ...unit.damageEffectVisualTags },
     geometries: { ...shared.geometries, ...unit.geometries },
@@ -610,8 +612,11 @@ export class CharacterSpineEffectScene {
     if (prefab?.source.evaluators.some(value => value.type !== 'NKC_FXM_SPRITE_PMA' && value.type !== 'NKC_FXM_SPRITE' &&
       (value.fields.UseMultiTargets ? value.targetPaths?.includes(prefab.source.rootPath) : value.targetPath === prefab.source.rootPath)))
       throw new Error(`Unsupported root FXM transform override: ${name}`);
-    if (sourceRoot?.localRotation.some((value, index) => Math.abs(value - (index === 3 ? 1 : 0)) > 1e-6)) throw new Error(`Effect root needs source Euler decomposition: ${name}`);
-    const original = sourceRoot ? { ...identity, localPosition: sourceRoot.localPosition, localScale: sourceRoot.localScale }
+    const rotation = sourceRoot?.localRotation;
+    if (rotation && (Math.abs(rotation[0]) > 1e-6 || Math.abs(rotation[1]) > 1e-6))
+      throw new Error(`Unsupported tilted effect root: ${name}`);
+    const original = sourceRoot ? { ...identity, localPosition: sourceRoot.localPosition, localScale: sourceRoot.localScale,
+      localEulerAngles: rotation?.[2] ? characterEffectQuaternionEuler(rotation) : identity.localEulerAngles }
       : identity;
     const trails = prefab && !world ? CharacterSpineTrail.fromScene({ materials: this.catalog.materials, nodes: prefab.source.nodes }) : undefined;
     const instance: Instance = { category, id: this.nextId++, activationOrder: 0, prefab, world, phaseParticles, trails, spineMain, spineMainEnd, phases, fixedWorldOrigin: null, fixedWorldPhase: false, contract: contract ?? null, plan, original, transform: { ...original }, right: plan.right, lookDirection: null,

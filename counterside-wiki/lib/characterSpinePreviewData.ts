@@ -3,6 +3,8 @@ import type { CharacterSpineEffectMotion } from "./characterSpineEffectMotion";
 import { mergeCharacterSpineEffectPrefabs, type CharacterSpineUnitEffectPrefabs } from "./characterSpineEffectScene";
 import type { CharacterSpineEventEffectCatalog } from "./characterSpineEventEffects";
 import { loadCharacterSpineSharedScene } from "./characterSpineSceneLoader";
+import { selectShipSpineTextures } from "./shipSpineTextures";
+import shipPrefabs from "./data/ship-spine-prefabs.json";
 import { resolveCharacterSpineSkinContract, type CharacterSpineSkinContractCatalog } from "./characterSpineSkinContract";
 import { characterSpineEffectPrefabDirectory, readCharacterSpineEffectJson } from "./cloudflareSpineEffects";
 
@@ -33,8 +35,15 @@ export async function loadCharacterSpinePreviewScene(
   ]);
   signal.throwIfAborted();
   const eventFile = shared.spineEventEffects?.[unit]?.[String(skinId)];
-  const unitFile = shared.unitEffectPrefabs?.[motion.unitStrId];
-  const unitFiles = typeof unitFile === "string" ? [unitFile] : unitFile ?? [];
+  // The ship and the evolved unit use the very same ground/air prefabs.
+  const owner = motion.unitStrId === "NKM_SHIP_A_SCAVENGER" ? "NKM_UNIT_SCAVENGER_MA_EVOLVE" : motion.unitStrId;
+  const unitFile = shared.unitEffectPrefabs?.[owner];
+  const unitFiles = typeof unitFile === "string" ? [unitFile] : [...(unitFile ?? [])];
+  if (motion.unitStrId.startsWith("NKM_SHIP_")) {
+    for (const name of shipPrefabs) {
+      if (motion.prefabNames?.includes(name)) unitFiles.push(`unit-prefabs/ship/${name}.json`);
+    }
+  }
   let eventLoadError = "";
   const [eventCatalog, unitPrefabs] = await Promise.all([
     eventFile ? readCharacterSpinePreviewPrefab<CharacterSpineEventEffectCatalog>(eventFile, signal, download).catch(error => {
@@ -44,5 +53,6 @@ export async function loadCharacterSpinePreviewScene(
     }) : null,
     Promise.all(unitFiles.map(file => readCharacterSpinePreviewPrefab<CharacterSpineUnitEffectPrefabs>(file, signal, download))),
   ]);
-  return { durations, eventFile, eventCatalog, eventLoadError, catalog: unitPrefabs.reduce(mergeCharacterSpineEffectPrefabs, shared) };
+  const catalog = unitPrefabs.reduce(mergeCharacterSpineEffectPrefabs, shared);
+  return { durations, eventFile, eventCatalog, eventLoadError, catalog: selectShipSpineTextures(catalog, motion) };
 }

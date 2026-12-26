@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
+import { CharacterSkillMotionButton, useCharacterSkillPlayback } from "./CharacterSkillPlayback";
 import Image from "@/components/AssetImage";
 import type { ShipSkillStage } from "@/lib/ships";
 import { ResolvedCloudflareImage } from "@/components/CloudflareImage";
@@ -23,7 +24,8 @@ export default function ShipSkillPanel({ shipId, skillStages }: ShipSkillPanelPr
     (first, second) => first.stage - second.stage,
   );
   const defaultStage = sortedStages.at(-1)?.stage ?? 1;
-  const [stage, setStage] = useState(defaultStage);
+  const playback = useCharacterSkillPlayback();
+  const stage = playback?.shipStage ?? defaultStage;
   const selectedStage =
     sortedStages.find((stageInfo) => stageInfo.stage === stage) ??
     sortedStages.at(-1);
@@ -58,7 +60,7 @@ export default function ShipSkillPanel({ shipId, skillStages }: ShipSkillPanelPr
               <button
                 key={stageInfo.stage}
                 type="button"
-                onClick={() => setStage(stageInfo.stage)}
+                onClick={() => playback?.selectShipStage(stageInfo.stage)}
                 aria-pressed={isSelected}
                 className={`h-10 border text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-[#9ca3af] ${
                   isSelected
@@ -81,11 +83,15 @@ export default function ShipSkillPanel({ shipId, skillStages }: ShipSkillPanelPr
               className="grid grid-cols-[80px_1px_minmax(0,1fr)] overflow-hidden border border-[#343844] bg-[#0b0d12]"
             >
               <div className="flex items-start justify-center p-3">
-                <div className="relative h-14 w-14 overflow-hidden border border-[#343844] bg-black">
-                  {skill.iconPath ? (
+                {skill.spineActionId && skill.iconPath ? (
+                  <CharacterSkillMotionButton compact unitStrId={shipId} actionId={skill.spineActionId} skillName={skill.name}>
                     <ShipSkillIcon shipId={shipId} src={skill.iconPath} />
-                  ) : null}
-                </div>
+                  </CharacterSkillMotionButton>
+                ) : (
+                  <div className="relative h-14 w-14 overflow-hidden border border-[#343844] bg-black">
+                    {skill.iconPath ? <ShipSkillIcon shipId={shipId} src={skill.iconPath} /> : null}
+                  </div>
+                )}
               </div>
               <div className="bg-[#343844]" />
               <div className="min-w-0 p-4">

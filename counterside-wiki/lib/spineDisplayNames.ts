@@ -2,11 +2,25 @@
 const animationLabels: Record<string, string> = {
   ASTAND: '전투 대기',
   IDLE: '대기 동작',
+  IDLE_NO_BG: '대기 동작 · 배경 없음',
+  DESPAIR: '절망',
+  HATE: '혐오',
+  LAUGH: '웃음',
+  PRIDE: '자신감',
+  SERIOUS: '진지함',
+  SURPRISE: '놀람',
+  THANKS: '감사',
+  HEAD_ROLL: '고개 돌리기',
+  MOUTH: '입 모양',
+  DRONE: '드론',
+  MOTION_GRAPHIC: '모션 그래픽',
   STAND: '대기',
   LOOP: '반복',
   INTRO: '등장',
   OUTRO: '퇴장',
   START: '출격',
+  SHIP_SKILL: '함선 스킬',
+  DIE: '퇴각',
   ATTACK: '기본 공격',
   SKILL: '특수기',
   HYPER_SKILL: '궁극기',
@@ -33,6 +47,7 @@ const animationLabels: Record<string, string> = {
   BASE: '기본 동작',
   EMPTY: '빈 동작',
   NOANI: '애니메이션 없음',
+  NO_ANI: '애니메이션 없음',
   DRAG: '들어 올리기',
   TOUCH: '터치 반응',
   WORKING: '사무',
@@ -116,9 +131,10 @@ export function getSpineAnimationLabel(name: string, category?: string): string 
     const number = suffix?.[1] ?? '';
     const variants = suffix?.[2] ?? remainder;
     if (variants && !variants.startsWith('_')) continue;
-    const baseLabel = category === 'sd' && root === 'ASTAND'
+    const isSd = category === 'sd' || category === 'other_sd';
+    const baseLabel = isSd && root === 'ASTAND'
       ? '기본 대기'
-      : root === 'ATTACK' && category === 'sd' && !number
+      : root === 'ATTACK' && isSd && !number
         ? '공격'
         : animationLabels[root];
     const parts = [`${baseLabel}${number ? ` ${number}` : ''}`];
@@ -132,6 +148,8 @@ export function getSpineAnimationLabel(name: string, category?: string): string 
 }
 
 export function getSpineSkinLabel(name: string): string {
+  if (name === 'ONLY_UNIT') return '본체만';
+  if (/^SKIN_\d+$/.test(name)) return `스킨 ${name.slice(5)}`;
   if (name === 'MOB_BOSS_EVENT_YAKSHA_SIMURGH') return '시무르그';
   return name.toLowerCase() === 'default' ? '기본' : '기타 스킨';
 }

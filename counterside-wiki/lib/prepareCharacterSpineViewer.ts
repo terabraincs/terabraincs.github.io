@@ -14,7 +14,7 @@ import { characterSpineEffectPrefabDirectory } from "./cloudflareSpineEffects";
 import { createStoryAssetDownload, type StoryDownloadCache } from "./storyAssetDownload";
 
 export function prepareCharacterSpineViewer(
-  models: CharacterSpineModels, unit: string, signal: AbortSignal, report: (progress: number) => void,
+  models: CharacterSpineModels, unit: string | undefined, signal: AbortSignal, report: (progress: number) => void,
 ) {
   const files: StoryDownloadCache = new Map();
   const fetchAsset = createStoryAssetDownload(signal, files, undefined, "spine");
@@ -44,6 +44,7 @@ export function prepareCharacterSpineViewer(
     }
     for (const model of selection.combat) {
       const actor = model.combatUnitStrId ?? unit;
+      if (!actor) continue;
       const skin = model.combatSkinId ?? ("id" in selection ? selection.id : 0);
       const dissolve = characterSpineBodyDissolveTexture(actor, model.jsonUrl);
       if (dissolve) bodyDissolves.add(dissolve);

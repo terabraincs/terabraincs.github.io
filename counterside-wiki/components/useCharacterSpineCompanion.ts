@@ -7,6 +7,7 @@ import type { TextureAtlas } from "@pixi-spine/base";
 import type { characterSpineActorTransform } from "@/lib/characterSpineActorTransform";
 import type { CharacterSpineVisualCompanion, CharacterSpineVisualLink } from "@/lib/characterSpineVisualLink";
 import { readSpineAsset } from "@/lib/characterSpineAssetLoading";
+import { createSpinePartLayer, type SpinePartLayer } from "@/lib/spineParts";
 import { useCharacterSpineEffects } from "./useCharacterSpineEffects";
 
 type Transform = ReturnType<typeof characterSpineActorTransform>;
@@ -41,7 +42,7 @@ export function useCharacterSpineCompanion(input: Input) {
   const spineRef = useRef<Spine | null>(null);
   const latest = useRef(input);
   useEffect(() => { latest.current = input; });
-  const [loaded, setLoaded] = useState<{ key: string; bounds: Bounds } | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; bounds: Bounds; parts: SpinePartLayer } | null>(null);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
   const definition = input.definition;
   const selection = definition?.skins[String(input.skinId)];
@@ -116,7 +117,8 @@ export function useCharacterSpineCompanion(input: Input) {
       app.stage.addChildAt(spine, app.stage.getChildIndex(primary));
       spineRef.current = spine;
       const bounds = spine.getLocalBounds();
-      setLoaded({ key, bounds: { left: bounds.x, right: bounds.right, top: bounds.y, bottom: bounds.bottom } });
+      setLoaded({ key, bounds: { left: bounds.x, right: bounds.right, top: bounds.y, bottom: bounds.bottom },
+        parts: createSpinePartLayer(spine, selection.model.id, "동반 캐릭터") });
       sync();
     })().catch(error => {
       if (!controller.signal.aborted) { console.info("[Character companion]", error); setFailure({ key, message: "함께 표시할 캐릭터를 불러오지 못했습니다." }); }
@@ -125,6 +127,7 @@ export function useCharacterSpineCompanion(input: Input) {
       controller.abort(); link.hold();
       app.ticker?.remove(sync);
       if (spineRef.current === spine) spineRef.current = null;
+      setLoaded(null);
       if (spine && !spine.destroyed) { spine.removeFromParent(); spine.destroy({ children: true }); }
       if (atlas) atlas.dispose(); else baseTexture?.destroy();
     };
@@ -143,5 +146,5 @@ export function useCharacterSpineCompanion(input: Input) {
   const error = failure?.key === key ? failure.message : "";
   const preparationState = !selection ? "ready" : error ? "error" : !ready ? "loading" : effects.preparationState;
   const status = selection ? error || effects.status || (!ready ? "캐릭터를 불러오는 중입니다." : "") : "";
-  return { bodyBounds, preparationState, status };
+  return { bodyBounds, preparationState, status, parts: ready ? loaded.parts : undefined };
 }

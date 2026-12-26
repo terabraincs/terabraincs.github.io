@@ -333,6 +333,13 @@ function deploymentDevicePreview(data: CharacterSpineMotionData, state: string, 
   if (event) return { event, renderState: `USN_START/preview:${state}`, initialState };
 }
 
+// The preview's fixed point supplies the player's selected X. Use the practice
+// map depth span (LUA_MAP_TEMPLET, AB_MAP_GAME_PRACTICE) in viewer coordinates.
+function previewShipSkill(data: CharacterSpineMotionData, point: { readonly posX: number } | null, minZ: number) {
+  if (!point || !data.unitStrId.startsWith("NKM_SHIP_")) return undefined;
+  return { posX: point.posX, mapMaxZ: Math.fround(minZ + (-219.75 - -220.25)) };
+}
+
 function displayMapX(data: CharacterSpineMotionData, event: CharacterMotionEvent, right: boolean): number | undefined {
   // Agnes's invisible map-position carrier creates one authored visual group.
   // Anchor that group in the viewer; retain its source rate and child offsets.
@@ -407,7 +414,7 @@ export function characterSpineEffectPreviewDamageEffects(data: CharacterSpineMot
     try {
       const spawn = resolveNativeDamageEffectSpawn(event, { master: { calculated: actor, syncPosZ: actor.posZ, right: actor.right },
         target, subTarget: null, lastTarget: target, isPvp: data.viewerContext.isPvp, mapMinZ: 0, mapRateZeroX: 0,
-        displayMapX: displayMapX(data, event, actor.right) });
+        shipSkill: previewShipSkill(data, point, 0), displayMapX: displayMapX(data, event, actor.right) });
       if (spawn.kind === 'spawn') visit(position ? { ...spawn, position } : spawn,
         characterSpineDamageEffectRenderKey(data.unitStrId, renderState, event), new Set());
     } catch { /* The runtime reports unsupported source placement; fitting remains available. */ }
@@ -887,6 +894,7 @@ export class CharacterSpineEffectMotion {
     const a = this.options.actor; const target = this.deTarget();
     const spawn = resolveNativeDamageEffectSpawn(event, { master: { calculated: a, syncPosZ: a.posZ, right: a.right }, target, subTarget: null,
       lastTarget: target ?? a, isPvp: this.data.viewerContext.isPvp, mapMinZ: this.options.mapMinZ, mapRateZeroX: 0,
+      shipSkill: previewShipSkill(this.data, this.options.target, this.options.mapMinZ),
       displayMapX: displayMapX(this.data, event, a.right) });
     if (spawn.kind !== "spawn") return;
     this.createDE(opening?.position ? { ...spawn, position: opening.position } : spawn, commands, false, undefined,

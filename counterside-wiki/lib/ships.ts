@@ -48,6 +48,7 @@ type UnitStatRow = {
 
 type ShipSkillRow = {
   m_ShipSkillStrID: string;
+  m_UnitStateName?: string;
   m_ShipSkillIcon?: string;
   m_SkillName?: string;
   m_SkillDesc?: string;
@@ -78,6 +79,7 @@ export type ShipStage = {
 
 export type ShipSkill = {
   id: string;
+  spineActionId?: string;
   name: string;
   description: string;
   upgradeDescription: string;
@@ -444,6 +446,7 @@ function createShipDetail(
 
       return {
         id: skillId,
+        spineActionId: skill?.m_UnitStateName ? `ShipSkill:${skillId}` : undefined,
         name: getText(context.skillTextMap, skill?.m_SkillName) || skillId,
         description: getText(context.skillTextMap, skill?.m_SkillDesc),
         upgradeDescription: getText(

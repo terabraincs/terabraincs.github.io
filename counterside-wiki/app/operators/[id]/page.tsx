@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PageBackLink from "@/components/PageBackLink";
 import { notFound } from "next/navigation";
+import CharacterSpineViewer from "@/components/CharacterSpineViewer";
+import { CharacterSkillPlaybackProvider } from "@/components/CharacterSkillPlayback";
 import OperatorSkillPanel from "@/components/OperatorSkillPanel";
 import OperatorStatsPanel from "@/components/OperatorStatsPanel";
 import OperatorProfilePanel from "@/components/OperatorProfilePanel";
@@ -11,6 +13,7 @@ import DetailSection from "@/components/DetailSection";
 import ProfileIntroduction from "@/components/ProfileIntroduction";
 import DialoguePanel from "@/components/DialoguePanel";
 import UnusedVoiceList from "@/components/UnusedVoiceList";
+import { getOperatorSpineModels } from "@/lib/characterSpine";
 import { getOperatorDetail, loadOperators } from "@/lib/operators";
 import { getOperatorProfile } from "@/lib/operatorProfiles";
 import { getOperatorUnusedVoices } from "@/lib/unusedVoices";
@@ -57,6 +60,7 @@ export default async function OperatorDetailPage({
     ...(profile?.intro ? [{ id: "introduction", title: "소개" }] : []),
     { id: "stats", title: "작전 능력" },
     { id: "skills", title: "지휘 기술" },
+    { id: "spine", title: "스파인 뷰어" },
     { id: "dialogues", title: "대사" },
   ];
   const sectionNumber = (sectionId: string) =>
@@ -110,7 +114,13 @@ export default async function OperatorDetailPage({
               </DetailSection>
             ) : null}
             <OperatorStatsPanel stats={operator.stats} sectionNumber={sectionNumber("stats")} />
-            <OperatorSkillPanel skill={operator.tacticalSkill} sectionNumber={sectionNumber("skills")} />
+            <CharacterSkillPlaybackProvider key={operator.id}>
+              <OperatorSkillPanel skill={operator.tacticalSkill} sectionNumber={sectionNumber("skills")} />
+
+              <DetailSection id="spine" title="스파인 뷰어" number={sectionNumber("spine")}>
+                <CharacterSpineViewer subject="operator" name={operator.name} models={getOperatorSpineModels(operator.id)} />
+              </DetailSection>
+            </CharacterSkillPlaybackProvider>
 
             <DetailSection id="dialogues" title="대사" number={sectionNumber("dialogues")}>
               {operator.dialogues.length > 0 ? (
